@@ -39,6 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
-# next.js local agent guidance
-/AGENTS.md
+# next.js
 next-env.d.ts
