@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { decisions } from "@/data/decisions";
 import { products } from "@/data/products";
+import { decisionCriteria } from "@/data/risks";
+import { scoreDecision } from "@/domain/engine";
 import {
+  applyActualScores,
   computeRepairability,
   computeRepairabilityLevers,
   euRepairabilityClass,
@@ -69,5 +73,27 @@ describe("repairability scoring", () => {
       expect(levers[index - 1].delta).toBeGreaterThanOrEqual(levers[index].delta);
     }
     expect(levers[0].delta).toBeGreaterThan(0);
+  });
+});
+
+describe("decision actuals scoring", () => {
+  const decision = decisions[0];
+
+  it("maps the lowest cost and schedule to 5 across the option set", () => {
+    const scored = applyActualScores(decision);
+    const optionA = scored.options.find((option) => option.id === "a")!;
+    const optionB = scored.options.find((option) => option.id === "b")!;
+
+    expect(optionA.scores.cost).toBe(1);
+    expect(optionB.scores.cost).toBe(5);
+    expect(optionA.scores.schedule).toBeCloseTo(4.7, 1);
+    expect(optionB.scores.schedule).toBe(5);
+    expect(optionA.scores.marketAccess).toBe(decision.options[0].scores.marketAccess);
+  });
+
+  it("keeps the hero recommendation under default weights", () => {
+    const baseline = scoreDecision(decision, decisionCriteria)[0].option.id;
+    const withActuals = scoreDecision(applyActualScores(decision), decisionCriteria)[0].option.id;
+    expect(withActuals).toBe(baseline);
   });
 });

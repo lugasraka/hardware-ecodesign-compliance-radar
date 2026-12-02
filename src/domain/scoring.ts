@@ -1,4 +1,5 @@
 import type {
+  Decision,
   PartKey,
   PartRepairInput,
   RepairabilityInputs,
@@ -286,4 +287,40 @@ export function computeRepairabilityLevers(
   }
 
   return levers.sort((a, b) => b.delta - a.delta);
+}
+
+function normalizeLowerIsBetter(values: number[], value: number): number {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  if (max === min) return 5;
+  const score = 5 - ((value - min) / (max - min)) * 4;
+  return Math.round(Math.min(5, Math.max(1, score)) * 10) / 10;
+}
+
+/** Replaces authored cost/schedule scores with values normalized across options. */
+export function applyActualScores(decision: Decision): Decision {
+  const costs = decision.options
+    .map((option) => option.costUsd)
+    .filter((value): value is number => typeof value === "number");
+  const weeks = decision.options
+    .map((option) => option.scheduleWeeks)
+    .filter((value): value is number => typeof value === "number");
+
+  return {
+    ...decision,
+    options: decision.options.map((option) => ({
+      ...option,
+      scores: {
+        ...option.scores,
+        cost:
+          costs.length > 1 && typeof option.costUsd === "number"
+            ? normalizeLowerIsBetter(costs, option.costUsd)
+            : option.scores.cost,
+        schedule:
+          weeks.length > 1 && typeof option.scheduleWeeks === "number"
+            ? normalizeLowerIsBetter(weeks, option.scheduleWeeks)
+            : option.scores.schedule,
+      },
+    })),
+  };
 }

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { BriefData } from "@/domain/brief";
+import { getChosenOptionLabel } from "@/domain/decision-outcomes";
+import type { DecisionOutcome } from "@/domain/types";
 import { formatDate } from "@/lib/date";
 import { cn, formatUsd } from "@/lib/utils";
 
@@ -94,9 +96,11 @@ const PRINT = {
 
 export function BriefSummary({
   brief,
+  outcome,
   variant = "screen",
 }: {
   brief: BriefData;
+  outcome?: DecisionOutcome;
   variant?: BriefSummaryVariant;
 }) {
   const {
@@ -134,7 +138,7 @@ export function BriefSummary({
             { label: "Decision owner", value: decision.owner },
             { label: "Decision date", value: formatDate(decision.decisionDate) },
             { label: "Prepared", value: formatDate("2026-11-20") },
-            { label: "Status", value: decision.status },
+            { label: "Status", value: outcome?.status ?? decision.status },
           ].map((item) => (
             <div key={item.label}>
               <p className={styles.metaLabel}>{item.label}</p>
@@ -154,6 +158,17 @@ export function BriefSummary({
           <p className={styles.recText}>{decision.recommendation}</p>
         </div>
       </section>
+
+      {outcome ? (
+        <section className={cn(styles.section, styles.rec)}>
+          <p className={styles.recLabel}>Decision recorded</p>
+          <p className={styles.recText}>
+            Option {outcome.chosenOptionId?.toUpperCase() ?? "—"} ·{" "}
+            {getChosenOptionLabel(decision, outcome)} — {outcome.decidedBy},{" "}
+            {formatDate(outcome.decidedAt)}
+          </p>
+        </section>
+      ) : null}
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Why now</h2>

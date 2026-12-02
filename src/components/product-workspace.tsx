@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { products } from "@/data/products";
 import { DEMO_AS_OF, getProductSummary } from "@/domain/engine";
+import { getChosenOptionLabel, isDecisionPending } from "@/domain/decision-outcomes";
 import {
   applyProductOverrides,
   hasProductOverrides,
@@ -24,6 +25,7 @@ import { getNextGate, getPhase } from "@/domain/schedule";
 import type {
   Clause,
   Decision,
+  DecisionOutcome,
   Instrument,
   Product,
   RegulatoryMilestone,
@@ -31,6 +33,7 @@ import type {
 } from "@/domain/types";
 import { formatDate } from "@/lib/date";
 import { cn, formatUsd } from "@/lib/utils";
+import { useDecisionOutcomes } from "@/components/decision-outcomes-provider";
 import { EvidenceSummary } from "@/components/evidence-summary";
 import { GanttChart } from "@/components/gantt-chart";
 import { ProductConfigurator } from "@/components/product-configurator";
@@ -103,9 +106,16 @@ export function ProductWorkspace({
   const productDecisions = decisions.filter(
     (decision) => decision.productId === product.id,
   );
-  const nextDecision = productDecisions.find(
-    (decision) => decision.status === "pending",
+  const { outcomes } = useDecisionOutcomes();
+  const nextDecision = productDecisions.find((decision) =>
+    isDecisionPending(decision, outcomes[decision.id]),
   );
+  const productOutcome = productDecisions
+    .map((decision) => outcomes[decision.id])
+    .find((outcome): outcome is DecisionOutcome => Boolean(outcome));
+  const recordedDecision = productOutcome
+    ? productDecisions.find((decision) => outcomes[decision.id] === productOutcome)
+    : undefined;
   const nextGate = getNextGate(customizedProduct, DEMO_AS_OF);
   const phase = getPhase(customizedProduct, DEMO_AS_OF);
 
@@ -186,7 +196,7 @@ export function ProductWorkspace({
                 </option>
               ))}
             </select>
-            {productDecisions.length > 0 && nextDecision ? (
+            {productDecisions.length > 0 ? (
               <Link
                 href={`/brief/${product.id}/`}
                 className="inline-flex h-9 items-center gap-1.5 rounded-md bg-blue-700 px-3 text-[13px] font-medium text-white hover:bg-blue-800"
@@ -413,10 +423,14 @@ export function ProductWorkspace({
 
             <Panel
               className="order-1"
-              title="Next decision"
-              description="The executive call that moves this product forward."
+              title={productOutcome ? "Decision recorded" : "Next decision"}
+              description={
+                productOutcome
+                  ? "The outcome captured for this product."
+                  : "The executive call that moves this product forward."
+              }
               action={
-                nextDecision ? (
+                nextDecision || productOutcome ? (
                   <Link
                     href={`/brief/${product.id}/`}
                     className="text-[13px] font-medium text-blue-700 hover:text-blue-800"
@@ -426,7 +440,40 @@ export function ProductWorkspace({
                 ) : null
               }
             >
-              {nextDecision ? (
+              {productOutcome ? (
+                <div>
+                  <p className="text-[13px] font-semibold leading-5 text-zinc-900">
+                    {recordedDecision?.title ?? "Decision recorded"}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-5 text-zinc-600">
+                    {recordedDecision
+                      ? getChosenOptionLabel(recordedDecision, productOutcome)
+                      : (productOutcome.chosenOptionId ?? "Not recorded")}
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-zinc-500">
+                    <span>Decided by: {productOutcome.decidedBy}</span>
+                    <span>Decided: {formatDate(productOutcome.decidedAt)}</span>
+                  </div>
+                  <div className="mt-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">
+                      Rationale
+                    </p>
+                    <p className="mt-0.5 text-[13px] leading-5 text-emerald-950">
+                      {productOutcome.rationale}
+                    </p>
+                  </div>
+                  {productOutcome.conditions ? (
+                    <p className="mt-2 text-[12px] leading-5 text-zinc-600">
+                      Conditions: {productOutcome.conditions}
+                    </p>
+                  ) : null}
+                  {productOutcome.reviewTrigger ? (
+                    <p className="mt-2 text-[12px] leading-5 text-zinc-600">
+                      Review trigger: {productOutcome.reviewTrigger}
+                    </p>
+                  ) : null}
+                </div>
+              ) : nextDecision ? (
                 <div>
                   <p className="text-[13px] font-semibold leading-5 text-zinc-900">
                     {nextDecision.title}

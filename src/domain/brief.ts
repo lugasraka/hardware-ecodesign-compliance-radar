@@ -1,5 +1,6 @@
 import { clauses } from "@/data/clauses";
 import { decisions } from "@/data/decisions";
+import { buildOutcomeMarkdown } from "@/domain/decision-outcomes";
 import { instruments } from "@/data/instruments";
 import { productById } from "@/data/products";
 import { decisionCriteria } from "@/data/risks";
@@ -15,6 +16,7 @@ import type {
   Clause,
   Decision,
   DecisionCriterion,
+  DecisionOutcome,
   Instrument,
   Product,
   ProductSummary,
@@ -39,7 +41,7 @@ export interface BriefData {
   markdown: string;
 }
 
-function buildMarkdown({
+export function buildMarkdown({
   product,
   decision,
   scoredOptions,
@@ -49,6 +51,8 @@ function buildMarkdown({
   topRisks,
   summary,
   ask,
+  outcome,
+  riskTitles = {},
 }: {
   product: Product;
   decision: Decision;
@@ -59,6 +63,8 @@ function buildMarkdown({
   topRisks: Risk[];
   summary: ProductSummary;
   ask: string;
+  outcome?: DecisionOutcome;
+  riskTitles?: Record<string, string>;
 }): string {
   const optionRows = scoredOptions
     .map((scored) => {
@@ -80,6 +86,10 @@ function buildMarkdown({
         `| ${risk.title} | ${risk.likelihood * risk.impact} | ${risk.owner} | ${formatDate(risk.dueDate)} |`,
     )
     .join("\n");
+
+  const outcomeSection = outcome
+    ? `\n${buildOutcomeMarkdown(decision, outcome, riskTitles)}\n`
+    : "";
 
   return `# Executive decision brief: ${product.name}
 
@@ -143,7 +153,7 @@ ${riskRows}
 - EU 2023/1669: https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj/eng
 - EU 2024/1781: https://eur-lex.europa.eu/eli/reg/2024/1781/oj/eng
 - EU 2025/2052: https://eur-lex.europa.eu/eli/reg/2025/2052/oj/eng
-
+${outcomeSection}
 ---
 
 Illustrative product and program data. Regulatory data last verified ${formatDate(
@@ -260,6 +270,27 @@ export function buildBrief(
     owners: uniqueOwners,
     markdown,
   };
+}
+
+/** Rebuilds the brief markdown with a locally recorded outcome. */
+export function buildBriefMarkdown(
+  brief: BriefData,
+  outcome?: DecisionOutcome,
+  riskTitles: Record<string, string> = {},
+): string {
+  return buildMarkdown({
+    product: brief.product,
+    decision: brief.decision,
+    scoredOptions: brief.scoredOptions,
+    criteria: brief.criteria,
+    whyNow: brief.whyNow,
+    owners: brief.owners,
+    topRisks: brief.topRisks,
+    summary: brief.summary,
+    ask: brief.ask,
+    outcome,
+    riskTitles,
+  });
 }
 
 export function getBriefForProduct(

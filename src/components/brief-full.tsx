@@ -1,16 +1,24 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { BriefData } from "@/domain/brief";
+import { getChosenOptionLabel } from "@/domain/decision-outcomes";
+import type { DecisionOutcome } from "@/domain/types";
 import { formatDate } from "@/lib/date";
 import { cn, formatUsd } from "@/lib/utils";
 
-export function BriefFull({ brief }: { brief: BriefData }) {
+export function BriefFull({
+  brief,
+  outcome,
+  matrix,
+}: {
+  brief: BriefData;
+  outcome?: DecisionOutcome;
+  matrix?: React.ReactNode;
+}) {
   const {
     product,
     summary,
     decision,
-    criteria,
-    scoredOptions,
     topRisks,
     ask,
     whyNow,
@@ -18,8 +26,6 @@ export function BriefFull({ brief }: { brief: BriefData }) {
     primaryClause,
     primaryInstrument,
   } = brief;
-
-  const recommended = scoredOptions[0];
 
   return (
     <div>
@@ -42,7 +48,7 @@ export function BriefFull({ brief }: { brief: BriefData }) {
               { label: "Decision owner", value: decision.owner },
               { label: "Decision date", value: formatDate(decision.decisionDate) },
               { label: "Prepared", value: formatDate("2026-11-20") },
-              { label: "Status", value: decision.status },
+              { label: "Status", value: outcome?.status ?? decision.status },
             ].map((item) => (
               <div key={item.label}>
                 <p className="text-[10px] uppercase tracking-[0.1em] text-zinc-400">
@@ -106,92 +112,7 @@ export function BriefFull({ brief }: { brief: BriefData }) {
           ))}
         </section>
 
-        <section className="mt-5 print-break">
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
-              Decision matrix
-            </h2>
-            <p className="text-[10px] text-zinc-400">Scores 1 to 5, 5 = best</p>
-          </div>
-          <div className="mt-2 overflow-x-auto rounded border border-zinc-200">
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50">
-                  <th className="px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
-                    Option
-                  </th>
-                  {criteria.map((criterion) => (
-                    <th
-                      key={criterion.key}
-                      className="px-1.5 py-1.5 text-center text-[10px] font-semibold uppercase tracking-wide text-zinc-500"
-                      title={`Weight ${Math.round(criterion.weight * 100)}%`}
-                    >
-                      {criterion.label}
-                    </th>
-                  ))}
-                  <th className="px-2 py-1.5 text-center text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
-                    Weighted
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {scoredOptions.map((scored) => {
-                  const option = scored.option;
-                  const isRecommended = recommended?.option.id === option.id;
-                  return (
-                    <tr
-                      key={option.id}
-                      className={cn(
-                        "border-b border-zinc-100 align-top last:border-0",
-                        isRecommended ? "bg-blue-50/60" : "",
-                      )}
-                    >
-                      <td className="max-w-[230px] px-2 py-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[11px] font-semibold text-zinc-500">
-                            {option.id.toUpperCase()}
-                          </span>
-                          {isRecommended ? (
-                            <span className="rounded-full bg-blue-700 px-1.5 py-0.5 text-[7px] font-semibold uppercase tracking-wide text-white">
-                              Recommended
-                            </span>
-                          ) : null}
-                        </div>
-                        <p className="mt-0.5 text-[12px] font-medium leading-4 text-zinc-900">
-                          {option.label}
-                        </p>
-                        <p className="mt-0.5 text-[10px] leading-3 text-zinc-500">
-                          {option.complianceEffect}
-                        </p>
-                      </td>
-                      {criteria.map((criterion) => (
-                        <td
-                          key={criterion.key}
-                          className="px-1.5 py-2 text-center font-mono text-[12px] text-zinc-700 tabular"
-                        >
-                          {option.scores[criterion.key]}
-                        </td>
-                      ))}
-                      <td className="px-2 py-2 text-center font-mono text-[13px] font-semibold text-zinc-900 tabular">
-                        {scored.score.toFixed(1)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-1.5 text-[10px] text-zinc-400">
-            Weights:{" "}
-            {criteria
-              .map(
-                (criterion) =>
-                  `${criterion.label} ${Math.round(criterion.weight * 100)}%`,
-              )
-              .join(" · ")}
-            . The weighted score is a decision aid, not a substitute for judgment.
-          </p>
-        </section>
+        {matrix}
 
         <section className="mt-5 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 print-break">
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700">
@@ -201,6 +122,40 @@ export function BriefFull({ brief }: { brief: BriefData }) {
             {decision.recommendation}
           </p>
         </section>
+
+        {outcome ? (
+          <section className="mt-4 rounded-md border border-blue-200 bg-blue-50 px-4 py-3 print-break">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-700">
+              Decision record
+            </p>
+            <p className="mt-1 text-[13px] font-semibold leading-5 text-blue-950">
+              Option {outcome.chosenOptionId?.toUpperCase() ?? "—"} ·{" "}
+              {getChosenOptionLabel(decision, outcome)}
+            </p>
+            <p className="mt-1 text-[12px] leading-5 text-blue-900">
+              Decided by {outcome.decidedBy} on {formatDate(outcome.decidedAt)}.{" "}
+              {outcome.rationale}
+            </p>
+            {outcome.conditions ? (
+              <p className="mt-1 text-[12px] leading-5 text-blue-900">
+                Conditions: {outcome.conditions}
+              </p>
+            ) : null}
+            {outcome.reviewTrigger ? (
+              <p className="mt-1 text-[12px] leading-5 text-blue-900">
+                Review trigger: {outcome.reviewTrigger}
+              </p>
+            ) : null}
+            {outcome.acceptedRiskIds.length > 0 ? (
+              <p className="mt-1 text-[12px] leading-5 text-blue-900">
+                Accepted risks:{" "}
+                {outcome.acceptedRiskIds
+                  .map((id) => topRisks.find((risk) => risk.id === id)?.title ?? id)
+                  .join("; ")}
+              </p>
+            ) : null}
+          </section>
+        ) : null}
 
         <section className="mt-4 grid gap-4 sm:grid-cols-2 print-break">
           <div>

@@ -439,6 +439,20 @@ export interface Decision {
   dissent?: string;
 }
 
+/** A locally recorded outcome. Curated decision data stays immutable. */
+export interface DecisionOutcome {
+  decisionId: string;
+  status: "decided" | "deferred";
+  chosenOptionId?: string;
+  decidedAt: string;
+  decidedBy: string;
+  rationale: string;
+  acceptedRiskIds: string[];
+  conditions?: string;
+  reviewTrigger?: string;
+  deferredTo?: string;
+}
+
 export interface RegulatoryMilestone {
   id: string;
   instrumentId: string;

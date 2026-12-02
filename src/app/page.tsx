@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,7 +19,9 @@ import { risks } from "@/data/risks";
 import { DEMO_AS_OF, getPortfolioSummary } from "@/domain/engine";
 import { addDays, formatDate } from "@/lib/date";
 import { formatPct, formatUsd, sum } from "@/lib/utils";
-import { DecisionList } from "@/components/decision-list";
+import { DecisionList, DecisionLog } from "@/components/decision-list";
+import { useDecisionOutcomes } from "@/components/decision-outcomes-provider";
+import { isDecisionPending } from "@/domain/decision-outcomes";
 import { MilestoneList } from "@/components/milestone-list";
 import { PortfolioHeatmap } from "@/components/portfolio-heatmap";
 import {
@@ -59,9 +63,12 @@ export default function PortfolioPage() {
       : applicable.filter((assessment) => assessment.evidence === "sufficient")
           .length / applicable.length;
 
-  const dueSoon = decisions.filter(
+  const { outcomes } = useDecisionOutcomes();
+  const pendingDecisions = decisions.filter((decision) =>
+    isDecisionPending(decision, outcomes[decision.id]),
+  );
+  const dueSoon = pendingDecisions.filter(
     (decision) =>
-      decision.status === "pending" &&
       decision.decisionDate >= DEMO_AS_OF &&
       decision.decisionDate <= addDays(DEMO_AS_OF, 90),
   );
@@ -181,11 +188,19 @@ export default function PortfolioPage() {
         description="The next executive calls, ordered by decision date. Open one to see the executive summary and one-page PDF."
         action={
           <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[12px] text-zinc-600">
-            {decisions.filter((decision) => decision.status === "pending").length} pending
+            {pendingDecisions.length} pending
           </span>
         }
       >
         <DecisionList decisions={decisions} summaries={summaries} />
+      </Panel>
+
+      <Panel
+        className="mt-5"
+        title="Decision log"
+        description="Decisions recorded in this browser. Open one to review the rationale or change it."
+      >
+        <DecisionLog decisions={decisions} summaries={summaries} />
       </Panel>
 
       <details
