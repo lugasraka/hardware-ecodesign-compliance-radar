@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarClock, CheckCircle2 } from "lucide-react";
 import { useDecisionOutcomes } from "@/components/decision-outcomes-provider";
+import { StartTourButton } from "@/components/start-tour-button";
 import { getChosenOptionLabel, isDecisionPending } from "@/domain/decision-outcomes";
 import type { Decision, DecisionOutcome, ProductSummary } from "@/domain/types";
 import { formatDate } from "@/lib/date";
@@ -91,9 +92,12 @@ export function DecisionLog({
 
   if (recorded.length === 0) {
     return (
-      <p className="px-1 py-2 text-[12px] leading-5 text-zinc-500">
-        No decisions recorded yet in this browser. Open a brief to record one.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-1 py-2">
+        <p className="text-[12px] leading-5 text-zinc-500">
+          No decisions recorded yet in this browser. Open a brief to record one.
+        </p>
+        <StartTourButton compact step={6} label="Tour decision capture" />
+      </div>
     );
   }
 

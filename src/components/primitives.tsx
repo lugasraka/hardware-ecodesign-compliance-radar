@@ -54,6 +54,7 @@ export function Panel({
   children,
   className,
   bodyClassName,
+  tour,
 }: {
   title?: ReactNode;
   description?: ReactNode;
@@ -61,9 +62,10 @@ export function Panel({
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
+  tour?: string;
 }) {
   return (
-    <section className={cn("card overflow-hidden", className)}>
+    <section data-tour={tour} className={cn("card overflow-hidden", className)}>
       {title || action ? (
         <div className="flex flex-col gap-2 border-b border-zinc-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div>

@@ -7,6 +7,7 @@ import { BriefSummary } from "@/components/brief-summary";
 import { DecisionCapture } from "@/components/decision-capture";
 import { DecisionMatrix } from "@/components/decision-matrix";
 import { useDecisionOutcomes } from "@/components/decision-outcomes-provider";
+import { StartTourButton } from "@/components/start-tour-button";
 import { buildBriefMarkdown, type BriefData } from "@/domain/brief";
 import { getOutcomeForDecision } from "@/domain/decision-outcomes";
 import { scoreDecision } from "@/domain/engine";
@@ -50,28 +51,41 @@ export function BriefView({ brief }: { brief: BriefData }) {
 
   return (
     <div>
-      <BriefShell
-        productId={brief.product.id}
-        productShortName={brief.product.shortName}
-        markdown={markdown}
-        summary={<BriefSummary brief={effectiveBrief} outcome={outcome} />}
-        full={
-          <BriefFull
-            brief={effectiveBrief}
-            outcome={outcome}
-            matrix={
-              <DecisionMatrix
-                brief={effectiveBrief}
-                defaultCriteria={brief.criteria}
-                onCriteriaChange={setCriteria}
-                useActuals={useActuals}
-                onUseActualsChange={setUseActuals}
-                defaultRanks={defaultRanks}
-              />
-            }
-          />
-        }
-      />
+      <div data-tour="brief-summary">
+        <BriefShell
+          productId={brief.product.id}
+          productShortName={brief.product.shortName}
+          markdown={markdown}
+          summary={<BriefSummary brief={effectiveBrief} outcome={outcome} />}
+          full={
+            <BriefFull
+              brief={effectiveBrief}
+              outcome={outcome}
+              matrix={
+                <div>
+                  <DecisionMatrix
+                    brief={effectiveBrief}
+                    defaultCriteria={brief.criteria}
+                    onCriteriaChange={setCriteria}
+                    useActuals={useActuals}
+                    onUseActualsChange={setUseActuals}
+                    defaultRanks={defaultRanks}
+                  />
+                  <div className="no-print mt-2 flex justify-end">
+                    <StartTourButton compact step={5} label="Tour the scoring controls" />
+                  </div>
+                </div>
+              }
+            />
+          }
+        />
+      </div>
+      <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[12px] text-zinc-500">
+          Recorded decisions stay in this browser and appear in copy and print output.
+        </p>
+        <StartTourButton compact step={6} label="Tour decision capture" />
+      </div>
       <DecisionCapture brief={brief} outcome={outcome} />
       <BriefSummary brief={effectiveBrief} outcome={outcome} variant="print" />
     </div>

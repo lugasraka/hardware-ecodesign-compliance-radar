@@ -90,7 +90,11 @@ export function DecisionCapture({
   };
 
   return (
-    <section className="no-print mt-5 rounded-lg border border-zinc-200 bg-white px-5 py-4">
+    <section
+      id="decision-capture"
+      data-tour="decision-capture"
+      className="no-print mt-5 rounded-lg border border-zinc-200 bg-white px-5 py-4"
+    >
       {outcome && !editing ? (
         <div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

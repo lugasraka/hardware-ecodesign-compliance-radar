@@ -4,46 +4,83 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export const TOUR_STEPS = [
+export interface TourStep {
+  title: string;
+  body: string;
+  href: string;
+  anchor?: string;
+}
+
+export const TOUR_STEPS: TourStep[] = [
   {
     title: "Start with the portfolio",
     body: "Red means a product cannot be sold as-is in at least one market. Start with the decisions that are due.",
     href: "/",
+    anchor: "portfolio-due",
   },
   {
     title: "Open the hero product",
-    body: "The 2028 flagship has one market-access blocker: Article 11 battery removability.",
+    body: "The 2028 flagship has one market-access blocker: Article 11 battery removability. The decision panel shows the next executive call.",
     href: "/products/phone-orbit-2028/",
+    anchor: "product-decision",
   },
   {
     title: "Read the clock",
     body: "The decision is due 17 February 2027. The EVT gate is 15 September 2027. The app computes this backward from qualification lead time.",
     href: "/products/phone-orbit-2028/#schedule",
+    anchor: "product-schedule",
   },
   {
     title: "Test the what-if",
     body: "Open Customize and switch the battery to user-removable. Article 11 flips live, while the evidence gap stays visible.",
     href: "/products/phone-orbit-2028/#customize",
+    anchor: "product-customize",
   },
   {
     title: "Take the brief",
-    body: "One page: the ask, the options, the recommendation, and what would change it.",
+    body: "The summary shows the ask, the weighted options, the recommendation, and what would change it. The full brief adds the legal detail.",
     href: "/brief/phone-orbit-2028/",
+    anchor: "brief-summary",
   },
-] as const;
+  {
+    title: "Tune the decision",
+    body: "In the full brief, move a weight slider to re-rank the options. Cost and schedule actuals are opt-in, so the curated recommendation does not change silently.",
+    href: "/brief/phone-orbit-2028/#full",
+    anchor: "decision-matrix",
+  },
+  {
+    title: "Record the decision",
+    body: "Choose an option, record the rationale, and accept a risk for a low-confidence path. The record stays in this browser and appears in copy and print.",
+    href: "/brief/phone-orbit-2028/#full",
+    anchor: "decision-capture",
+  },
+  {
+    title: "See it in the portfolio",
+    body: "A recorded decision leaves the due count and appears in the decision log with the chosen option, owner, and date.",
+    href: "/",
+    anchor: "decision-log",
+  },
+  {
+    title: "Product view follows",
+    body: "The product panel now shows the recorded outcome instead of an open recommendation. You can still open the brief to revise it.",
+    href: "/products/phone-orbit-2028/",
+    anchor: "product-decision",
+  },
+];
 
 interface TourContextValue {
   active: boolean;
   step: number;
-  steps: typeof TOUR_STEPS;
-  start: () => void;
+  steps: TourStep[];
+  start: (index?: number) => void;
   next: () => void;
   back: () => void;
   skip: () => void;
@@ -76,11 +113,18 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
     [router],
   );
 
-  const start = useCallback(() => {
-    setActive(true);
-    setStep(0);
-    router.push(TOUR_STEPS[0].href);
-  }, [router]);
+  const start = useCallback(
+    (index?: number) => {
+      const nextIndex =
+        typeof index === "number"
+          ? Math.max(0, Math.min(TOUR_STEPS.length - 1, index))
+          : 0;
+      setActive(true);
+      setStep(nextIndex);
+      router.push(TOUR_STEPS[nextIndex].href);
+    },
+    [router],
+  );
 
   const next = useCallback(() => {
     if (step >= TOUR_STEPS.length - 1) {
@@ -115,9 +159,66 @@ export function useTour(): TourContextValue {
 
 export function TourBar() {
   const tour = useTour();
-  if (!tour.active) return null;
-
+  const pathname = usePathname();
   const current = tour.steps[tour.step];
+  const anchor = current?.anchor;
+
+  useEffect(() => {
+    if (!tour.active || !anchor) return;
+
+    let frame = 0;
+    let attempts = 0;
+    let highlighted: Element | null = null;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    const apply = () => {
+      const target = document.querySelector(`[data-tour="${anchor}"]`);
+      if (target) {
+        highlighted = target;
+        if (typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "center",
+          });
+        }
+        target.setAttribute("data-tour-active", "true");
+        return;
+      }
+      attempts += 1;
+      if (attempts < 30) frame = requestAnimationFrame(apply);
+    };
+
+    apply();
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      highlighted?.removeAttribute("data-tour-active");
+    };
+  }, [tour.active, tour.step, anchor, pathname]);
+
+  const { active, skip, next, back } = tour;
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        typeof target.closest === "function" &&
+        target.closest("input, textarea, select, [contenteditable='true']")
+      ) {
+        return;
+      }
+      if (event.key === "Escape") skip();
+      else if (event.key === "ArrowRight") next();
+      else if (event.key === "ArrowLeft") back();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active, skip, next, back]);
+
+  if (!tour.active || !current) return null;
+
   const isLast = tour.step === tour.steps.length - 1;
 
   return (
@@ -135,6 +236,9 @@ export function TourBar() {
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-semibold text-zinc-950">{current.title}</p>
             <p className="mt-0.5 text-[13px] leading-4 text-zinc-600">{current.body}</p>
+            <p className="mt-1 text-[10px] text-zinc-400">
+              Use ← → to move and Esc to exit.
+            </p>
           </div>
           <button
             type="button"

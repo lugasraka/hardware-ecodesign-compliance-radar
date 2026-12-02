@@ -423,6 +423,7 @@ export function ProductWorkspace({
 
             <Panel
               className="order-1"
+              tour="product-decision"
               title={productOutcome ? "Decision recorded" : "Next decision"}
               description={
                 productOutcome
@@ -524,6 +525,7 @@ export function ProductWorkspace({
             </Panel>
 
             <Panel
+              tour="product-customize"
               title="Customize this product"
               description="Change one input and watch the assessment update."
             >
@@ -592,7 +594,7 @@ export function ProductWorkspace({
       ) : null}
 
       {tab === "schedule" ? (
-        <div className="space-y-4">
+        <div className="space-y-4" data-tour="product-schedule">
           <div className="rounded-lg border border-zinc-200 bg-white px-4 py-3">
             <p className="text-[13px] leading-5 text-zinc-700">
               The bar runs from the <strong>required-by date</strong> to the{" "}

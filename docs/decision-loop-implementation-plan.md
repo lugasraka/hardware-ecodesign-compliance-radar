@@ -170,7 +170,7 @@ Slice 0 (foundation) → Slice 1 (minimum decision loop / MVP)
 
 - **Typecheck:** `next typegen` + `tsc --noEmit` passed.
 - **Lint:** ESLint passed with zero warnings.
-- **Tests:** 99 tests in 18 files passed (up from 83 before this work).
+- **Tests:** 103 tests in 19 files passed (up from 83 before this work; includes the guided-tour tests added afterwards).
 - **Data validation:** 13 instruments, 36 clauses, 8 products, 281 assessments, 10 risks, 4 decisions, 5 watch items, 2 data releases.
 - **Build:** static export succeeded; 22 routes prerendered.
 
@@ -183,6 +183,17 @@ Guardrails held: static export intact, no database/API keys/auth/notifications/L
 - A "what would change the ranking" sensitivity line computed by single-criterion perturbation.
 - Deferred-outcome UI (the data model already supports it).
 - Manual usability session for the <2-minute decision task measure.
+
+## 9. Post-completion: guided tour refresh
+
+The tour was not part of the original slice plan. It has since been updated so users are guided through the new flow:
+
+- `src/components/tour-provider.tsx` — nine steps instead of five, adding "Tune the decision", "Record the decision", "See it in the portfolio", and "Product view follows". Each step can declare an `anchor`.
+- `TourBar` scrolls the anchored element into view and applies a `data-tour-active` highlight ring (styled in `globals.css`), with a bounded retry while the target renders and `prefers-reduced-motion` respected. Arrow keys and Escape navigate/exit, except while typing in a form field.
+- `StartTourButton` accepts optional `step` and `label`, enabling in-context entry points beside the scoring matrix, the capture panel, and the decision-log empty state.
+- `Panel` forwards a `tour` prop to `data-tour`, so portfolio, product, and brief panels are anchorable without wrapper elements.
+- `tests/tour-provider.test.tsx` covers step content, next/back/skip, contextual launch, anchor highlighting, and keyboard navigation.
+- Copy in `README.md` and `docs/description-writeup.md` no longer calls it a three-minute tour.
 
 ## Appendix — mapping from the original plan
 

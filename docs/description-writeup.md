@@ -28,7 +28,7 @@ The product page opens on a summary. The full 36-row ledger is one click away. T
 - Gate scheduling. Every clause is pinned to a lock-in gate. The required-by date is the gate date minus qualification lead time and decision buffer.
 - Evidence as a first-class field. A product can meet the technical test and still be at risk because the test report is missing.
 - Decision artifacts. The risk register, decision log, and one-page brief use the same findings, so the numbers agree.
-- Guided layer. A three-minute tour and a live what-if panel let a first-time reader see the model work before opening the full ledger.
+- Guided layer. A nine-step tour follows the decision loop from portfolio to recorded outcome, with anchors on the relevant panel and a live what-if panel before the full ledger.
 
 ## The hero scenario
 

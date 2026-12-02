@@ -29,7 +29,7 @@ export function DecisionMatrix({
   };
 
   return (
-    <section className="mt-5 print-break">
+    <section id="decision-matrix" data-tour="decision-matrix" className="mt-5 print-break">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
           Decision matrix

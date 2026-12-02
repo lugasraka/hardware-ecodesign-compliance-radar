@@ -184,6 +184,7 @@ export default function PortfolioPage() {
 
       <Panel
         className="mt-5"
+        tour="portfolio-due"
         title="Decisions that need attention"
         description="The next executive calls, ordered by decision date. Open one to see the executive summary and one-page PDF."
         action={
@@ -197,6 +198,7 @@ export default function PortfolioPage() {
 
       <Panel
         className="mt-5"
+        tour="decision-log"
         title="Decision log"
         description="Decisions recorded in this browser. Open one to review the rationale or change it."
       >
