@@ -30,14 +30,14 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-6 flex flex-col gap-4 border-b border-zinc-200 pb-6 lg:flex-row lg:items-end lg:justify-between">
+    <header className="mb-8 flex flex-col gap-4 border-b border-zinc-200 pb-8 lg:flex-row lg:items-end lg:justify-between">
       <div className="min-w-0">
         {eyebrow ? <p className="label">{eyebrow}</p> : null}
-        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
+        <h1 className="mt-1.5 text-title font-semibold tracking-tight text-zinc-950 sm:text-[32px]">
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-3xl text-[13px] leading-6 text-zinc-600">
+          <p className="mt-2 max-w-3xl text-body leading-6 text-zinc-600">
             {description}
           </p>
         ) : null}
@@ -67,21 +67,21 @@ export function Panel({
   return (
     <section data-tour={tour} className={cn("card overflow-hidden", className)}>
       {title || action ? (
-        <div className="flex flex-col gap-2 border-b border-zinc-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-b border-zinc-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             {title ? (
-              <h2 className="text-[13px] font-semibold tracking-tight text-zinc-900">
+              <h2 className="text-body font-semibold tracking-tight text-zinc-900">
                 {title}
               </h2>
             ) : null}
             {description ? (
-              <p className="mt-0.5 text-[13px] leading-4 text-zinc-500">{description}</p>
+              <p className="mt-0.5 text-secondary leading-5 text-zinc-500">{description}</p>
             ) : null}
           </div>
           {action ? <div className="shrink-0">{action}</div> : null}
         </div>
       ) : null}
-      <div className={cn("p-4", bodyClassName)}>{children}</div>
+      <div className={cn("p-5", bodyClassName)}>{children}</div>
     </section>
   );
 }
@@ -108,13 +108,13 @@ export function KpiCard({
   }[tone];
 
   const content = (
-    <div className="card h-full px-4 py-3 transition-colors hover:border-zinc-300">
+    <div className="card h-full px-5 py-4 transition-colors hover:border-zinc-300">
       <p className="label">{label}</p>
-      <p className={cn("mt-1 text-xl font-semibold tracking-tight tabular", toneClass)}>
+      <p className={cn("mt-1 text-kpi font-semibold tracking-tight tabular", toneClass)}>
         {value}
       </p>
       {detail ? (
-        <p className="mt-1 text-[13px] leading-4 text-zinc-500">{detail}</p>
+        <p className="mt-1 text-secondary leading-5 text-zinc-500">{detail}</p>
       ) : null}
     </div>
   );
@@ -179,7 +179,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-secondary font-medium whitespace-nowrap",
         config.className,
       )}
     >
@@ -226,7 +226,7 @@ export function ProgramPill({ status }: { status: ProgramStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-secondary font-medium whitespace-nowrap",
         config.className,
       )}
     >
@@ -260,7 +260,7 @@ export function EvidencePill({ status }: { status: EvidenceStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-secondary font-medium whitespace-nowrap",
         config.className,
       )}
     >
@@ -290,7 +290,7 @@ export function SeverityPill({ severity }: { severity: Severity }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-medium",
+        "inline-flex items-center rounded-full border px-2 py-0.5 text-secondary font-medium",
         config.className,
       )}
     >
@@ -301,7 +301,7 @@ export function SeverityPill({ severity }: { severity: Severity }) {
 
 export function MarketBadge({ market }: { market: MarketCode }) {
   return (
-    <span className="inline-flex rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide text-zinc-600">
+    <span className="inline-flex rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-caption font-medium uppercase tracking-wide text-zinc-600">
       {market}
     </span>
   );
@@ -329,13 +329,13 @@ export function CoverageBar({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] font-medium text-zinc-700">{label}</span>
-        <span className="font-mono text-[12px] text-zinc-500 tabular">{percent}%</span>
+        <span className="text-body font-medium text-zinc-700">{label}</span>
+        <span className="font-mono text-secondary text-zinc-500 tabular">{percent}%</span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-zinc-100">
         <div className={cn("h-full rounded-full", tone)} style={{ width: `${percent}%` }} />
       </div>
-      {detail ? <p className="mt-1 text-[12px] text-zinc-500">{detail}</p> : null}
+      {detail ? <p className="mt-1 text-secondary text-zinc-500">{detail}</p> : null}
     </div>
   );
 }
@@ -346,7 +346,7 @@ export function Legend({
   items: { label: string; className: string }[];
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 text-[12px] text-zinc-500">
+    <div className="flex flex-wrap items-center gap-3 text-secondary text-zinc-500">
       {items.map((item) => (
         <span key={item.label} className="inline-flex items-center gap-1.5">
           <span className={cn("h-2 w-2 rounded-sm", item.className)} />
@@ -366,9 +366,9 @@ export function EmptyState({
 }) {
   return (
     <div className="rounded-lg border border-dashed border-zinc-300 bg-zinc-50 px-4 py-8 text-center">
-      <p className="text-[13px] font-medium text-zinc-700">{title}</p>
+      <p className="text-body font-medium text-zinc-700">{title}</p>
       {description ? (
-        <p className="mx-auto mt-1 max-w-md text-[13px] leading-5 text-zinc-500">
+        <p className="mx-auto mt-1 max-w-md text-body leading-5 text-zinc-500">
           {description}
         </p>
       ) : null}

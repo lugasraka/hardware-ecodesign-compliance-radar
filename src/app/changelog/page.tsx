@@ -73,7 +73,7 @@ export default function ChangelogPage() {
         actions={
           <a
             href="#review-checklist"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 py-2 text-[12px] font-medium text-zinc-700 hover:border-zinc-400"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 py-2 text-secondary font-medium text-zinc-700 hover:border-zinc-400"
           >
             Review checklist
           </a>
@@ -121,10 +121,10 @@ export default function ChangelogPage() {
                 className="rounded-md border border-zinc-200 bg-zinc-50/60 px-3 py-2.5"
               >
                 <Icon size={14} className="text-zinc-500" />
-                <p className="mt-1.5 text-[12px] font-semibold text-zinc-900">
+                <p className="mt-1.5 text-secondary font-semibold text-zinc-900">
                   {step.title}
                 </p>
-                <p className="mt-0.5 text-[11px] leading-4 text-zinc-500">
+                <p className="mt-0.5 text-caption leading-5 text-zinc-500">
                   {step.body}
                 </p>
               </div>
@@ -136,10 +136,10 @@ export default function ChangelogPage() {
           id="review-checklist"
           className="mt-3 scroll-mt-24 rounded-md border border-zinc-200 bg-white px-3 py-2.5"
         >
-          <p className="text-[11px] font-semibold text-zinc-900">
+          <p className="text-caption font-semibold text-zinc-900">
             Review checklist
           </p>
-          <ol className="mt-1.5 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-zinc-600 marker:text-[10px] marker:text-zinc-400">
+          <ol className="mt-1.5 list-decimal space-y-1 pl-4 text-caption leading-5 text-zinc-600 marker:text-eyebrow marker:text-zinc-500">
             {REVIEW_CHECKLIST.map((item) => (
               <li key={item} className="pl-1">
                 {item}
@@ -167,32 +167,32 @@ export default function ChangelogPage() {
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] font-semibold text-zinc-800">
+                    <span className="font-mono text-caption font-semibold text-zinc-800">
                       {release.version}
                     </span>
-                    <span className="text-[12px] font-medium text-zinc-900">
+                    <span className="text-secondary font-medium text-zinc-900">
                       {release.title}
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-zinc-500">
+                  <span className="font-mono text-eyebrow text-zinc-500">
                     {formatDate(release.date)}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] leading-5 text-zinc-600">
+                <p className="mt-1 text-caption leading-5 text-zinc-600">
                   {release.summary}
                 </p>
                 <ul className="mt-1.5 space-y-1">
                   {release.changes.map((change) => (
                     <li
                       key={change}
-                      className="flex gap-1.5 text-[10px] leading-4 text-zinc-600"
+                      className="flex gap-1.5 text-eyebrow leading-5 text-zinc-600"
                     >
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-400" />
                       {change}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-1.5 text-[9px] text-zinc-400">
+                <p className="mt-1.5 text-eyebrow text-zinc-500">
                   Reviewed by {release.reviewedBy}
                 </p>
               </div>
@@ -206,7 +206,7 @@ export default function ChangelogPage() {
           action={
             <Link
               href="/pipeline/"
-              className="text-[10px] font-medium text-blue-700 hover:text-blue-800"
+              className="text-eyebrow font-medium text-blue-700 hover:text-blue-800"
             >
               Open pipeline
             </Link>
@@ -218,7 +218,7 @@ export default function ChangelogPage() {
       </div>
 
       <div className="mt-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
-        <p className="text-[11px] leading-5 text-amber-900">
+        <p className="text-caption leading-5 text-amber-900">
           A changed web page is not a legal change. The watch queue is a triage aid.
           Confirm every date, threshold, and scope against the official text before
           updating a clause.

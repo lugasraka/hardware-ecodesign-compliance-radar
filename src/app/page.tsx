@@ -95,14 +95,14 @@ export default function PortfolioPage() {
             <h2 className="mt-1 max-w-2xl text-xl font-semibold tracking-tight text-blue-950 sm:text-2xl">
               Follow one decision from regulation to recommendation.
             </h2>
-            <p className="mt-2 max-w-xl text-[13px] leading-5 text-blue-900">
-              A three-minute path through one product&apos;s blocker and the executive
+            <p className="mt-2 max-w-xl text-body leading-5 text-blue-900">
+              A guided path through one product&apos;s blocker and the executive
               brief. The full ledger and methodology are here when you need them.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Link
                 href="/products/phone-orbit-2028/"
-                className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
+                className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-2 text-body font-medium text-white hover:bg-blue-800"
               >
                 Follow the battery decision
                 <ArrowRight size={14} />
@@ -119,16 +119,16 @@ export default function PortfolioPage() {
                 <ScanSearch size={14} />
               </span>
               <span>
-                <span className="block text-[13px] font-medium text-zinc-900">
+                <span className="block text-body font-medium text-zinc-900">
                   Scan the portfolio
                 </span>
-                <span className="mt-0.5 block text-[12px] leading-4 text-zinc-500">
+                <span className="mt-0.5 block text-secondary leading-5 text-zinc-500">
                   Heatmap, top risks, regulatory watch, coverage
                 </span>
               </span>
               <ChevronRight
                 size={13}
-                className="ml-auto mt-1 shrink-0 text-zinc-300 group-hover:text-blue-600"
+                className="ml-auto mt-1 shrink-0 text-zinc-500 group-hover:text-blue-600"
               />
             </Link>
             <Link
@@ -139,16 +139,16 @@ export default function PortfolioPage() {
                 <BookOpen size={14} />
               </span>
               <span>
-                <span className="block text-[13px] font-medium text-zinc-900">
+                <span className="block text-body font-medium text-zinc-900">
                   Read the methodology
                 </span>
-                <span className="mt-0.5 block text-[12px] leading-4 text-zinc-500">
+                <span className="mt-0.5 block text-secondary leading-5 text-zinc-500">
                   Engine, scheduling model, sources, limits
                 </span>
               </span>
               <ChevronRight
                 size={13}
-                className="ml-auto mt-1 shrink-0 text-zinc-300 group-hover:text-blue-600"
+                className="ml-auto mt-1 shrink-0 text-zinc-500 group-hover:text-blue-600"
               />
             </Link>
           </div>
@@ -188,7 +188,7 @@ export default function PortfolioPage() {
         title="Decisions that need attention"
         description="The next executive calls, ordered by decision date. Open one to see the executive summary and one-page PDF."
         action={
-          <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[12px] text-zinc-600">
+          <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-secondary text-zinc-600">
             {pendingDecisions.length} pending
           </span>
         }
@@ -211,15 +211,15 @@ export default function PortfolioPage() {
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
           <div>
-            <p className="text-[13px] font-semibold tracking-tight text-zinc-900">
+            <p className="text-body font-semibold tracking-tight text-zinc-900">
               Portfolio detail
             </p>
-            <p className="mt-0.5 text-[13px] text-zinc-500">
+            <p className="mt-0.5 text-body text-zinc-500">
               Heatmap, top risks, regulatory watch, and coverage. Open when you want the
               full picture.
             </p>
           </div>
-          <span className="flex shrink-0 items-center gap-1 text-[13px] font-medium text-blue-700">
+          <span className="flex shrink-0 items-center gap-1 text-body font-medium text-blue-700">
             <span className="group-open:hidden">Open</span>
             <span className="hidden group-open:inline">Close</span>
             <ChevronRight
@@ -234,7 +234,7 @@ export default function PortfolioPage() {
             title="Portfolio heatmap"
             description="Worst status per product and regulatory instrument. Numbers show market-access blockers, or at-risk findings when there are no blockers."
             action={
-              <span className="text-[12px] text-zinc-500">
+              <span className="text-secondary text-zinc-500">
                 {products.length} products · {marketCount} markets · {clauses.length}{" "}
                 clauses
               </span>
@@ -255,7 +255,7 @@ export default function PortfolioPage() {
               action={
                 <Link
                   href="/risks/"
-                  className="text-[12px] font-medium text-blue-700 hover:text-blue-800"
+                  className="text-secondary font-medium text-blue-700 hover:text-blue-800"
                 >
                   Full register
                 </Link>
@@ -273,15 +273,15 @@ export default function PortfolioPage() {
                   return (
                     <div key={risk.id} className="flex items-start gap-2.5">
                       <span
-                        className={`mt-0.5 inline-flex h-6 w-7 shrink-0 items-center justify-center rounded border text-[12px] font-semibold tabular ${tone}`}
+                        className={`mt-0.5 inline-flex h-6 w-7 shrink-0 items-center justify-center rounded border text-secondary font-semibold tabular ${tone}`}
                       >
                         {score}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[13px] font-medium leading-4 text-zinc-900">
+                        <p className="text-body font-medium leading-5 text-zinc-900">
                           {risk.title}
                         </p>
-                        <p className="mt-0.5 text-[12px] text-zinc-500">
+                        <p className="mt-0.5 text-secondary text-zinc-500">
                           {risk.owner} · due {formatDate(risk.dueDate)}
                         </p>
                       </div>
@@ -297,7 +297,7 @@ export default function PortfolioPage() {
               action={
                 <Link
                   href="/pipeline/"
-                  className="text-[12px] font-medium text-blue-700 hover:text-blue-800"
+                  className="text-secondary font-medium text-blue-700 hover:text-blue-800"
                 >
                   Pipeline
                 </Link>
@@ -333,7 +333,7 @@ export default function PortfolioPage() {
               </div>
               <div className="mt-4 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2">
                 <CircleAlert size={14} className="mt-0.5 shrink-0 text-amber-700" />
-                <p className="text-[12px] leading-4 text-amber-900">
+                <p className="text-secondary leading-5 text-amber-900">
                   {evidenceGaps} evidence gaps across the portfolio. A technical pass
                   without an artifact is still a market-access risk.
                 </p>
@@ -345,8 +345,8 @@ export default function PortfolioPage() {
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-3">
         <div className="flex items-center gap-2">
-          <Radar size={14} className="text-zinc-400" />
-          <p className="text-[12px] text-zinc-500">
+          <Radar size={14} className="text-zinc-500" />
+          <p className="text-secondary text-zinc-500">
             {formatPct(coverage)} assessment coverage · {formatPct(evidenceCoverage)}{" "}
             evidence readiness · {late} late items
           </p>
@@ -354,14 +354,14 @@ export default function PortfolioPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/brief/phone-orbit-2028/"
-            className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-700 hover:text-blue-800"
+            className="inline-flex items-center gap-1 text-secondary font-medium text-blue-700 hover:text-blue-800"
           >
             <FileText size={11} />
             Open exec brief
           </Link>
           <Link
             href="/methodology/#sources"
-            className="text-[12px] font-medium text-zinc-500 hover:text-blue-700"
+            className="text-secondary font-medium text-zinc-500 hover:text-blue-700"
           >
             Sources
           </Link>

@@ -51,7 +51,7 @@ function NavItem({
     <Link
       href={href}
       className={cn(
-        "group flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] transition-colors",
+        "group flex items-center gap-2.5 rounded-md px-3 py-2.5 text-body transition-colors",
         active
           ? "bg-zinc-100 font-medium text-zinc-950"
           : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-950",
@@ -60,7 +60,7 @@ function NavItem({
       <Icon
         size={15}
         strokeWidth={1.8}
-        className={active ? "text-blue-700" : "text-zinc-400 group-hover:text-zinc-600"}
+        className={active ? "text-blue-700" : "text-zinc-500 group-hover:text-zinc-600"}
       />
       <span>{label}</span>
     </Link>
@@ -78,15 +78,15 @@ export function SideNav() {
             <Radar size={17} strokeWidth={2} />
           </span>
           <span className="leading-tight">
-            <span className="block text-[13px] font-semibold tracking-tight text-zinc-950">
+            <span className="block text-body font-semibold tracking-tight text-zinc-950">
               Ecodesign Radar
             </span>
-            <span className="block text-[12px] uppercase tracking-[0.14em] text-zinc-500">
+            <span className="block whitespace-nowrap text-eyebrow uppercase tracking-[0.04em] text-zinc-500">
               Compliance workbench
             </span>
           </span>
         </Link>
-        <p className="mt-3 text-[13px] leading-4 text-zinc-500">
+        <p className="mt-3 text-body leading-5 text-zinc-500">
           Translating global ecodesign law into NPI gate decisions.
         </p>
       </div>
@@ -100,7 +100,7 @@ export function SideNav() {
         </div>
 
         <details className="group mt-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-500 hover:bg-zinc-50 hover:text-zinc-800">
+          <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 text-secondary font-semibold uppercase tracking-[0.12em] text-zinc-500 hover:bg-zinc-50 hover:text-zinc-800">
             <span>Products ({products.length})</span>
             <ChevronRight
               size={12}
@@ -116,14 +116,14 @@ export function SideNav() {
                   key={product.id}
                   href={href}
                   className={cn(
-                    "flex items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] transition-colors",
+                    "flex items-center justify-between rounded-md px-2.5 py-1.5 text-body transition-colors",
                     active
                       ? "bg-blue-50 font-medium text-blue-900"
                       : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-950",
                   )}
                 >
                   <span className="truncate">{product.shortName}</span>
-                  <span className="ml-2 font-mono text-[11px] uppercase tracking-wide text-zinc-400">
+                  <span className="ml-2 font-mono text-caption uppercase tracking-wide text-zinc-500">
                     {product.category.replace("_", " ")}
                   </span>
                 </Link>
@@ -141,11 +141,11 @@ export function SideNav() {
       </nav>
 
       <div className="border-t border-zinc-200 px-4 py-3">
-        <div className="flex items-center gap-2 text-[12px] text-zinc-500">
+        <div className="flex items-center gap-2 text-secondary text-zinc-500">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           <span>Data as of 20 Nov 2026</span>
         </div>
-        <p className="mt-1.5 text-[12px] leading-4 text-zinc-400">
+        <p className="mt-1.5 text-secondary leading-5 text-zinc-500">
           Illustrative product data. Not legal advice. Built for electronics and
           hardware product teams.
         </p>
@@ -164,9 +164,9 @@ export function MobileNav() {
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-700 text-white">
             <Radar size={15} />
           </span>
-          <span className="text-[13px] font-semibold tracking-tight">Ecodesign Radar</span>
+          <span className="text-body font-semibold tracking-tight">Ecodesign Radar</span>
         </Link>
-        <span className="rounded-full border border-zinc-200 px-2 py-0.5 text-[12px] text-zinc-500">
+        <span className="rounded-full border border-zinc-200 px-2 py-0.5 text-secondary text-zinc-500">
           As of 20 Nov 2026
         </span>
       </div>
@@ -178,7 +178,7 @@ export function MobileNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "whitespace-nowrap rounded-full border px-3 py-1 text-[13px] font-medium",
+                "whitespace-nowrap rounded-full border px-3 py-1 text-body font-medium",
                 active
                   ? "border-blue-200 bg-blue-50 text-blue-800"
                   : "border-zinc-200 bg-white text-zinc-600",
@@ -190,13 +190,13 @@ export function MobileNav() {
         })}
         <Link
           href="/methodology/"
-          className="whitespace-nowrap rounded-full border border-zinc-200 bg-white px-3 py-1 text-[13px] font-medium text-zinc-600"
+          className="whitespace-nowrap rounded-full border border-zinc-200 bg-white px-3 py-1 text-body font-medium text-zinc-600"
         >
           Methodology
         </Link>
         <Link
           href="/changelog/"
-          className="whitespace-nowrap rounded-full border border-zinc-200 bg-white px-3 py-1 text-[13px] font-medium text-zinc-600"
+          className="whitespace-nowrap rounded-full border border-zinc-200 bg-white px-3 py-1 text-body font-medium text-zinc-600"
         >
           Changelog
         </Link>

@@ -11,59 +11,59 @@ type BriefSummaryVariant = "screen" | "print";
 const SCREEN = {
   root: "mx-auto max-w-[920px] rounded-lg border border-zinc-200 bg-white px-6 py-7 shadow-sm sm:px-9 sm:py-9",
   header: "border-b-2 border-zinc-900 pb-4",
-  eyebrow: "text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700",
-  headerNote: "text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-400",
+  eyebrow: "text-caption font-semibold uppercase tracking-[0.18em] text-blue-700",
+  headerNote: "text-eyebrow font-medium uppercase tracking-[0.14em] text-zinc-500",
   title: "mt-2 text-2xl font-semibold leading-tight tracking-tight text-zinc-950",
-  question: "mt-1 text-[13px] leading-5 text-zinc-600",
-  metaGrid: "mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-[11px] sm:grid-cols-5",
-  metaLabel: "text-[10px] uppercase tracking-[0.1em] text-zinc-400",
-  metaValue: "mt-0.5 font-medium leading-4 text-zinc-800",
+  question: "mt-1 text-body leading-5 text-zinc-600",
+  metaGrid: "mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-caption sm:grid-cols-5",
+  metaLabel: "text-eyebrow uppercase tracking-[0.1em] text-zinc-500",
+  metaValue: "mt-0.5 font-medium leading-5 text-zinc-800",
   section: "mt-5",
-  sectionTitle: "text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-500",
-  sectionNote: "text-[10px] text-zinc-400",
+  sectionTitle: "text-secondary font-semibold uppercase tracking-[0.12em] text-zinc-500",
+  sectionNote: "text-eyebrow text-zinc-500",
   twoCol: "grid gap-3 sm:grid-cols-2",
   ask: "rounded-md border border-blue-200 bg-blue-50 px-4 py-3",
-  askLabel: "text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-700",
-  askText: "mt-1 text-[13px] font-semibold leading-5 text-blue-950",
+  askLabel: "text-eyebrow font-semibold uppercase tracking-[0.14em] text-blue-700",
+  askText: "mt-1 text-body font-semibold leading-5 text-blue-950",
   rec: "rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3",
-  recLabel: "text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700",
-  recText: "mt-1 text-[12px] leading-5 text-emerald-950",
+  recLabel: "text-eyebrow font-semibold uppercase tracking-[0.14em] text-emerald-700",
+  recText: "mt-1 text-secondary leading-5 text-emerald-950",
   bullets: "mt-2 space-y-1.5",
-  bullet: "flex gap-2 text-[12px] leading-5 text-zinc-700",
+  bullet: "flex gap-2 text-secondary leading-5 text-zinc-700",
   bulletDot: "mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-400",
   kpiGrid: "grid grid-cols-2 gap-2 sm:grid-cols-4",
   kpi: "rounded border border-zinc-200 bg-zinc-50 px-3 py-2",
-  kpiLabel: "text-[10px] uppercase tracking-[0.1em] text-zinc-500",
+  kpiLabel: "text-eyebrow uppercase tracking-[0.1em] text-zinc-500",
   kpiValue: "mt-0.5 text-lg font-semibold tabular",
   tableWrap: "mt-2 overflow-x-auto rounded border border-zinc-200",
   table: "w-full border-collapse text-left",
-  th: "border-b border-zinc-200 bg-zinc-50 px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-500",
-  td: "border-b border-zinc-100 px-2 py-2 align-top text-[10px] leading-4 text-zinc-600 last:border-0",
-  bodyText: "mt-1 text-[12px] leading-5 text-zinc-700",
-  optionId: "font-mono text-[11px] font-semibold text-zinc-500",
-  optionLabel: "mt-0.5 text-[12px] font-medium leading-4 text-zinc-900",
-  optionMeta: "mt-0.5 font-mono text-[9px] text-zinc-500",
+  th: "border-b border-zinc-200 bg-zinc-50 px-2 py-1.5 text-caption font-semibold uppercase tracking-wide text-zinc-500",
+  td: "border-b border-zinc-100 px-2 py-2 align-top text-caption leading-5 text-zinc-600 last:border-0",
+  bodyText: "mt-1 text-body leading-5 text-zinc-700",
+  optionId: "font-mono text-secondary font-semibold text-zinc-500",
+  optionLabel: "mt-0.5 text-body font-medium leading-5 text-zinc-900",
+  optionMeta: "mt-0.5 font-mono text-eyebrow text-zinc-500",
   recommended:
-    "rounded-full bg-blue-700 px-1.5 py-0.5 text-[7px] font-semibold uppercase tracking-wide text-white",
-  score: "text-center font-mono text-[13px] font-semibold text-zinc-900 tabular",
+    "rounded-full bg-blue-700 px-1.5 py-0.5 text-eyebrow font-semibold uppercase tracking-wide text-white",
+  score: "text-center font-mono text-body font-semibold text-zinc-900 tabular",
   footer: "mt-5 border-t border-zinc-200 pt-3",
-  footerText: "text-[10px] leading-4 text-zinc-500",
-  disclaimer: "mt-2 text-[7px] leading-3 text-zinc-400",
+  footerText: "text-caption leading-5 text-zinc-500",
+  disclaimer: "mt-2 text-eyebrow leading-5 text-zinc-500",
 };
 
 const PRINT = {
   root: "print-only break-inside-avoid text-[8.5pt] leading-[1.3] text-zinc-900",
   header: "border-b-2 border-zinc-900 pb-2",
   eyebrow: "text-[7.5pt] font-semibold uppercase tracking-[0.16em] text-blue-700",
-  headerNote: "text-[6.5pt] font-medium uppercase tracking-[0.12em] text-zinc-400",
+  headerNote: "text-[6.5pt] font-medium uppercase tracking-[0.12em] text-zinc-500",
   title: "mt-1 text-[18pt] font-semibold leading-tight tracking-tight text-zinc-950",
   question: "mt-0.5 text-[8pt] leading-[1.25] text-zinc-600",
   metaGrid: "mt-1.5 grid grid-cols-5 gap-x-3 gap-y-1",
-  metaLabel: "text-[6pt] uppercase tracking-[0.08em] text-zinc-400",
+  metaLabel: "text-[6pt] uppercase tracking-[0.08em] text-zinc-500",
   metaValue: "mt-0.5 text-[7.5pt] font-medium leading-[1.2] text-zinc-800",
   section: "mt-2.5 break-inside-avoid",
   sectionTitle: "text-[7pt] font-semibold uppercase tracking-[0.1em] text-zinc-500",
-  sectionNote: "text-[6pt] text-zinc-400",
+  sectionNote: "text-[6pt] text-zinc-500",
   twoCol: "grid grid-cols-2 gap-2",
   ask: "rounded border border-blue-200 bg-blue-50 px-2 py-1.5",
   askLabel: "text-[6pt] font-semibold uppercase tracking-[0.1em] text-blue-700",
@@ -91,7 +91,7 @@ const PRINT = {
   score: "text-center font-mono text-[8.5pt] font-semibold text-zinc-900 tabular",
   footer: "mt-2.5 border-t border-zinc-200 pt-1.5",
   footerText: "text-[6.5pt] leading-[1.25] text-zinc-500",
-  disclaimer: "mt-1 text-[5.5pt] leading-[1.2] text-zinc-400",
+  disclaimer: "mt-1 text-[5.5pt] leading-[1.2] text-zinc-500",
 };
 
 export function BriefSummary({
@@ -363,11 +363,11 @@ export function BriefSummary({
             )}
           </p>
           {isPrint ? (
-            <span className="font-mono text-[5.5pt] text-zinc-400">1 / 1</span>
+            <span className="font-mono text-[5.5pt] text-zinc-500">1 / 1</span>
           ) : (
             <Link
               href={`/products/${product.id}/`}
-              className="inline-flex items-center gap-1 text-[10px] font-medium text-blue-700 hover:text-blue-800"
+              className="inline-flex items-center gap-1 text-eyebrow font-medium text-blue-700 hover:text-blue-800"
             >
               Requirement ledger
               <ArrowUpRight size={9} />

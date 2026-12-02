@@ -54,7 +54,7 @@ export function BriefShell({
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href={`/products/${productId}/`}
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-600 hover:text-blue-700"
+            className="inline-flex items-center gap-1.5 text-body font-medium text-zinc-600 hover:text-blue-700"
           >
             <ArrowLeft size={13} />
             Back to {productShortName}
@@ -68,7 +68,7 @@ export function BriefShell({
                   aria-pressed={view === item.id}
                   onClick={() => selectView(item.id)}
                   className={cn(
-                    "rounded px-2.5 py-1 text-[12px] font-medium transition-colors",
+                    "rounded px-2.5 py-1 text-secondary font-medium transition-colors",
                     view === item.id
                       ? "bg-zinc-900 text-white"
                       : "text-zinc-600 hover:text-zinc-900",
@@ -82,7 +82,7 @@ export function BriefShell({
             <PrintButton />
           </div>
         </div>
-        <p className="text-[11px] text-zinc-500">
+        <p className="text-caption text-zinc-500">
           The summary is the executive view. The PDF is always a one-page A4 summary.
         </p>
       </div>

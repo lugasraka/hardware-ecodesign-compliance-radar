@@ -41,25 +41,25 @@ export function DecisionList({
               <CalendarClock size={14} className="text-zinc-500" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-medium leading-5 text-zinc-900 group-hover:text-blue-700">
+              <p className="text-body font-medium leading-5 text-zinc-900 group-hover:text-blue-700">
                 {decision.title}
               </p>
-              <p className="mt-0.5 text-[12px] text-zinc-500">
+              <p className="mt-0.5 text-secondary text-zinc-500">
                 {summary?.product.shortName ?? decision.productId} ·{" "}
                 {decision.owner} · needed by {formatDate(decision.decisionDate)}
               </p>
             </div>
             <div className="shrink-0 text-right">
-              <p className="font-mono text-[13px] font-medium text-zinc-800 tabular">
+              <p className="font-mono text-body font-medium text-zinc-800 tabular">
                 {summary ? formatUsd(summary.exposureUsd.base) : "—"}
               </p>
-              <p className="mt-0.5 text-[11px] uppercase tracking-wide text-zinc-400">
+              <p className="mt-0.5 text-caption uppercase tracking-wide text-zinc-500">
                 exposure
               </p>
             </div>
             <ArrowRight
               size={14}
-              className="mt-2 shrink-0 text-zinc-300 group-hover:text-blue-600"
+              className="mt-2 shrink-0 text-zinc-500 group-hover:text-blue-600"
             />
           </Link>
         );
@@ -93,7 +93,7 @@ export function DecisionLog({
   if (recorded.length === 0) {
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 py-2">
-        <p className="text-[12px] leading-5 text-zinc-500">
+        <p className="text-secondary leading-5 text-zinc-500">
           No decisions recorded yet in this browser. Open a brief to record one.
         </p>
         <StartTourButton compact step={6} label="Tour decision capture" />
@@ -111,13 +111,13 @@ export function DecisionLog({
               <CheckCircle2 size={14} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium leading-5 text-zinc-900">
+              <p className="flex flex-wrap items-center gap-1.5 text-body font-medium leading-5 text-zinc-900">
                 {decision.title}
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-emerald-700">
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-eyebrow font-semibold uppercase tracking-wide text-emerald-700">
                   Recorded
                 </span>
               </p>
-              <p className="mt-0.5 text-[12px] text-zinc-500">
+              <p className="mt-0.5 text-secondary text-zinc-500">
                 {summary?.product.shortName ?? decision.productId} ·{" "}
                 {getChosenOptionLabel(decision, outcome)} · {outcome.decidedBy} ·{" "}
                 {formatDate(outcome.decidedAt)}
@@ -125,7 +125,7 @@ export function DecisionLog({
             </div>
             <Link
               href={`/brief/${decision.productId}/`}
-              className="shrink-0 text-[12px] font-medium text-blue-700 hover:text-blue-800"
+              className="shrink-0 text-secondary font-medium text-blue-700 hover:text-blue-800"
             >
               Brief
             </Link>

@@ -227,23 +227,23 @@ export function TourBar() {
         role="region"
         aria-label="Guided tour"
         aria-live="polite"
-        className="mx-auto max-w-3xl rounded-lg border border-blue-200 bg-white p-3 shadow-xl"
+        className="mx-auto max-w-3xl rounded-lg border border-blue-200 bg-white p-4 shadow-xl"
       >
         <div className="flex items-start gap-3">
-          <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-blue-700 px-2 font-mono text-[12px] font-semibold text-white">
+          <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-blue-700 px-2 font-mono text-secondary font-semibold text-white">
             {tour.step + 1}/{tour.steps.length}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-semibold text-zinc-950">{current.title}</p>
-            <p className="mt-0.5 text-[13px] leading-4 text-zinc-600">{current.body}</p>
-            <p className="mt-1 text-[10px] text-zinc-400">
+            <p className="text-body font-semibold text-zinc-950">{current.title}</p>
+            <p className="mt-0.5 text-body leading-5 text-zinc-600">{current.body}</p>
+            <p className="mt-1 text-eyebrow text-zinc-500">
               Use ← → to move and Esc to exit.
             </p>
           </div>
           <button
             type="button"
             onClick={tour.skip}
-            className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+            className="rounded-md p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700"
             aria-label="Skip tour"
           >
             <X size={14} />
@@ -254,7 +254,7 @@ export function TourBar() {
             type="button"
             onClick={tour.back}
             disabled={tour.step === 0}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[13px] font-medium text-zinc-600 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-body font-medium text-zinc-600 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft size={12} />
             Back
@@ -267,7 +267,7 @@ export function TourBar() {
                 onClick={() => tour.goTo(index)}
                 aria-label={`Go to tour step ${index + 1}`}
                 className={cn(
-                  "h-1.5 w-1.5 rounded-full",
+                  "m-1.5 h-2 w-2 rounded-full",
                   index === tour.step ? "bg-blue-700" : "bg-zinc-300 hover:bg-zinc-400",
                 )}
               />
@@ -276,7 +276,7 @@ export function TourBar() {
           <button
             type="button"
             onClick={tour.next}
-            className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-3 py-1 text-[13px] font-medium text-white hover:bg-blue-800"
+            className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-4 py-1.5 text-body font-medium text-white hover:bg-blue-800"
           >
             {isLast ? "Finish" : "Next"}
             <ArrowRight size={12} />

@@ -42,7 +42,7 @@ export function FreshnessBadge({
     <span
       title="Review status relative to today"
       className={cn(
-        "inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium",
+        "inline-flex rounded-full border px-2 py-0.5 text-eyebrow font-medium",
         STYLES[status],
         className,
       )}

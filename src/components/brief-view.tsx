@@ -81,7 +81,7 @@ export function BriefView({ brief }: { brief: BriefData }) {
         />
       </div>
       <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[12px] text-zinc-500">
+        <p className="text-secondary text-zinc-500">
           Recorded decisions stay in this browser and appear in copy and print output.
         </p>
         <StartTourButton compact step={6} label="Tour decision capture" />

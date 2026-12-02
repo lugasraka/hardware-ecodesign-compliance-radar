@@ -102,11 +102,11 @@ export function DecisionCapture({
               <p className="label text-blue-700">
                 Decision record · saved in this browser
               </p>
-              <p className="mt-1 text-[15px] font-semibold text-zinc-900">
+              <p className="mt-1 text-lead font-semibold text-zinc-900">
                 Option {outcome.chosenOptionId?.toUpperCase() ?? "—"} ·{" "}
                 {getChosenOptionLabel(brief.decision, outcome)}
               </p>
-              <p className="mt-1 text-[13px] leading-5 text-zinc-600">
+              <p className="mt-1 text-body leading-5 text-zinc-600">
                 {outcome.decidedBy} · {formatDate(outcome.decidedAt)} ·{" "}
                 {outcome.rationale}
               </p>
@@ -115,7 +115,7 @@ export function DecisionCapture({
               <button
                 type="button"
                 onClick={startEdit}
-                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2.5 py-1.5 text-[12px] font-medium text-zinc-700 hover:border-zinc-400"
+                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2.5 py-1.5 text-secondary font-medium text-zinc-700 hover:border-zinc-400"
               >
                 <Pencil size={12} />
                 Edit decision
@@ -123,14 +123,14 @@ export function DecisionCapture({
               <button
                 type="button"
                 onClick={() => clearOutcome(brief.decision.id)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2.5 py-1.5 text-[12px] font-medium text-zinc-700 hover:border-zinc-400"
+                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-2.5 py-1.5 text-secondary font-medium text-zinc-700 hover:border-zinc-400"
               >
                 <RotateCcw size={12} />
                 Clear record
               </button>
             </div>
           </div>
-          <p className="mt-2 text-[12px] leading-4 text-zinc-500">
+          <p className="mt-2 text-secondary leading-5 text-zinc-500">
             This record appears in the brief and in the copied or printed output. It is
             not shared or sent anywhere.
           </p>
@@ -138,10 +138,10 @@ export function DecisionCapture({
       ) : (
         <form onSubmit={submit}>
           <p className="label text-blue-700">Decision record</p>
-          <h2 className="mt-1 text-[15px] font-semibold tracking-tight text-zinc-950">
+          <h2 className="mt-1 text-lead font-semibold tracking-tight text-zinc-950">
             Record this decision
           </h2>
-          <p className="mt-1 text-[13px] leading-5 text-zinc-500">
+          <p className="mt-1 text-body leading-5 text-zinc-500">
             Saved in this browser only. The brief and copied or printed output will
             include it.
           </p>
@@ -166,10 +166,10 @@ export function DecisionCapture({
                     className="mt-0.5 accent-blue-700"
                   />
                   <span>
-                    <span className="block text-[13px] font-medium text-zinc-900">
+                    <span className="block text-body font-medium text-zinc-900">
                       {option.id.toUpperCase()} · {option.label}
                     </span>
-                    <span className="mt-0.5 block text-[12px] leading-4 text-zinc-500">
+                    <span className="mt-0.5 block text-secondary leading-5 text-zinc-500">
                       Confidence {option.scores.confidence}/5 · {option.complianceEffect}
                     </span>
                   </span>
@@ -180,14 +180,14 @@ export function DecisionCapture({
 
           {requiresRisk ? (
             <fieldset className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2.5">
-              <legend className="text-[12px] font-semibold text-amber-900">
+              <legend className="text-secondary font-semibold text-amber-900">
                 Accepted risks — required for this low-confidence option
               </legend>
               <div className="mt-1.5 space-y-1.5">
                 {brief.topRisks.map((risk) => (
                   <label
                     key={risk.id}
-                    className="flex cursor-pointer items-start gap-2 text-[12px] leading-4 text-amber-950"
+                    className="flex cursor-pointer items-start gap-2 text-secondary leading-5 text-amber-950"
                   >
                     <input
                       type="checkbox"
@@ -211,7 +211,7 @@ export function DecisionCapture({
                 id="decision-decided-by"
                 value={decidedBy}
                 onChange={(event) => setDecidedBy(event.target.value)}
-                className="mt-1.5 w-full rounded-md border border-zinc-300 px-2.5 py-2 text-[13px] outline-none focus:border-blue-500"
+                className="mt-1.5 w-full rounded-md border border-zinc-300 px-2.5 py-2 text-body outline-none focus:border-blue-500"
               />
             </div>
             <div>
@@ -223,7 +223,7 @@ export function DecisionCapture({
                 type="date"
                 value={decidedAt}
                 onChange={(event) => setDecidedAt(event.target.value)}
-                className="mt-1.5 w-full rounded-md border border-zinc-300 px-2.5 py-2 text-[13px] outline-none focus:border-blue-500"
+                className="mt-1.5 w-full rounded-md border border-zinc-300 px-2.5 py-2 text-body outline-none focus:border-blue-500"
               />
             </div>
           </div>
@@ -238,7 +238,7 @@ export function DecisionCapture({
               onChange={(event) => setRationale(event.target.value)}
               rows={3}
               placeholder="Why this option, and what trade-off was accepted?"
-              className="mt-1.5 w-full resize-y rounded-md border border-zinc-300 px-2.5 py-2 text-[13px] outline-none focus:border-blue-500"
+              className="mt-1.5 w-full resize-y rounded-md border border-zinc-300 px-2.5 py-2 text-body outline-none focus:border-blue-500"
             />
           </div>
 
@@ -251,7 +251,7 @@ export function DecisionCapture({
                 id="decision-conditions"
                 value={conditions}
                 onChange={(event) => setConditions(event.target.value)}
-                className="mt-1.5 w-full rounded-md border border-zinc-300 px-2.5 py-2 text-[13px] outline-none focus:border-blue-500"
+                className="mt-1.5 w-full rounded-md border border-zinc-300 px-2.5 py-2 text-body outline-none focus:border-blue-500"
               />
             </div>
             <div>
@@ -262,13 +262,13 @@ export function DecisionCapture({
                 id="decision-review-trigger"
                 value={reviewTrigger}
                 onChange={(event) => setReviewTrigger(event.target.value)}
-                className="mt-1.5 w-full rounded-md border border-zinc-300 px-2.5 py-2 text-[13px] outline-none focus:border-blue-500"
+                className="mt-1.5 w-full rounded-md border border-zinc-300 px-2.5 py-2 text-body outline-none focus:border-blue-500"
               />
             </div>
           </div>
 
           {error ? (
-            <p role="alert" className="mt-3 text-[12px] font-medium text-red-700">
+            <p role="alert" className="mt-3 text-secondary font-medium text-red-700">
               {error}
             </p>
           ) : null}
@@ -276,7 +276,7 @@ export function DecisionCapture({
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="submit"
-              className="inline-flex items-center justify-center rounded-md bg-blue-700 px-3 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
+              className="inline-flex items-center justify-center rounded-md bg-blue-700 px-3 py-2 text-body font-medium text-white hover:bg-blue-800"
             >
               Record decision
             </button>
@@ -284,7 +284,7 @@ export function DecisionCapture({
               <button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="inline-flex items-center justify-center rounded-md border border-zinc-300 px-3 py-2 text-[13px] font-medium text-zinc-700 hover:border-zinc-400"
+                className="inline-flex items-center justify-center rounded-md border border-zinc-300 px-3 py-2 text-body font-medium text-zinc-700 hover:border-zinc-400"
               >
                 Cancel
               </button>

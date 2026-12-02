@@ -26,8 +26,8 @@ function Toggle({
   return (
     <label className="flex cursor-pointer items-start justify-between gap-3 rounded-md border border-zinc-200 px-3 py-2.5">
       <span>
-        <span className="block text-[13px] font-medium text-zinc-800">{label}</span>
-        <span className="mt-0.5 block text-[13px] leading-4 text-zinc-500">
+        <span className="block text-body font-medium text-zinc-800">{label}</span>
+        <span className="mt-0.5 block text-body leading-5 text-zinc-500">
           {description}
         </span>
       </span>
@@ -108,11 +108,11 @@ export function ProductConfigurator({
             <p className="label">What-if</p>
             <h2
               id="configurator-title"
-              className="mt-0.5 text-[15px] font-semibold tracking-tight text-zinc-950"
+              className="mt-0.5 text-lead font-semibold tracking-tight text-zinc-950"
             >
               Customize this product
             </h2>
-            <p className="mt-0.5 text-[13px] leading-4 text-zinc-500">
+            <p className="mt-0.5 text-body leading-5 text-zinc-500">
               Changes re-run the assessment live. Nothing is saved.
             </p>
           </div>
@@ -130,7 +130,7 @@ export function ProductConfigurator({
           <section>
             <div className="flex items-center justify-between">
               <p className="label">Markets</p>
-              <span className="font-mono text-[12px] text-zinc-500">
+              <span className="font-mono text-secondary text-zinc-500">
                 {currentMarkets.length} selected
               </span>
             </div>
@@ -144,7 +144,7 @@ export function ProductConfigurator({
                     type="button"
                     onClick={() => toggleMarket(code)}
                     className={cn(
-                      "rounded-md border px-2 py-1.5 text-left text-[13px] font-medium transition-colors",
+                      "rounded-md border px-2 py-1.5 text-left text-body font-medium transition-colors",
                       selected
                         ? "border-blue-300 bg-blue-50 text-blue-900"
                         : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300",
@@ -156,7 +156,7 @@ export function ProductConfigurator({
                 );
               })}
             </div>
-            <p className="mt-1.5 text-[12px] leading-4 text-zinc-500">
+            <p className="mt-1.5 text-secondary leading-5 text-zinc-500">
               India and the UK are monitoring only in this prototype; they do not add
               clause-level assessments yet.
             </p>
@@ -167,10 +167,10 @@ export function ProductConfigurator({
               <p className="label">Battery</p>
               <div>
                 <div className="flex items-baseline justify-between">
-                  <span className="text-[13px] font-medium text-zinc-800">
+                  <span className="text-body font-medium text-zinc-800">
                     Cycles to 80%
                   </span>
-                  <span className="font-mono text-[13px] text-zinc-800 tabular">
+                  <span className="font-mono text-body text-zinc-800 tabular">
                     {cycles}
                   </span>
                 </div>
@@ -188,7 +188,7 @@ export function ProductConfigurator({
                   }
                   className="mt-1.5 w-full accent-blue-700"
                 />
-                <div className="flex justify-between text-[11px] text-zinc-400">
+                <div className="flex justify-between text-caption text-zinc-500">
                   <span>500</span>
                   <span>800 · EU minimum</span>
                   <span>1,200</span>
@@ -211,10 +211,10 @@ export function ProductConfigurator({
               <p className="label">Power supply</p>
               <div>
                 <div className="flex items-baseline justify-between">
-                  <span className="text-[13px] font-medium text-zinc-800">
+                  <span className="text-body font-medium text-zinc-800">
                     Max output power
                   </span>
-                  <span className="font-mono text-[13px] text-zinc-800 tabular">
+                  <span className="font-mono text-body text-zinc-800 tabular">
                     {maxOutput} W
                   </span>
                 </div>
@@ -232,7 +232,7 @@ export function ProductConfigurator({
                   }
                   className="mt-1.5 w-full accent-blue-700"
                 />
-                <div className="flex justify-between text-[11px] text-zinc-400">
+                <div className="flex justify-between text-caption text-zinc-500">
                   <span>45 W</span>
                   <span>100 W · interoperability line</span>
                   <span>240 W</span>
@@ -256,15 +256,15 @@ export function ProductConfigurator({
               onChange={(event) =>
                 onChange({ ...overrides, launchDate: event.target.value })
               }
-              className="mt-1.5 w-full rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-[13px] text-zinc-800 outline-none focus:border-blue-500"
+              className="mt-1.5 w-full rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-body text-zinc-800 outline-none focus:border-blue-500"
             />
-            <p className="mt-1.5 text-[12px] leading-4 text-zinc-500">
+            <p className="mt-1.5 text-secondary leading-5 text-zinc-500">
               Gate dates and required-by dates move with the launch date.
             </p>
           </section>
 
           <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2">
-            <p className="text-[12px] leading-4 text-amber-900">
+            <p className="text-secondary leading-5 text-amber-900">
               The executive brief uses the curated product. This panel is for what-if
               exploration; use the brief for the final recommendation.
             </p>
@@ -276,7 +276,7 @@ export function ProductConfigurator({
             type="button"
             onClick={onReset}
             disabled={!modified}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-[13px] font-medium text-zinc-700 hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-body font-medium text-zinc-700 hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <RotateCcw size={12} />
             Reset
@@ -284,7 +284,7 @@ export function ProductConfigurator({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-blue-800"
+            className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-body font-medium text-white hover:bg-blue-800"
           >
             <SlidersHorizontal size={12} />
             Done
