@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T17:47:06.948Z",
+  "generatedAt": "2026-12-14T23:53:54.418Z",
   "candidates": [
     {
       "sourceId": "eu-dpp-registry",
       "label": "European Commission: Digital Product Passport",
       "url": "https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en",
       "instrumentId": "eu-2024-1781",
-      "detectedAt": "2026-11-30T17:47:06.948Z",
+      "detectedAt": "2026-12-14T23:53:54.418Z",
       "changeType": "source_changed",
       "status": "new",
       "summary": "The source content changed. Open the official text and decide whether the clause library needs an update."
