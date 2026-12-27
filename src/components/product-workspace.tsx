@@ -126,6 +126,9 @@ export function ProductWorkspace({
   const primaryClause = primaryConstraint
     ? clauses.find((clause) => clause.id === primaryConstraint.clauseId)
     : undefined;
+  const primaryInstrument = primaryClause
+    ? instruments.find((instrument) => instrument.id === primaryClause.instrumentId)
+    : undefined;
 
   const topFindings = summary.assessments
     .filter(
@@ -188,7 +191,7 @@ export function ProductWorkspace({
               value={product.id}
               onChange={(event) => router.push(`/products/${event.target.value}/`)}
               aria-label="Switch product"
-              className="h-9 max-w-[220px] rounded-md border border-zinc-300 bg-white px-2 text-body font-medium text-zinc-700 outline-none focus:border-blue-500"
+              className="h-9 max-w-[220px] rounded-[3px] border border-zinc-300 bg-surface px-2 text-body font-medium text-ink-soft outline-none focus:border-indigo"
             >
               {products.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -199,15 +202,18 @@ export function ProductWorkspace({
             {productDecisions.length > 0 ? (
               <Link
                 href={`/brief/${product.id}/`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-blue-700 px-3 text-body font-medium text-white hover:bg-blue-800"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[3px] bg-indigo px-3 text-body font-semibold text-paper transition-colors hover:bg-indigo-deep"
               >
                 <FileText size={14} />
                 Open brief
+                <span aria-hidden className="text-gold">
+                  →
+                </span>
               </Link>
             ) : null}
             <Link
               href="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 text-body font-medium text-zinc-700 hover:border-zinc-400"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-zinc-300 bg-surface px-3 text-body font-medium text-ink-soft hover:border-ink"
             >
               <ArrowLeft size={14} />
               Portfolio
@@ -217,22 +223,22 @@ export function ProductWorkspace({
       />
 
       {modified ? (
-        <div className="mb-4 flex flex-col gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-body text-blue-950">
+        <div className="mb-4 flex flex-col gap-2 border border-amber-300 bg-amber-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-body text-amber-950">
             <span className="font-semibold">Custom scenario.</span> The assessment is
             live. The executive brief still uses the curated product.
           </p>
           <button
             type="button"
             onClick={() => setOverrides({})}
-            className="text-left text-body font-semibold text-blue-800 hover:text-blue-950"
+            className="text-left text-body font-semibold text-indigo hover:text-indigo-deep"
           >
             Reset to curated product
           </button>
         </div>
       ) : null}
 
-      <div className="mb-4 grid gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="mb-4 grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-6">
         {[
           {
             label: "Markets",
@@ -256,9 +262,9 @@ export function ProductWorkspace({
             value: <StatusPill status={summary.overall} />,
           },
         ].map((item) => (
-          <div key={item.label} className="bg-white px-3 py-2.5">
+          <div key={item.label} className="bg-surface px-3 py-2.5">
             <p className="label">{item.label}</p>
-            <div className="mt-1 text-body font-medium text-zinc-800">
+            <div className="mt-1 text-body font-medium text-ink">
               {item.value}
             </div>
           </div>
@@ -266,19 +272,20 @@ export function ProductWorkspace({
       </div>
 
       {primaryConstraint && primaryClause ? (
-        <div className="mb-4 flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-4 flex flex-col gap-3 border border-red-200 bg-red-50 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white text-red-700">
-              <ShieldAlert size={15} />
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-red-600 text-surface">
+              <ShieldAlert size={16} />
             </span>
             <div>
-              <p className="text-caption font-semibold uppercase tracking-[0.12em] text-red-700">
-                Can’t sell as-is
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-red-700">
+                Can’t sell as-is · {primaryClause.articleRef}
+                {primaryInstrument ? ` · ${primaryInstrument.shortId}` : ""}
               </p>
-              <p className="mt-0.5 text-body font-semibold text-red-950">
+              <p className="mt-1 text-[17px] font-bold leading-snug tracking-[-0.01em] text-red-950">
                 {primaryClause.title}
               </p>
-              <p className="mt-0.5 text-body leading-5 text-red-800">
+              <p className="mt-1 text-body leading-5 text-red-900">
                 {primaryConstraint.reasons[0]}
               </p>
             </div>
@@ -286,7 +293,7 @@ export function ProductWorkspace({
           <button
             type="button"
             onClick={() => openClause(primaryClause.id)}
-            className="inline-flex shrink-0 items-center gap-1 text-body font-semibold text-red-800 hover:text-red-950"
+            className="inline-flex shrink-0 items-center gap-1 self-start rounded-[3px] border border-red-300 bg-surface px-3 py-1.5 text-secondary font-semibold text-red-800 hover:border-red-600 sm:self-auto"
           >
             Open requirement
             <ArrowRight size={13} />
@@ -321,7 +328,7 @@ export function ProductWorkspace({
         />
       </div>
 
-      <nav className="sticky top-0 z-10 -mx-4 mb-5 border-b border-zinc-200 bg-paper/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:top-[49px] lg:-mx-8 lg:px-8">
+      <nav className="sticky top-0 z-10 -mx-4 mb-5 border-b border-ink bg-paper/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:top-[52px] lg:-mx-8 lg:px-8">
         <div className="flex gap-1 overflow-x-auto">
           {TABS.map((item) => (
             <button
@@ -329,16 +336,16 @@ export function ProductWorkspace({
               type="button"
               onClick={() => selectTab(item.id)}
               className={cn(
-                "whitespace-nowrap border-b-2 px-3 py-2.5 text-body font-medium transition-colors",
+                "whitespace-nowrap border-b-[3px] px-3 py-2.5 text-body font-medium transition-colors",
                 tab === item.id
-                  ? "border-blue-700 text-blue-800"
-                  : "border-transparent text-zinc-500 hover:text-zinc-900",
+                  ? "border-gold font-semibold text-ink"
+                  : "border-transparent text-muted hover:text-ink",
               )}
             >
               {item.label}
             </button>
           ))}
-          <span className="ml-auto hidden items-center whitespace-nowrap font-mono text-secondary text-zinc-500 sm:flex">
+          <span className="ml-auto hidden items-center whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.06em] text-muted sm:flex">
             As of {formatDate(DEMO_AS_OF)}
           </span>
         </div>
@@ -381,7 +388,7 @@ export function ProductWorkspace({
               }
             >
               {topFindings.length === 0 ? (
-                <div className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2.5">
+                <div className="flex items-start gap-2 rounded-[2px] border border-emerald-200 bg-emerald-50 px-3 py-2.5">
                   <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-600" />
                   <p className="text-body leading-5 text-emerald-900">
                     No open blockers or at-risk findings in the current assessment.
@@ -397,7 +404,7 @@ export function ProductWorkspace({
                         key={`${finding.clauseId}-${finding.market}`}
                         type="button"
                         onClick={() => openClause(finding.clauseId)}
-                        className="w-full rounded-md border border-zinc-200 px-3 py-2.5 text-left transition-colors hover:border-blue-200 hover:bg-blue-50/40"
+                        className="w-full rounded-[2px] border border-zinc-200 px-3 py-2.5 text-left transition-colors hover:border-blue-200 hover:bg-blue-50/40"
                       >
                         <div className="flex flex-wrap items-center gap-1.5">
                           <StatusPill status={finding.overall} />
@@ -455,7 +462,7 @@ export function ProductWorkspace({
                     <span>Decided by: {productOutcome.decidedBy}</span>
                     <span>Decided: {formatDate(productOutcome.decidedAt)}</span>
                   </div>
-                  <div className="mt-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2">
+                  <div className="mt-2 rounded-[2px] border border-emerald-200 bg-emerald-50 px-3 py-2">
                     <p className="text-caption font-semibold uppercase tracking-wide text-emerald-700">
                       Rationale
                     </p>
@@ -486,7 +493,7 @@ export function ProductWorkspace({
                     <span>Owner: {nextDecision.owner}</span>
                     <span>Decision date: {formatDate(nextDecision.decisionDate)}</span>
                   </div>
-                  <div className="mt-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2">
+                  <div className="mt-2 rounded-[2px] border border-emerald-200 bg-emerald-50 px-3 py-2">
                     <p className="text-caption font-semibold uppercase tracking-wide text-emerald-700">
                       Recommendation
                     </p>
@@ -536,7 +543,7 @@ export function ProductWorkspace({
               <button
                 type="button"
                 onClick={() => setConfigOpen(true)}
-                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-zinc-900 px-3 py-2 text-body font-medium text-white hover:bg-zinc-800"
+                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-[2px] bg-zinc-900 px-3 py-2 text-body font-medium text-white hover:bg-zinc-800"
               >
                 <SlidersHorizontal size={13} />
                 Open customizer
@@ -595,8 +602,8 @@ export function ProductWorkspace({
 
       {tab === "schedule" ? (
         <div className="space-y-4" data-tour="product-schedule">
-          <div className="rounded-lg border border-zinc-200 bg-white px-4 py-3">
-            <p className="text-body leading-5 text-zinc-700">
+          <div className="border border-rule bg-surface px-4 py-3">
+            <p className="text-body leading-5 text-ink-soft">
               The bar runs from the <strong>required-by date</strong> to the{" "}
               <strong>design freeze</strong>. The dot is the date you need a decision.
               Red means the decision is already late.

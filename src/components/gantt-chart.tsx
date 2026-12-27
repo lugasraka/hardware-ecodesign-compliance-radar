@@ -141,20 +141,27 @@ export function GanttChart({
     >
       <div className="overflow-x-auto">
         <div className="min-w-[980px]">
-          <div className="grid grid-cols-[230px_1fr] border-b border-zinc-200 bg-zinc-50/60">
+          <div className="grid grid-cols-[290px_1fr] border-b border-zinc-200 bg-zinc-50/60">
             <div className="px-3 py-2 text-caption font-semibold uppercase tracking-[0.1em] text-zinc-500">
               Workstream
             </div>
             <div className="relative h-8">
-              {ticks.map((tick) => (
-                <div
-                  key={tick}
-                  className="absolute top-0 h-full border-l border-zinc-200 pl-1.5 pt-2 font-mono text-caption text-zinc-500"
-                  style={{ left: `${percentBetween(tick, start, end)}%` }}
-                >
-                  {formatMonth(tick)}
-                </div>
-              ))}
+              {ticks.map((tick, index) => {
+                const isLast = index === ticks.length - 1;
+                return (
+                  <div
+                    key={tick}
+                    className={
+                      isLast
+                        ? "absolute top-0 h-full -translate-x-full pr-1.5 pt-2 text-right font-mono text-caption text-zinc-500"
+                        : "absolute top-0 h-full border-l border-zinc-200 pl-1.5 pt-2 font-mono text-caption text-zinc-500"
+                    }
+                    style={{ left: `${percentBetween(tick, start, end)}%` }}
+                  >
+                    {formatMonth(tick)}
+                  </div>
+                );
+              })}
               <div
                 className="absolute top-0 z-10 h-full border-l-2 border-dashed border-blue-500"
                 style={{ left: `${asOfPercent}%` }}
@@ -168,7 +175,7 @@ export function GanttChart({
             return (
               <div
                 key={gate}
-                className="grid grid-cols-[230px_1fr] border-b border-zinc-100 bg-white"
+                className="grid grid-cols-[290px_1fr] border-b border-zinc-100 bg-white"
               >
                 <div className="flex items-center gap-2 px-3 py-1.5">
                   <span className="h-2 w-2 rotate-45 bg-zinc-700" />
@@ -208,10 +215,13 @@ export function GanttChart({
             return (
               <div
                 key={`${row.clause.id}-${row.assessment.market}`}
-                className="grid grid-cols-[230px_1fr] border-b border-zinc-100"
+                className="grid grid-cols-[290px_1fr] border-b border-zinc-100"
               >
                 <div className="flex flex-col justify-center px-3 py-1.5">
-                  <span className="truncate text-secondary font-medium text-zinc-800">
+                  <span
+                    className="text-secondary font-medium leading-tight text-zinc-800"
+                    title={row.clause.title}
+                  >
                     {row.clause.title}
                   </span>
                   <span className="mt-0.5 font-mono text-caption text-zinc-500">
@@ -261,10 +271,13 @@ export function GanttChart({
             return (
               <div
                 key={milestone.id}
-                className="grid grid-cols-[230px_1fr] border-b border-zinc-100 bg-violet-50/30"
+                className="grid grid-cols-[290px_1fr] border-b border-zinc-100 bg-violet-50/30"
               >
                 <div className="flex flex-col justify-center px-3 py-1.5">
-                  <span className="truncate text-secondary font-medium text-violet-900">
+                  <span
+                    className="text-secondary font-medium leading-tight text-violet-900"
+                    title={milestone.title}
+                  >
                     {milestone.title}
                   </span>
                   <span className="mt-0.5 font-mono text-caption text-violet-500">

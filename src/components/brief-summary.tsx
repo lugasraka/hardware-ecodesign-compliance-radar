@@ -9,12 +9,12 @@ import { cn, formatUsd } from "@/lib/utils";
 type BriefSummaryVariant = "screen" | "print";
 
 const SCREEN = {
-  root: "mx-auto max-w-[920px] rounded-lg border border-zinc-200 bg-white px-6 py-7 shadow-sm sm:px-9 sm:py-9",
-  header: "border-b-2 border-zinc-900 pb-4",
-  eyebrow: "text-caption font-semibold uppercase tracking-[0.18em] text-blue-700",
-  headerNote: "text-eyebrow font-medium uppercase tracking-[0.14em] text-zinc-500",
-  title: "mt-2 text-2xl font-semibold leading-tight tracking-tight text-zinc-950",
-  question: "mt-1 text-body leading-5 text-zinc-600",
+  root: "mx-auto max-w-[920px] rounded-[3px] border border-rule bg-surface px-6 py-7 sm:px-9 sm:py-9",
+  header: "border-b-2 border-ink pb-4",
+  eyebrow: "font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo",
+  headerNote: "font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted",
+  title: "serif mt-2.5 text-[28px] font-semibold leading-[1.15] tracking-[-0.01em] text-ink",
+  question: "mt-1.5 text-body leading-5 text-muted",
   metaGrid: "mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-caption sm:grid-cols-5",
   metaLabel: "text-eyebrow uppercase tracking-[0.1em] text-zinc-500",
   metaValue: "mt-0.5 font-medium leading-5 text-zinc-800",
@@ -22,21 +22,21 @@ const SCREEN = {
   sectionTitle: "text-secondary font-semibold uppercase tracking-[0.12em] text-zinc-500",
   sectionNote: "text-eyebrow text-zinc-500",
   twoCol: "grid gap-3 sm:grid-cols-2",
-  ask: "rounded-md border border-blue-200 bg-blue-50 px-4 py-3",
+  ask: "rounded-[2px] border border-blue-200 bg-blue-50 px-4 py-3",
   askLabel: "text-eyebrow font-semibold uppercase tracking-[0.14em] text-blue-700",
   askText: "mt-1 text-body font-semibold leading-5 text-blue-950",
-  rec: "rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3",
+  rec: "rounded-[2px] border border-emerald-200 bg-emerald-50 px-4 py-3",
   recLabel: "text-eyebrow font-semibold uppercase tracking-[0.14em] text-emerald-700",
   recText: "mt-1 text-secondary leading-5 text-emerald-950",
   bullets: "mt-2 space-y-1.5",
   bullet: "flex gap-2 text-secondary leading-5 text-zinc-700",
   bulletDot: "mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-400",
   kpiGrid: "grid grid-cols-2 gap-2 sm:grid-cols-4",
-  kpi: "rounded border border-zinc-200 bg-zinc-50 px-3 py-2",
+  kpi: "rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 py-2",
   kpiLabel: "text-eyebrow uppercase tracking-[0.1em] text-zinc-500",
   kpiValue: "mt-0.5 text-lg font-semibold tabular",
-  tableWrap: "mt-2 overflow-x-auto rounded border border-zinc-200",
-  table: "w-full border-collapse text-left",
+  tableWrap: "mt-2 overflow-x-auto rounded-[2px] border border-zinc-200",
+  table: "w-full min-w-[560px] border-collapse text-left sm:min-w-0",
   th: "border-b border-zinc-200 bg-zinc-50 px-2 py-1.5 text-caption font-semibold uppercase tracking-wide text-zinc-500",
   td: "border-b border-zinc-100 px-2 py-2 align-top text-caption leading-5 text-zinc-600 last:border-0",
   bodyText: "mt-1 text-body leading-5 text-zinc-700",
@@ -44,7 +44,7 @@ const SCREEN = {
   optionLabel: "mt-0.5 text-body font-medium leading-5 text-zinc-900",
   optionMeta: "mt-0.5 font-mono text-eyebrow text-zinc-500",
   recommended:
-    "rounded-full bg-blue-700 px-1.5 py-0.5 text-eyebrow font-semibold uppercase tracking-wide text-white",
+    "rounded-[2px] bg-indigo px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-paper",
   score: "text-center font-mono text-body font-semibold text-zinc-900 tabular",
   footer: "mt-5 border-t border-zinc-200 pt-3",
   footerText: "text-caption leading-5 text-zinc-500",
@@ -65,20 +65,20 @@ const PRINT = {
   sectionTitle: "text-[7pt] font-semibold uppercase tracking-[0.1em] text-zinc-500",
   sectionNote: "text-[6pt] text-zinc-500",
   twoCol: "grid grid-cols-2 gap-2",
-  ask: "rounded border border-blue-200 bg-blue-50 px-2 py-1.5",
+  ask: "rounded-[2px] border border-blue-200 bg-blue-50 px-2 py-1.5",
   askLabel: "text-[6pt] font-semibold uppercase tracking-[0.1em] text-blue-700",
   askText: "mt-0.5 text-[8.5pt] font-semibold leading-[1.25] text-blue-950",
-  rec: "rounded border border-emerald-200 bg-emerald-50 px-2 py-1.5",
+  rec: "rounded-[2px] border border-emerald-200 bg-emerald-50 px-2 py-1.5",
   recLabel: "text-[6pt] font-semibold uppercase tracking-[0.1em] text-emerald-700",
   recText: "mt-0.5 text-[8pt] leading-[1.25] text-emerald-950",
   bullets: "mt-1 space-y-0.5",
   bullet: "flex gap-1.5 text-[8pt] leading-[1.25] text-zinc-700",
   bulletDot: "mt-[0.45em] h-0.5 w-0.5 shrink-0 rounded-full bg-zinc-400",
   kpiGrid: "grid grid-cols-4 gap-1.5",
-  kpi: "rounded border border-zinc-200 bg-zinc-50 px-2 py-1",
+  kpi: "rounded-[2px] border border-zinc-200 bg-zinc-50 px-2 py-1",
   kpiLabel: "text-[6pt] uppercase tracking-[0.08em] text-zinc-500",
   kpiValue: "mt-0.5 text-[12pt] font-semibold tabular",
-  tableWrap: "mt-1 rounded border border-zinc-200",
+  tableWrap: "mt-1 rounded-[2px] border border-zinc-200",
   table: "w-full border-collapse text-left",
   th: "border-b border-zinc-200 bg-zinc-50 px-1 py-0.5 text-[6pt] font-semibold uppercase tracking-wide text-zinc-500",
   td: "border-b border-zinc-100 px-1 py-1 align-top text-[7.5pt] leading-[1.2] text-zinc-600 last:border-0",
@@ -88,6 +88,7 @@ const PRINT = {
   optionMeta: "mt-0.5 font-mono text-[6.5pt] text-zinc-500",
   recommended:
     "rounded-full bg-blue-700 px-1 py-0.5 text-[5.5pt] font-semibold uppercase tracking-wide text-white",
+  // print keeps its compact badge; colours remap to the Statute Book palette
   score: "text-center font-mono text-[8.5pt] font-semibold text-zinc-900 tabular",
   footer: "mt-2.5 border-t border-zinc-200 pt-1.5",
   footerText: "text-[6.5pt] leading-[1.25] text-zinc-500",
@@ -217,6 +218,11 @@ export function BriefSummary({
           <h2 className={styles.sectionTitle}>Options at a glance</h2>
           <p className={styles.sectionNote}>Scores 1 to 5, 5 = best</p>
         </div>
+        {!isPrint ? (
+            <p className="mt-2 text-[11px] text-muted sm:hidden">
+              Swipe sideways to see every column →
+            </p>
+          ) : null}
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <thead>
@@ -283,6 +289,11 @@ export function BriefSummary({
       {owners.length > 0 ? (
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Owners and gates</h2>
+          {!isPrint ? (
+            <p className="mt-2 text-[11px] text-muted sm:hidden">
+              Swipe sideways to see every column →
+            </p>
+          ) : null}
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>
@@ -319,6 +330,11 @@ export function BriefSummary({
       {topRisks.length > 0 ? (
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Top risks</h2>
+          {!isPrint ? (
+            <p className="mt-2 text-[11px] text-muted sm:hidden">
+              Swipe sideways to see every column →
+            </p>
+          ) : null}
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>

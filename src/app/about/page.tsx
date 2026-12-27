@@ -61,7 +61,7 @@ export default function AboutPage() {
         actions={
           <Link
             href="/products/phone-orbit-2028/"
-            className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-2 text-body font-medium text-white hover:bg-blue-800"
+            className="inline-flex items-center gap-1.5 rounded-[2px] bg-blue-700 px-3 py-2 text-body font-medium text-white hover:bg-blue-800"
           >
             Start the demo
             <ArrowRight size={14} />
@@ -185,7 +185,7 @@ export default function AboutPage() {
         </Panel>
       </div>
 
-      <div className="mt-5 rounded-lg border border-zinc-200 bg-white px-4 py-3">
+      <div className="mt-5 rounded-[3px] border border-zinc-200 bg-white px-4 py-3">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2">
             <FileText size={14} className="mt-0.5 shrink-0 text-zinc-500" />

@@ -4,7 +4,7 @@ import { ArrowLeft, Radar } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
-      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-700 text-white">
+      <span className="flex h-10 w-10 items-center justify-center rounded-[3px] bg-blue-700 text-white">
         <Radar size={19} />
       </span>
       <p className="mt-4 label">404</p>
@@ -17,7 +17,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-2 text-body font-medium text-white hover:bg-blue-800"
+        className="mt-4 inline-flex items-center gap-1.5 rounded-[2px] bg-blue-700 px-3 py-2 text-body font-medium text-white hover:bg-blue-800"
       >
         <ArrowLeft size={13} />
         Back to portfolio

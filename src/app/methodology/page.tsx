@@ -63,7 +63,7 @@ function Section({
 
 function Code({ children }: { children: React.ReactNode }) {
   return (
-    <pre className="overflow-x-auto rounded-md border border-zinc-200 bg-zinc-50 p-3 font-mono text-secondary leading-5 text-zinc-700">
+    <pre className="overflow-x-auto rounded-[2px] border border-zinc-200 bg-zinc-50 p-3 font-mono text-secondary leading-5 text-zinc-700">
       {children}
     </pre>
   );
@@ -107,7 +107,7 @@ export default function MethodologyPage() {
         </div>
       </header>
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-zinc-200 bg-white px-4 py-3">
         <p className="text-secondary text-zinc-600">
           <span className="font-medium text-zinc-900">Regulatory data:</span> last
           verified {formatDate(DATA_LAST_VERIFIED)}. Next review{" "}
@@ -130,7 +130,7 @@ export default function MethodologyPage() {
         </div>
       </div>
 
-      <div className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-5">
+      <div className="mb-6 rounded-[3px] border border-blue-200 bg-blue-50 p-5">
         <p className="label text-blue-700">TL;DR</p>
         <div className="mt-2 grid gap-3 sm:grid-cols-3">
           <p className="text-secondary leading-5 text-blue-950">
@@ -155,7 +155,7 @@ export default function MethodologyPage() {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="block rounded px-2 py-1 text-body text-zinc-600 hover:bg-white hover:text-blue-700"
+                className="block rounded-[2px] px-2 py-1 text-body text-zinc-600 hover:bg-white hover:text-blue-700"
               >
                 {section.label}
               </a>
@@ -194,7 +194,7 @@ export default function MethodologyPage() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-md border border-zinc-200 bg-white px-3 py-2.5"
+                  className="rounded-[2px] border border-zinc-200 bg-white px-3 py-2.5"
                 >
                   <p className="text-body font-semibold text-zinc-900">{item.title}</p>
                   <p className="mt-1 text-secondary leading-5 text-zinc-500">{item.body}</p>
@@ -227,7 +227,7 @@ export default function MethodologyPage() {
               value, and the expected value. The trace makes the assessment auditable and
               gives the tests something precise to assert.
             </p>
-            <div className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2.5">
+            <div className="rounded-[2px] border border-blue-200 bg-blue-50 px-3 py-2.5">
               <p className="text-secondary font-semibold uppercase tracking-wide text-blue-700">
                 Why the compliance path has no LLM
               </p>
@@ -279,7 +279,7 @@ A ≥ 4.00 · B ≥ 3.35 · C ≥ 2.55 · D ≥ 1.75 · E ≥ 1.00`}</Code>
               scores, tool scores, spare-parts levels, update-duration score, and
               repair-information score. Golden tests cover the result.
             </p>
-            <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2.5">
+            <div className="rounded-[2px] border border-amber-200 bg-amber-50 px-3 py-2.5">
               <p className="text-secondary font-semibold uppercase tracking-wide text-amber-700">
                 The EU score is not the French index
               </p>
@@ -297,7 +297,7 @@ A ≥ 4.00 · B ≥ 3.35 · C ≥ 2.55 · D ≥ 1.75 · E ≥ 1.00`}</Code>
               These corrections changed the model after I read the primary sources. They
               are also the details most likely to be challenged in a review.
             </p>
-            <div className="overflow-hidden rounded-md border border-zinc-200">
+            <div className="overflow-hidden rounded-[2px] border border-zinc-200">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-zinc-200 bg-zinc-50">
@@ -372,7 +372,7 @@ A ≥ 4.00 · B ≥ 3.35 · C ≥ 2.55 · D ≥ 1.75 · E ≥ 1.00`}</Code>
               The dataset is a curated snapshot, not a live feed. Each instrument has an
               official source and a last-verified date. It does not replace legal review.
             </p>
-            <div className="overflow-hidden rounded-md border border-zinc-200">
+            <div className="overflow-hidden rounded-[2px] border border-zinc-200">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-zinc-200 bg-zinc-50">
@@ -459,7 +459,7 @@ A ≥ 4.00 · B ≥ 3.35 · C ≥ 2.55 · D ≥ 1.75 · E ≥ 1.00`}</Code>
               ].map((item) => (
                 <div
                   key={item}
-                  className="flex gap-2 rounded border border-zinc-200 bg-white px-2.5 py-2"
+                  className="flex gap-2 rounded-[2px] border border-zinc-200 bg-white px-2.5 py-2"
                 >
                   <ShieldCheck size={12} className="mt-0.5 shrink-0 text-zinc-500" />
                   <p className="text-secondary leading-5 text-zinc-600">{item}</p>
@@ -486,7 +486,7 @@ A ≥ 4.00 · B ≥ 3.35 · C ≥ 2.55 · D ≥ 1.75 · E ≥ 1.00`}</Code>
                 </li>
               ))}
             </ol>
-            <div className="mt-4 flex items-center gap-2 rounded-md border border-zinc-200 bg-white px-3 py-2">
+            <div className="mt-4 flex items-center gap-2 rounded-[2px] border border-zinc-200 bg-white px-3 py-2">
               <Gavel size={14} className="shrink-0 text-zinc-500" />
               <p className="text-caption leading-5 text-zinc-500">
                 The design rationale says what is modeled and what is not. A tool that
@@ -495,7 +495,7 @@ A ≥ 4.00 · B ≥ 3.35 · C ≥ 2.55 · D ≥ 1.75 · E ≥ 1.00`}</Code>
             </div>
           </Section>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-white px-4 py-3">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-zinc-200 bg-white px-4 py-3">
             <div className="flex items-center gap-2">
               <BookOpen size={15} className="text-zinc-500" />
               <p className="text-secondary text-zinc-600">

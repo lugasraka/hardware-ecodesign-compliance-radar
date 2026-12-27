@@ -1,15 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  ChevronRight,
-  CircleAlert,
-  FileText,
-  Radar,
-  ScanSearch,
-} from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { clauses } from "@/data/clauses";
 import { decisions } from "@/data/decisions";
 import { instruments } from "@/data/instruments";
@@ -26,11 +18,32 @@ import { MilestoneList } from "@/components/milestone-list";
 import { PortfolioHeatmap } from "@/components/portfolio-heatmap";
 import {
   CoverageBar,
-  KpiCard,
-  Panel,
   PageHeader,
+  Panel,
+  Stat,
+  StatBand,
 } from "@/components/primitives";
 import { StartTourButton } from "@/components/start-tour-button";
+
+const HERO_PRODUCT_ID = "phone-orbit-2028";
+const HERO_DECISION_ID = "dec-art11-2028";
+
+function highlightPhrase(text: string, phrase: string) {
+  const index = text.indexOf(phrase);
+  if (index === -1) return text;
+  return (
+    <>
+      {text.slice(0, index)}
+      <mark
+        className="px-0.5 text-inherit"
+        style={{ background: "linear-gradient(transparent 52%, #efc65b 52%)" }}
+      >
+        {phrase}
+      </mark>
+      {text.slice(index + phrase.length)}
+    </>
+  );
+}
 
 export default function PortfolioPage() {
   const summaries = getPortfolioSummary(products, clauses, instruments, DEMO_AS_OF);
@@ -67,176 +80,92 @@ export default function PortfolioPage() {
   const pendingDecisions = decisions.filter((decision) =>
     isDecisionPending(decision, outcomes[decision.id]),
   );
-  const dueSoon = pendingDecisions.filter(
-    (decision) =>
-      decision.decisionDate >= DEMO_AS_OF &&
-      decision.decisionDate <= addDays(DEMO_AS_OF, 90),
-  );
+  const dueSoon = pendingDecisions
+    .filter(
+      (decision) =>
+        decision.decisionDate >= DEMO_AS_OF &&
+        decision.decisionDate <= addDays(DEMO_AS_OF, 90),
+    )
+    .sort((a, b) => a.decisionDate.localeCompare(b.decisionDate));
 
   const topRisks = [...risks]
     .filter((risk) => risk.status !== "closed")
     .sort((a, b) => b.likelihood * b.impact - a.likelihood * a.impact)
-    .slice(0, 5);
+    .slice(0, 4);
 
-  const marketCount = new Set(products.flatMap((product) => product.markets)).size;
+  const article11 = clauses.find(
+    (clause) => clause.id === "eu-batt-art11-removability",
+  );
+  const article11Instrument = instruments.find(
+    (instrument) => instrument.id === article11?.instrumentId,
+  );
+  const operativeClause = article11?.legalText.split("...")[0]?.trim() ?? "";
 
   return (
     <div>
       <PageHeader
-        eyebrow="Portfolio review · Q4 2026"
+        eyebrow={
+          <>
+            <span className="block font-semibold text-indigo">§ 01</span>
+            <span className="block whitespace-nowrap">Q4 review</span>
+            <span className="block whitespace-nowrap">Vol. 2026 · No 11</span>
+            <span className="block whitespace-nowrap">20 Nov 2026</span>
+          </>
+        }
         title="What needs a decision."
         description={`${productsWithBlockers} products have market-access blockers. ${dueSoon.length} executive decisions are due in the next 90 days. Start with the battery decision, then scan the portfolio.`}
+        actions={
+          <>
+            <Link
+              href={`/products/${HERO_PRODUCT_ID}/`}
+              className="inline-flex items-center gap-1.5 rounded-[3px] bg-indigo px-3.5 py-2 text-body font-semibold text-paper transition-colors hover:bg-indigo-deep"
+            >
+              Follow the battery decision
+              <ArrowRight size={14} className="text-gold" />
+            </Link>
+            <StartTourButton className="lg:hidden" />
+          </>
+        }
       />
 
-      <section className="mb-5 overflow-hidden rounded-xl border border-blue-200 bg-blue-50">
-        <div className="grid gap-5 p-5 lg:grid-cols-[1.35fr_1fr]">
-          <div>
-            <p className="label text-blue-700">Start here</p>
-            <h2 className="mt-1 max-w-2xl text-xl font-semibold tracking-tight text-blue-950 sm:text-2xl">
-              Follow one decision from regulation to recommendation.
-            </h2>
-            <p className="mt-2 max-w-xl text-body leading-5 text-blue-900">
-              A guided path through one product&apos;s blocker and the executive
-              brief. The full ledger and methodology are here when you need them.
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Link
-                href="/products/phone-orbit-2028/"
-                className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-2 text-body font-medium text-white hover:bg-blue-800"
-              >
-                Follow the battery decision
-                <ArrowRight size={14} />
-              </Link>
-              <StartTourButton />
-            </div>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-            <Link
-              href="#portfolio-detail"
-              className="group flex items-start gap-3 rounded-lg border border-blue-200 bg-white px-3 py-2.5 hover:border-blue-300"
-            >
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-700">
-                <ScanSearch size={14} />
-              </span>
-              <span>
-                <span className="block text-body font-medium text-zinc-900">
-                  Scan the portfolio
-                </span>
-                <span className="mt-0.5 block text-secondary leading-5 text-zinc-500">
-                  Heatmap, top risks, regulatory watch, coverage
-                </span>
-              </span>
-              <ChevronRight
-                size={13}
-                className="ml-auto mt-1 shrink-0 text-zinc-500 group-hover:text-blue-600"
-              />
-            </Link>
-            <Link
-              href="/methodology/"
-              className="group flex items-start gap-3 rounded-lg border border-blue-200 bg-white px-3 py-2.5 hover:border-blue-300"
-            >
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-700">
-                <BookOpen size={14} />
-              </span>
-              <span>
-                <span className="block text-body font-medium text-zinc-900">
-                  Read the methodology
-                </span>
-                <span className="mt-0.5 block text-secondary leading-5 text-zinc-500">
-                  Engine, scheduling model, sources, limits
-                </span>
-              </span>
-              <ChevronRight
-                size={13}
-                className="ml-auto mt-1 shrink-0 text-zinc-500 group-hover:text-blue-600"
-              />
-            </Link>
-          </div>
+      <div className="mb-6 flex gap-6">
+        <div className="hidden w-[124px] shrink-0 pt-3 font-mono text-[11px] uppercase leading-[1.55] tracking-[0.04em] text-muted lg:block">
+          <span className="block font-semibold text-indigo">§ 02</span>
+          <span className="block">Situation</span>
+          <span className="block">at a glance</span>
         </div>
-      </section>
-
-      <div className="grid gap-3 sm:grid-cols-3">
-        <KpiCard
-          label="Can’t sell as-is"
-          value={productsWithBlockers}
-          detail={`${blockers} market-access findings across ${products.length} products`}
-          tone="danger"
-          href="#portfolio-detail"
-        />
-        <KpiCard
-          label="Decisions due"
-          value={dueSoon.length}
-          detail={
-            dueSoon[0]
-              ? `next: ${formatDate(dueSoon[0].decisionDate)}`
-              : "no decisions in the next 90 days"
-          }
-          tone="info"
-          href="/brief/phone-orbit-2028/"
-        />
-        <KpiCard
-          label="Revenue exposed"
-          value={formatUsd(exposure.base)}
-          detail={`${formatUsd(exposure.low)} to ${formatUsd(exposure.high)} range`}
-          tone="danger"
-        />
+        <StatBand className="flex-1">
+          <Stat
+            label="Cannot sell as-is"
+            value={`${productsWithBlockers} / ${products.length}`}
+            unit="products blocked"
+            detail={`${blockers} market-access findings across ${products.length} products`}
+            tone="danger"
+          />
+          <Stat
+            label="Decisions due · next 90 days"
+            value={dueSoon.length}
+            unit={dueSoon[0] ? `next ${formatDate(dueSoon[0].decisionDate)}` : "none due"}
+            detail={`${pendingDecisions.length} pending in the decision register`}
+            tone="info"
+          />
+          <Stat
+            label="Revenue exposed"
+            value={formatUsd(exposure.base)}
+            detail={`${formatUsd(exposure.low)} – ${formatUsd(exposure.high)} range`}
+            tone="danger"
+          />
+        </StatBand>
       </div>
 
-      <Panel
-        className="mt-5"
-        tour="portfolio-due"
-        title="Decisions that need attention"
-        description="The next executive calls, ordered by decision date. Open one to see the executive summary and one-page PDF."
-        action={
-          <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-secondary text-zinc-600">
-            {pendingDecisions.length} pending
-          </span>
-        }
-      >
-        <DecisionList decisions={decisions} summaries={summaries} />
-      </Panel>
-
-      <Panel
-        className="mt-5"
-        tour="decision-log"
-        title="Decision log"
-        description="Decisions recorded in this browser. Open one to review the rationale or change it."
-      >
-        <DecisionLog decisions={decisions} summaries={summaries} />
-      </Panel>
-
-      <details
-        id="portfolio-detail"
-        className="group mt-5 scroll-mt-24 rounded-lg border border-zinc-200 bg-white"
-      >
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
-          <div>
-            <p className="text-body font-semibold tracking-tight text-zinc-900">
-              Portfolio detail
-            </p>
-            <p className="mt-0.5 text-body text-zinc-500">
-              Heatmap, top risks, regulatory watch, and coverage. Open when you want the
-              full picture.
-            </p>
-          </div>
-          <span className="flex shrink-0 items-center gap-1 text-body font-medium text-blue-700">
-            <span className="group-open:hidden">Open</span>
-            <span className="hidden group-open:inline">Close</span>
-            <ChevronRight
-              size={13}
-              className="transition-transform group-open:rotate-90"
-            />
-          </span>
-        </summary>
-
-        <div className="space-y-5 border-t border-zinc-200 p-4">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_388px]">
+        <div className="min-w-0 space-y-5">
           <Panel
-            title="Portfolio heatmap"
-            description="Worst status per product and regulatory instrument. Numbers show market-access blockers, or at-risk findings when there are no blockers."
+            title="Consolidated schedule"
+            description="Worst status per product and regulatory instrument. The cell number is market-access blockers, else at-risk findings."
             action={
-              <span className="text-secondary text-zinc-500">
-                {products.length} products · {marketCount} markets · {clauses.length}{" "}
-                clauses
+              <span className="font-mono text-[11px] text-muted">
+                {products.length} products · {clauses.length} clauses · {blockers} blockers
               </span>
             }
             bodyClassName="p-0"
@@ -245,43 +174,38 @@ export default function PortfolioPage() {
               summaries={summaries}
               clauses={clauses}
               instruments={instruments}
+              emphasisId={HERO_PRODUCT_ID}
             />
           </Panel>
 
-          <div className="grid gap-4 lg:grid-cols-3">
-            <Panel
-              title="Top risks"
-              description="Likelihood × impact, before mitigation."
-              action={
+          <section className="flex gap-6 border-t-[1.5px] border-ink pt-3">
+            <div className="hidden w-[124px] shrink-0 font-mono text-[11px] uppercase leading-[1.55] tracking-[0.04em] text-muted lg:block">
+              <span className="block font-semibold text-indigo">§ 03</span>
+              <span className="block">Top risks</span>
+              <span className="block">likelihood × impact</span>
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="mb-3 flex flex-wrap items-baseline justify-end gap-2">
                 <Link
                   href="/risks/"
-                  className="text-secondary font-medium text-blue-700 hover:text-blue-800"
+                  className="text-secondary font-semibold text-indigo hover:text-indigo-deep"
                 >
-                  Full register
+                  Full register →
                 </Link>
-              }
-            >
-              <div className="space-y-2.5">
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {topRisks.map((risk) => {
                   const score = risk.likelihood * risk.impact;
-                  const tone =
-                    score >= 20
-                      ? "border-red-200 bg-red-50 text-red-800"
-                      : score >= 12
-                        ? "border-amber-200 bg-amber-50 text-amber-800"
-                        : "border-zinc-200 bg-zinc-50 text-zinc-600";
                   return (
                     <div key={risk.id} className="flex items-start gap-2.5">
-                      <span
-                        className={`mt-0.5 inline-flex h-6 w-7 shrink-0 items-center justify-center rounded border text-secondary font-semibold tabular ${tone}`}
-                      >
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-ink font-mono text-[12px] font-semibold text-gold">
                         {score}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-body font-medium leading-5 text-zinc-900">
+                        <p className="text-[12px] font-semibold leading-[1.3] text-ink">
                           {risk.title}
                         </p>
-                        <p className="mt-0.5 text-secondary text-zinc-500">
+                        <p className="mt-1 text-[11px] leading-[1.4] text-muted">
                           {risk.owner} · due {formatDate(risk.dueDate)}
                         </p>
                       </div>
@@ -289,83 +213,117 @@ export default function PortfolioPage() {
                   );
                 })}
               </div>
-            </Panel>
+            </div>
+          </section>
+        </div>
 
-            <Panel
-              title="Regulatory watch"
-              description="The next milestones that can change a program decision."
-              action={
-                <Link
-                  href="/pipeline/"
-                  className="text-secondary font-medium text-blue-700 hover:text-blue-800"
-                >
-                  Pipeline
-                </Link>
-              }
-            >
-              <MilestoneList
-                milestones={milestones}
-                instruments={instruments}
-                limit={4}
-              />
-            </Panel>
+        <div className="min-w-0 space-y-4">
+          <Panel
+            tour="portfolio-due"
+            title="Decisions due"
+            description="Ordered by decision date."
+            action={
+              <span className="rounded-[2px] border border-rule bg-paper px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">
+                {pendingDecisions.length} pending
+              </span>
+            }
+            bodyClassName="p-0"
+          >
+            <DecisionList
+              decisions={decisions}
+              summaries={summaries}
+              highlightId={HERO_DECISION_ID}
+            />
+          </Panel>
 
-            <Panel
-              title="Coverage"
-              description="Unknown is not compliant."
-            >
-              <div className="space-y-4">
-                <CoverageBar
-                  value={coverage}
-                  label="Assessment coverage"
-                  detail="Applicable clauses with a technical conformity test completed."
-                />
-                <CoverageBar
-                  value={evidenceCoverage}
-                  label="Evidence readiness"
-                  detail="Applicable clauses with sufficient evidence on file."
-                />
-                <CoverageBar
-                  value={1 - late / Math.max(1, applicable.length)}
-                  label="Schedule readiness"
-                  detail="Applicable clauses with a decision window still open."
-                />
-              </div>
-              <div className="mt-4 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2">
-                <CircleAlert size={14} className="mt-0.5 shrink-0 text-amber-700" />
-                <p className="text-secondary leading-5 text-amber-900">
-                  {evidenceGaps} evidence gaps across the portfolio. A technical pass
-                  without an artifact is still a market-access risk.
+          {article11 ? (
+            <section className="card px-4 py-3">
+              <p className="whitespace-nowrap font-mono text-[11px] font-semibold uppercase tracking-normal text-indigo">
+                {article11.articleRef} · {article11Instrument?.shortId} · from 18 Feb 2027
+              </p>
+              <p className="serif mt-2 text-[15px] leading-[1.55] text-ink">
+                {highlightPhrase(operativeClause, "removable and replaceable")}
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-2.5">
+                <p className="text-[11px] text-muted">
+                  Default rule for portable batteries. Derogations are narrow and
+                  evidence-based.
                 </p>
+                <Link
+                  href={`/products/${HERO_PRODUCT_ID}/#requirements`}
+                  className="inline-flex shrink-0 items-center gap-1 text-secondary font-semibold text-indigo hover:text-indigo-deep"
+                >
+                  <FileText size={11} />
+                  Ledger
+                </Link>
               </div>
-            </Panel>
-          </div>
+            </section>
+          ) : null}
         </div>
-      </details>
+      </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-3">
-        <div className="flex items-center gap-2">
-          <Radar size={14} className="text-zinc-500" />
-          <p className="text-secondary text-zinc-500">
-            {formatPct(coverage)} assessment coverage · {formatPct(evidenceCoverage)}{" "}
-            evidence readiness · {late} late items
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link
-            href="/brief/phone-orbit-2028/"
-            className="inline-flex items-center gap-1 text-secondary font-medium text-blue-700 hover:text-blue-800"
-          >
-            <FileText size={11} />
-            Open exec brief
-          </Link>
-          <Link
-            href="/methodology/#sources"
-            className="text-secondary font-medium text-zinc-500 hover:text-blue-700"
-          >
-            Sources
-          </Link>
-        </div>
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-3">
+        <Panel title="Coverage" description="Unknown is not compliant.">
+          <div className="space-y-4">
+            <CoverageBar
+              value={coverage}
+              label="Assessment coverage"
+              detail="Applicable clauses with a technical conformity test completed."
+            />
+            <CoverageBar
+              value={evidenceCoverage}
+              label="Evidence readiness"
+              detail="Applicable clauses with sufficient evidence on file."
+            />
+            <CoverageBar
+              value={1 - late / Math.max(1, applicable.length)}
+              label="Schedule readiness"
+              detail="Applicable clauses with a decision window still open."
+            />
+          </div>
+          <div className="mt-4 border border-amber-200 bg-amber-50 px-3 py-2">
+            <p className="text-secondary leading-5 text-amber-900">
+              {evidenceGaps} evidence gaps across the portfolio. A technical pass without
+              an artifact is still a market-access risk.
+            </p>
+          </div>
+        </Panel>
+
+        <Panel
+          title="Regulatory watch"
+          description="The next milestones that can change a program decision."
+          action={
+            <Link
+              href="/pipeline/"
+              className="text-secondary font-semibold text-indigo hover:text-indigo-deep"
+            >
+              Pipeline →
+            </Link>
+          }
+        >
+          <MilestoneList milestones={milestones} instruments={instruments} limit={4} />
+        </Panel>
+
+        <Panel
+          tour="decision-log"
+          title="Decision log"
+          description="Decisions recorded in this browser. Open one to review the rationale or change it."
+        >
+          <DecisionLog decisions={decisions} summaries={summaries} />
+        </Panel>
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+        <p>
+          {formatPct(coverage)} assessment coverage · {formatPct(evidenceCoverage)}{" "}
+          evidence readiness · {late} late items
+        </p>
+        <Link
+          href="/methodology/#sources"
+          className="text-indigo hover:text-indigo-deep"
+        >
+          Sources
+        </Link>
       </div>
     </div>
   );

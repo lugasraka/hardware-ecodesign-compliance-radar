@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T12:49:45.433Z",
+  "title": "Design System: Ecodesign Compliance Radar",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Gazette Paper",
+        "canonical": "#f4f1e8",
+        "description": "Page background, footer, and the ground behind the margin rail.",
+        "tonalRamp": [
+          "#171613",
+          "#302e28",
+          "#4a4840",
+          "#66635b",
+          "#89867e",
+          "#adaba3",
+          "#cfcec8",
+          "#ecebe7"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel Surface",
+        "canonical": "#fbfaf6",
+        "description": "Panel, card, brief sheet, and control fill; --color-white remaps here.",
+        "tonalRamp": [
+          "#161615",
+          "#2e2e2b",
+          "#484844",
+          "#646360",
+          "#878683",
+          "#acaba8",
+          "#cececb",
+          "#ebebe9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Statute Ink",
+        "canonical": "#14161c",
+        "description": "Body text, display headings, inverted schedule rows, and 1.5px heavy rules.",
+        "tonalRamp": [
+          "#151619",
+          "#2c2e33",
+          "#45474f",
+          "#60636b",
+          "#83868e",
+          "#a8abb2",
+          "#ccced3",
+          "#eaebef"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#2f3545",
+        "description": "Lead descriptions beneath page titles and secondary control text.",
+        "tonalRamp": [
+          "#13161e",
+          "#292e3a",
+          "#414758",
+          "#5c6375",
+          "#7f8699",
+          "#a4abbb",
+          "#c9ceda",
+          "#e8ebf3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Docket Grey",
+        "canonical": "#5c6070",
+        "description": "Labels, captions, metadata, descriptions, and inactive icon strokes.",
+        "tonalRamp": [
+          "#14161d",
+          "#2a2d38",
+          "#434756",
+          "#5e6273",
+          "#818596",
+          "#a6aab9",
+          "#cacdd8",
+          "#e9ebf2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#d6d0bf",
+        "description": "1px panel borders, dividers, and meta-strip seam.",
+        "tonalRamp": [
+          "#18160f",
+          "#312e23",
+          "#4c4739",
+          "#686354",
+          "#8b8676",
+          "#afab9d",
+          "#d1cec3",
+          "#edebe4"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#b8b19f",
+        "description": "Input and select borders, dashed empty states, and not-applicable stamp borders.",
+        "tonalRamp": [
+          "#19160f",
+          "#322d22",
+          "#4d4738",
+          "#696352",
+          "#8c8675",
+          "#b0aa9b",
+          "#d2cdc2",
+          "#eeebe3"
+        ]
+      },
+      "indigo": {
+        "role": "primary",
+        "displayName": "Committed Indigo",
+        "canonical": "#0f2454",
+        "description": "Left navigation rail, mobile nav bar, primary buttons, active segmented fills, focus rings, and primary links.",
+        "tonalRamp": [
+          "#0a152d",
+          "#1a2c52",
+          "#2d4679",
+          "#486298",
+          "#6a85be",
+          "#92abdd",
+          "#bbcef3",
+          "#e1ecff"
+        ]
+      },
+      "indigo-deep": {
+        "role": "primary",
+        "displayName": "Deep Indigo",
+        "canonical": "#0a1a3d",
+        "description": "Hover fill for indigo buttons and links; border on the tour bar.",
+        "tonalRamp": [
+          "#0d1628",
+          "#1f2d4a",
+          "#33476e",
+          "#4e638c",
+          "#7086b1",
+          "#97abd2",
+          "#bfceea",
+          "#e1ecff"
+        ]
+      },
+      "gold": {
+        "role": "accent",
+        "displayName": "Active Gold",
+        "canonical": "#e3b23c",
+        "description": "The single active overlay: active nav edge, active tab underline, highlighted-row edge, hero square, tour action, and arrow glyphs.",
+        "tonalRamp": [
+          "#1f1400",
+          "#3c2b00",
+          "#5c4300",
+          "#7e5e00",
+          "#a97f00",
+          "#cda548",
+          "#e7ca8d",
+          "#fde9c1"
+        ]
+      },
+      "gold-soft": {
+        "role": "accent",
+        "displayName": "Soft Gold",
+        "canonical": "#f1d998",
+        "description": "Hover fill for gold buttons and the bg-gold/20 tint on the START HERE flag and mobile active chip.",
+        "tonalRamp": [
+          "#1d1500",
+          "#3a2c00",
+          "#594500",
+          "#76611f",
+          "#9a8445",
+          "#bda974",
+          "#dbcda8",
+          "#f4ebd1"
+        ]
+      },
+      "gold-mark": {
+        "role": "accent",
+        "displayName": "Mark Gold",
+        "canonical": "#efc65b",
+        "description": "Half-height highlight behind the decisive phrase of an operative clause.",
+        "tonalRamp": [
+          "#1e1500",
+          "#3b2b00",
+          "#5a4400",
+          "#7b5f00",
+          "#a68100",
+          "#c8a750",
+          "#e3cb91",
+          "#faeac3"
+        ]
+      },
+      "status-red": {
+        "role": "status",
+        "displayName": "Blocker Red",
+        "canonical": "#b3261e",
+        "description": "Solid fill for non-compliant stamps, Late program stamps, critical risk cells, and the blocker banner icon square.",
+        "tonalRamp": [
+          "#330000",
+          "#5d0001",
+          "#8b0002",
+          "#b3251e",
+          "#dd5043",
+          "#fc8272",
+          "#ffbaaf",
+          "#ffe4e0"
+        ]
+      },
+      "status-amber": {
+        "role": "status",
+        "displayName": "At-Risk Amber",
+        "canonical": "#dd9a2b",
+        "description": "Solid fill for at-risk stamps and schedule heatmap cells that need attention.",
+        "tonalRamp": [
+          "#211300",
+          "#402800",
+          "#624000",
+          "#865900",
+          "#b47800",
+          "#d89f4b",
+          "#efc68f",
+          "#ffe7c8"
+        ]
+      },
+      "status-emerald": {
+        "role": "status",
+        "displayName": "Compliant Emerald",
+        "canonical": "#1c6b4a",
+        "description": "Solid fill for compliant stamps and schedule heatmap cells; anchors emerald tints for on-track and evidence-ready.",
+        "tonalRamp": [
+          "#001c0f",
+          "#003823",
+          "#005638",
+          "#277352",
+          "#4e9874",
+          "#7dbb9b",
+          "#afdac2",
+          "#d7f3e3"
+        ]
+      },
+      "status-violet": {
+        "role": "status",
+        "displayName": "Unknown Violet",
+        "canonical": "#5a58a6",
+        "description": "Solid fill for unknown stamps, undetermined trace results, and violet milestone tints.",
+        "tonalRamp": [
+          "#131033",
+          "#28245c",
+          "#403b86",
+          "#5a58a6",
+          "#7b7ccd",
+          "#a1a3eb",
+          "#c6c9fd",
+          "#e8e9ff"
+        ]
+      },
+      "wash-red": {
+        "role": "tint",
+        "displayName": "Red Wash",
+        "canonical": "#f7e4df",
+        "description": "Notice, evidence-missing, and severity callout background with red-200 borders.",
+        "tonalRamp": [
+          "#1b1412",
+          "#362b28",
+          "#534440",
+          "#6f5f5b",
+          "#93827d",
+          "#b6a7a3",
+          "#d6cbc8",
+          "#f1e9e7"
+        ]
+      },
+      "wash-amber": {
+        "role": "tint",
+        "displayName": "Amber Wash",
+        "canonical": "#fbf1d9",
+        "description": "Hazard notices, custom-scenario banner, and evidence-partial background with amber-200 borders.",
+        "tonalRamp": [
+          "#19160c",
+          "#332d1e",
+          "#4f4733",
+          "#6b624e",
+          "#8e8570",
+          "#b2aa97",
+          "#d3cdbf",
+          "#efebe1"
+        ]
+      },
+      "wash-emerald": {
+        "role": "tint",
+        "displayName": "Emerald Wash",
+        "canonical": "#e3f0e9",
+        "description": "On-track, evidence-ready, recommendation, and recorded-decision callouts.",
+        "tonalRamp": [
+          "#121715",
+          "#28302c",
+          "#404b45",
+          "#5b6660",
+          "#7e8983",
+          "#a3aea8",
+          "#c8d0cc",
+          "#e7edea"
+        ]
+      },
+      "wash-indigo": {
+        "role": "tint",
+        "displayName": "Indigo Wash",
+        "canonical": "#eef1f7",
+        "description": "The ask callout, decision records, and selected-row tints in ledger and matrix.",
+        "tonalRamp": [
+          "#151618",
+          "#2c2e31",
+          "#45484c",
+          "#616368",
+          "#83868c",
+          "#a8abb0",
+          "#ccced1",
+          "#eaebed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Route H1 in PageHeader. Public Sans 40px/800, line-height 1.06, tracking −0.035em."
+      },
+      "kpi": {
+        "displayName": "KPI Figure",
+        "purpose": "Stat band and KPI card values; tone-coloured, tabular numerals. Public Sans 34px/800."
+      },
+      "brief-title": {
+        "displayName": "Brief Title",
+        "purpose": "Executive brief decision title on screen. Literata 28px/600."
+      },
+      "clause": {
+        "displayName": "Operative Clause",
+        "purpose": "Quoted legal sentence in the clause card with gold half-height mark. Literata 15px/1.55."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Page-header descriptions, summary lines, section intros. Public Sans 16px/1.5."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default interface text: tables, cards, forms, buttons. Public Sans 14px/1.55."
+      },
+      "secondary": {
+        "displayName": "Secondary",
+        "purpose": "Panel descriptions, dense nav and table copy, sub-labels. Public Sans 13px."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Table headers, metadata rows, captions. Public Sans 12px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase field labels, status stamps, dates, docket numbers, and figures in Geist Mono 11px."
+      },
+      "mono": {
+        "displayName": "Mono Data",
+        "purpose": "Dates, docket numbers, exposures, scores, and mono IDs at 12px with tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tour-halo",
+        "value": "0 0 0 7px rgba(227, 178, 60, 0.4)",
+        "purpose": "Gold halo around the current guided-tour target, paired with a 2px indigo outline at 4px offset (outline turns gold inside .on-indigo)."
+      },
+      {
+        "name": "tour-bar",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Tailwind shadow-xl on the bottom-docked indigo guided tour bar (TourBar)."
+      },
+      {
+        "name": "configurator-drawer",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Tailwind shadow-2xl on the right-hand what-if configurator drawer over a zinc-950/30 scrim."
+      },
+      {
+        "name": "toggle-knob",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Tailwind default shadow on the configurator's toggle knob inside the drawer."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-default",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Tailwind transition-colors default on buttons, nav rows, schedule rows, risk cells, and decision rows; properties are colour, background-color, border-color, text-decoration-color, fill, and stroke."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Global prefers-reduced-motion: reduce rule caps animation and transition duration at 0.01ms, forces a single iteration, and sets scroll-behavior: auto; the tour scrollIntoView checks the media query and uses auto."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Indigo primary action with paper text and a gold arrow, used for 'Follow the battery decision', 'Generate brief', and 'Open brief'.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Follow the battery decision <span class=\"ds-arrow\" aria-hidden=\"true\">→</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid #0f2454; border-radius: 3px; background: #0f2454; color: #fbfaf6; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 14px; font-weight: 600; line-height: 1.55; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ds-btn-primary:hover { background: #0a1a3d; border-color: #0a1a3d; }\n.ds-btn-primary:active { background: #081430; border-color: #081430; }\n.ds-btn-primary:focus-visible { outline: 2px solid #0f2454; outline-offset: 2px; }\n.ds-arrow { color: #e3b23c; }"
+    },
+    {
+      "name": "Outline Tour Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Transparent outline action (Start tour) with a 1px ink/30 border that darkens to ink on hover.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"></polygon></svg>Start tour</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid rgba(20, 22, 28, 0.3); border-radius: 3px; background: transparent; color: #14161c; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 14px; font-weight: 500; line-height: 1.55; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ds-btn-outline:hover { border-color: #14161c; background: #fbfaf6; }\n.ds-btn-outline:active { background: #f4f1e8; }\n.ds-btn-outline:focus-visible { outline: 2px solid #0f2454; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Stamps",
+      "kind": "chip",
+      "refersTo": "status-stamp-blocker",
+      "description": "Solid rectangular status stamps with an 11px icon and Geist Mono 11px uppercase label (2px radius, 2px 6px padding).",
+      "html": "<div class=\"ds-stamp-row\">\n  <span class=\"ds-stamp ds-stamp--blocker\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/></svg>Non-compliant</span>\n  <span class=\"ds-stamp ds-stamp--at-risk\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg>At risk</span>\n  <span class=\"ds-stamp ds-stamp--compliant\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>Compliant</span>\n  <span class=\"ds-stamp ds-stamp--unknown\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" stroke-dasharray=\"3 3\"/></svg>Unknown</span>\n  <span class=\"ds-stamp ds-stamp--na\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/></svg>Not applicable</span>\n</div>",
+      "css": ".ds-stamp-row { display: flex; flex-wrap: wrap; gap: 8px; }\n.ds-stamp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid transparent; border-radius: 2px; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; line-height: 1.45; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }\n.ds-stamp--blocker { border-color: #b3261e; background: #b3261e; color: #fbfaf6; }\n.ds-stamp--at-risk { border-color: #dd9a2b; background: #dd9a2b; color: #14161c; }\n.ds-stamp--compliant { border-color: #1c6b4a; background: #1c6b4a; color: #fbfaf6; }\n.ds-stamp--unknown { border-color: #5a58a6; background: #5a58a6; color: #fbfaf6; }\n.ds-stamp--na { border-color: #b8b19f; background: transparent; color: #5c6070; }"
+    },
+    {
+      "name": "Ruled Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat ruled card: surface fill, 1px #d6d0bf border, 4px radius, mono uppercase header with a 1px bottom rule, no shadow.",
+      "html": "<section class=\"ds-panel\">\n  <header class=\"ds-panel-head\">\n    <div>\n      <h2 class=\"ds-panel-title\">Consolidated schedule</h2>\n      <p class=\"ds-panel-desc\">Worst status per product and regulatory instrument.</p>\n    </div>\n    <span class=\"ds-panel-action\">8 products · 36 clauses</span>\n  </header>\n  <div class=\"ds-panel-body\">The cell number is market-access blockers, else at-risk findings.</div>\n</section>",
+      "css": ".ds-panel { overflow: hidden; border: 1px solid #d6d0bf; border-radius: 4px; background: #fbfaf6; color: #14161c; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; }\n.ds-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #d6d0bf; }\n.ds-panel-title { margin: 0; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #14161c; }\n.ds-panel-desc { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #5c6070; }\n.ds-panel-action { font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #5c6070; }\n.ds-panel-body { padding: 16px; font-size: 14px; line-height: 1.55; color: #2f3545; }"
+    },
+    {
+      "name": "Operative Clause Card",
+      "kind": "card",
+      "refersTo": "clause-card",
+      "description": "Legal excerpt in Literata 15px with the decisive phrase marked by a half-height #efc65b highlight, cited in mono indigo.",
+      "html": "<section class=\"ds-clause\">\n  <p class=\"ds-clause-cite\">Article 11(1)–(2) · EU 2023/1542 · from 18 Feb 2027</p>\n  <p class=\"ds-clause-text\">From 18 February 2027, portable batteries incorporated in appliances shall be <mark class=\"ds-mark\">removable and replaceable</mark> by the end user…</p>\n  <div class=\"ds-clause-foot\">\n    <p class=\"ds-clause-note\">Default rule for portable batteries. Derogations are narrow and evidence-based.</p>\n    <span class=\"ds-clause-link\">Ledger →</span>\n  </div>\n</section>",
+      "css": ".ds-clause { padding: 12px 16px; border: 1px solid #d6d0bf; border-radius: 4px; background: #fbfaf6; }\n.ds-clause-cite { margin: 0; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #0f2454; }\n.ds-clause-text { margin: 8px 0 0; font-family: \"Literata\", Georgia, \"Times New Roman\", serif; font-size: 15px; line-height: 1.55; color: #14161c; }\n.ds-mark { padding: 0 2px; background: linear-gradient(transparent 52%, #efc65b 52%); color: inherit; }\n.ds-clause-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #d6d0bf; }\n.ds-clause-note { margin: 0; font-size: 11px; line-height: 1.45; color: #5c6070; }\n.ds-clause-link { font-size: 13px; font-weight: 600; color: #0f2454; }"
+    },
+    {
+      "name": "KPI Stat Band",
+      "kind": "custom",
+      "description": "Three-stat ruled band capped by a 1.5px ink top rule; 34px extrabold tabular figures over mono uppercase labels.",
+      "html": "<div class=\"ds-statband\">\n  <div class=\"ds-stat\">\n    <p class=\"ds-stat-label\">Cannot sell as-is</p>\n    <p class=\"ds-stat-line\"><span class=\"ds-stat-value ds-stat-value--danger\">6 / 8</span><span class=\"ds-stat-unit\">products blocked</span></p>\n    <p class=\"ds-stat-detail\">12 market-access findings across 8 products</p>\n  </div>\n  <div class=\"ds-stat\">\n    <p class=\"ds-stat-label\">Decisions due · next 90 days</p>\n    <p class=\"ds-stat-line\"><span class=\"ds-stat-value ds-stat-value--info\">2</span><span class=\"ds-stat-unit\">next 17 Feb 2027</span></p>\n    <p class=\"ds-stat-detail\">4 pending in the decision register</p>\n  </div>\n  <div class=\"ds-stat\">\n    <p class=\"ds-stat-label\">Revenue exposed</p>\n    <p class=\"ds-stat-line\"><span class=\"ds-stat-value ds-stat-value--danger\">$29.0B</span></p>\n    <p class=\"ds-stat-detail\">Low – high range in the portfolio summary</p>\n  </div>\n</div>",
+      "css": ".ds-statband { display: flex; flex-direction: column; border-top: 1.5px solid #14161c; border-bottom: 1px solid #d6d0bf; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; }\n.ds-stat { flex: 1; padding: 12px 20px; border-bottom: 1px solid #d6d0bf; }\n.ds-stat:last-child { border-bottom: 0; }\n@media (min-width: 640px) { .ds-statband { flex-direction: row; } .ds-stat { border-bottom: 0; border-right: 1px solid #d6d0bf; } .ds-stat:first-child { padding-left: 0; } .ds-stat:last-child { border-right: 0; } }\n.ds-stat-label { margin: 0; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #5c6070; }\n.ds-stat-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 4px 0 0; }\n.ds-stat-value { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #14161c; }\n.ds-stat-value--danger { color: #9d2019; }\n.ds-stat-value--info { color: #0f2454; }\n.ds-stat-unit { font-size: 13px; color: #5c6070; }\n.ds-stat-detail { margin: 2px 0 0; font-size: 13px; color: #5c6070; }"
+    },
+    {
+      "name": "Highlighted Decision Row",
+      "kind": "custom",
+      "description": "Ledger row for the first ask: 4px gold left border, surface fill, 1px ink inset outline, mono date and exposure, and the START HERE flag.",
+      "html": "<a class=\"ds-decision\" href=\"#decision\">\n  <span class=\"ds-decision-date\"><span class=\"ds-day\">17 Feb</span><span class=\"ds-year\">2027</span></span>\n  <span class=\"ds-decision-main\">\n    <span class=\"ds-decision-title\">Battery architecture for the 2028 flagship <span class=\"ds-flag\">Start here</span></span>\n    <span class=\"ds-decision-meta\">Orbit 2028 · VP, Mobile Hardware</span>\n  </span>\n  <span class=\"ds-decision-exposure\"><span class=\"ds-exposure-value\">$14.5B</span><span class=\"ds-exposure-label\">exposure</span></span>\n</a>",
+      "css": ".ds-decision { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px 8px 8px; border-left: 4px solid #e3b23c; border-radius: 2px; outline: 1px solid #14161c; outline-offset: -1px; background: #fbfaf6; color: #14161c; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ds-decision:hover { background: #f4f1e8; }\n.ds-decision:hover .ds-decision-title { color: #0f2454; }\n.ds-decision:focus-visible { outline: 2px solid #0f2454; outline-offset: 2px; }\n.ds-decision:active { background: #ebe6d8; }\n.ds-decision-date { flex-shrink: 0; width: 56px; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; color: #0f2454; }\n.ds-day { display: block; font-weight: 600; }\n.ds-year { display: block; color: #5c6070; }\n.ds-decision-main { min-width: 0; flex: 1; }\n.ds-decision-title { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: #14161c; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ds-flag { display: inline-block; margin-left: 6px; padding: 1px 4px; border: 1px solid #e0b355; border-radius: 2px; background: rgba(227, 178, 60, 0.2); font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #14161c; vertical-align: 1px; }\n.ds-decision-meta { display: block; margin-top: 2px; font-size: 11px; line-height: 1rem; color: #5c6070; }\n.ds-decision-exposure { flex-shrink: 0; text-align: right; }\n.ds-exposure-value { display: block; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: #14161c; }\n.ds-exposure-label { display: block; margin-top: 2px; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #5c6070; }"
+    },
+    {
+      "name": "Workspace Tabs",
+      "kind": "nav",
+      "description": "Product workspace tab bar: 14px medium tabs on a 1px ink rule, active tab carrying a 3px gold underline.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Product sections\">\n  <button class=\"ds-tab ds-tab--active\" type=\"button\" aria-current=\"page\">Summary</button>\n  <button class=\"ds-tab\" type=\"button\">Requirements</button>\n  <button class=\"ds-tab\" type=\"button\">Schedule</button>\n  <button class=\"ds-tab\" type=\"button\">Evidence</button>\n</nav>",
+      "css": ".ds-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid #14161c; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; }\n.ds-tab { padding: 10px 12px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #5c6070; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 14px; font-weight: 500; line-height: 1.55; white-space: nowrap; cursor: pointer; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ds-tab:hover { color: #14161c; }\n.ds-tab:active { background: #fbfaf6; }\n.ds-tab:focus-visible { outline: 2px solid #0f2454; outline-offset: 2px; }\n.ds-tab--active { border-bottom-color: #e3b23c; color: #14161c; font-weight: 600; }"
+    },
+    {
+      "name": "Filter Input and Select",
+      "kind": "input",
+      "description": "Compact filter controls: 2px radius, surface fill, 1px #b8b19f border, search icon inset left, indigo focus border.",
+      "html": "<div class=\"ds-filterbar\">\n  <label class=\"ds-search\">\n    <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"m21 21-4.3-4.3\"></path></svg>\n    <input class=\"ds-input\" type=\"search\" placeholder=\"Search clause, article, owner…\" aria-label=\"Search requirements\" />\n  </label>\n  <select class=\"ds-select\" aria-label=\"Status filter\">\n    <option>Actionable only</option>\n    <option>All statuses</option>\n  </select>\n  <button class=\"ds-chipbtn\" type=\"button\">Reset</button>\n</div>",
+      "css": ".ds-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; }\n.ds-search { position: relative; display: inline-flex; align-items: center; }\n.ds-search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #5c6070; pointer-events: none; }\n.ds-input, .ds-select { height: 32px; border: 1px solid #b8b19f; border-radius: 2px; background: #fbfaf6; color: #14161c; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 14px; outline: none; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ds-input { width: 240px; padding: 0 8px 0 28px; }\n.ds-select { padding: 0 8px; }\n.ds-input::placeholder { color: #5c6070; }\n.ds-input:focus, .ds-select:focus { border-color: #24488a; }\n.ds-input:focus-visible, .ds-select:focus-visible { outline: 2px solid #0f2454; outline-offset: 2px; }\n.ds-chipbtn { display: inline-flex; align-items: center; height: 32px; padding: 0 8px; border: 1px solid #b8b19f; border-radius: 2px; background: #fbfaf6; color: #474b59; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ds-chipbtn:hover { border-color: #8c8779; }\n.ds-chipbtn:active { background: #f4f1e8; }\n.ds-chipbtn:focus-visible { outline: 2px solid #0f2454; outline-offset: 2px; }"
+    },
+    {
+      "name": "Guided Tour Bar",
+      "kind": "custom",
+      "description": "Docked indigo tour card (max-w 768px, 3px radius, shadow-xl) with gold step chip, progress dots, and gold Next button; focus rings turn gold on indigo.",
+      "html": "<div class=\"ds-tour\" role=\"region\" aria-label=\"Guided tour\">\n  <div class=\"ds-tour-top\">\n    <span class=\"ds-tour-step\">1/9</span>\n    <div class=\"ds-tour-copy\">\n      <p class=\"ds-tour-title\">Start with the portfolio</p>\n      <p class=\"ds-tour-body\">Red means a product cannot be sold as-is in at least one market. Start with the decisions that are due.</p>\n      <p class=\"ds-tour-hint\">Use ← → to move and Esc to exit.</p>\n    </div>\n    <button class=\"ds-tour-close\" type=\"button\" aria-label=\"Skip tour\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button>\n  </div>\n  <div class=\"ds-tour-foot\">\n    <button class=\"ds-tour-back\" type=\"button\" disabled>← Back</button>\n    <span class=\"ds-tour-dots\"><span class=\"ds-dot ds-dot--active\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span><span class=\"ds-dot\"></span></span>\n    <button class=\"ds-tour-next\" type=\"button\">Next →</button>\n  </div>\n</div>",
+      "css": ".ds-tour { max-width: 768px; margin: 0 auto; padding: 16px; border: 1px solid #0a1a3d; border-radius: 3px; background: #0f2454; color: #e7ebf6; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }\n.ds-tour-top { display: flex; align-items: flex-start; gap: 12px; }\n.ds-tour-step { display: inline-flex; align-items: center; height: 24px; flex-shrink: 0; padding: 0 8px; border-radius: 2px; background: #e3b23c; color: #14161c; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; }\n.ds-tour-copy { min-width: 0; flex: 1; }\n.ds-tour-title { margin: 0; font-size: 14px; font-weight: 600; color: #fbfaf6; }\n.ds-tour-body { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #c9d3ea; }\n.ds-tour-hint { margin: 4px 0 0; font-family: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #9fb0d6; }\n.ds-tour-close { display: inline-flex; padding: 6px; border: 0; border-radius: 2px; background: transparent; color: #c9d3ea; cursor: pointer; }\n.ds-tour-close:hover { background: rgba(255, 255, 255, 0.1); color: #fbfaf6; }\n.ds-tour-close:active { background: rgba(255, 255, 255, 0.2); }\n.ds-tour-close:focus-visible, .ds-tour-back:focus-visible, .ds-tour-next:focus-visible { outline: 2px solid #e3b23c; outline-offset: 2px; }\n.ds-tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.15); }\n.ds-tour-back { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border: 0; border-radius: 2px; background: transparent; color: #c9d3ea; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; }\n.ds-tour-back:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }\n.ds-tour-back:active:not(:disabled) { background: rgba(255, 255, 255, 0.2); }\n.ds-tour-back:disabled { cursor: not-allowed; opacity: 0.4; }\n.ds-tour-dots { display: flex; align-items: center; gap: 4px; }\n.ds-dot { width: 8px; height: 8px; margin: 6px; border-radius: 9999px; background: rgba(255, 255, 255, 0.25); }\n.ds-dot--active { background: #e3b23c; }\n.ds-tour-next { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border: 0; border-radius: 2px; background: #e3b23c; color: #14161c; font-family: \"Public Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }\n.ds-tour-next:hover { background: #f1d998; }\n.ds-tour-next:active { background: #cda248; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Statute Book",
+    "overview": "Ecodesign Compliance Radar looks and reads like a working consolidated statute: gazette paper pages ruled by hairline seams, a committed deep indigo shell, and margin annotations that sit beside the finding they govern. The home screen opens on \"What needs a decision.\" — a three-stat band, a consolidated schedule with the Orbit 2028 row already inverted in ink, a four-row decision register with the first ask flagged, and the operative Article 11 clause set in Literata with its decisive phrase marked in gold.\n\nEverything is flat and ruled. Panels are square-ish cards with a 1px rule border on paper or surface, separated by 20px gutters or 1px seams, never lifted by shadows. Colour is evidence, not decoration: status is a solid stamped block (blocker red, at-risk amber, compliant emerald, unknown violet) with an icon and a mono uppercase label, and gold is spent only on the active layer — the current nav item, the active tab underline, the marked clause phrase, the START HERE flag, and the tour's action. The palette refuses the pale card-grid dashboard; density is high, tables and lists are the main instruments, and the one-page A4 brief is treated as a first-class printed document rather than a screenshot of the web page.\n\nThis world is built in code on Next.js and Tailwind v4: tokens live in `@theme` in `src/app/globals.css`, fonts load through `next/font/google`, and every route shares the same shell (232px indigo navigation rail, 52px ruled top bar, 1500px main measure).",
+    "keyCharacteristics": [
+      "Gazette paper (#f4f1e8) pages with surface (#fbfaf6) panels, ink (#14161c) text, and 1px rule (#d6d0bf) hairlines; flat, no panel shadows.",
+      "Committed deep indigo (#0f2454) shell on the left navigation rail, primary buttons, and active controls, with gold (#e3b23c) as the single active overlay.",
+      "Solid rectangular status stamps in Geist Mono 11px uppercase: #b3261e blocker, #dd9a2b at risk, #1c6b4a compliant, #5a58a6 unknown; not applicable is uncoloured neutral.",
+      "Public Sans for the interface, Literata only for operative legal text and brief document titles, Geist Mono for dates, docket numbers, figures, stamps, and uppercase field labels.",
+      "A 124px left margin rail (§ 01, § 02, § 03, docket references) that hides below lg; rows marked as the ask or highlighted invert to ink (#14161c) with surface text and a 7px gold square.",
+      "Print-only A4 brief that collapses to one page at 8.5pt root type with 10mm page margins."
+    ],
+    "rules": [
+      {
+        "name": "The Solid Stamp Rule",
+        "body": "Status is a solid rectangular stamp, never a tinted dot or a pastel pill: 2px radius, 1px border, Geist Mono 11px semibold uppercase, 2px 6px padding, an 11px icon at stroke 2.2, filled with #b3261e (blocker), #dd9a2b (at risk), #1c6b4a (compliant), or #5a58a6 (unknown); not applicable drops the fill and uses a #b8b19f border with muted text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Gold Overlay Rule",
+        "body": "Gold (#e3b23c) is the one active-layer colour: active nav edge, active tab underline, highlighted-row edge, clause mark, tour action, and hero marker. It never becomes a page background, a panel fill, or a decorative band; hover tints stay at `gold/20` or `gold-soft` (#f1d998), and the clause mark is #efc65b.",
+        "section": "colors"
+      },
+      {
+        "name": "The Committed Indigo Shell Rule",
+        "body": "Deep indigo (#0f2454) belongs to the navigation rail and primary actions, with #0a1a3d on hover; inside `.on-indigo` surfaces, text shifts to #e7ebf6, secondary text to #9fb0d6 or #c9d3ea, and the focus ring switches from indigo to gold (#e3b23c).",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Docket Rule",
+        "body": "Every date, article or docket citation, figure, score, status stamp, and uppercase field label is set in Geist Mono; numbers that align in columns carry `tabular-nums`. Public Sans never sets a docket number and Geist Mono never sets body prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Literata Reserve Rule",
+        "body": "Literata appears in exactly two places: the operative clause text (15px, line-height 1.55, in the clause card) and the executive brief or decision title (28px semibold on screen, 18pt in print). It never appears in navigation, buttons, panel headers, metrics, or table chrome.",
+        "section": "typography"
+      },
+      {
+        "name": "The 11px Floor Rule",
+        "body": "No screen text is smaller than 11px. The defined scale (eyebrow 11, caption 12, secondary 13, body 14, lead 16, title 40, kpi 34) is the default, with a few component-specific sizes beside it (Panel header 11.5px, brief title 28px, operative clause 15px); the only sub-11px type lives inside the print-only A4 brief (6pt–8.5pt).",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Rail Rule",
+        "body": "On `lg` and up, the page header and portfolio sections open a 124px left column in Geist Mono 11px uppercase (line-height 1.55, tracking 0.04em, muted #5c6070) led by a semibold indigo section mark (§ 01, § 02, § 03); the rail hides below `lg` and the content takes the full width.",
+        "section": "layout"
+      },
+      {
+        "name": "The Page Frame Rule",
+        "body": "Every route sits inside the 232px indigo rail, 52px ruled top bar, and 1500px main measure; no route replaces the shell, and page headers always close with a 1px #d6d0bf rule 24px above the content.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Panel Rule",
+        "body": "Cards, panels, tables, and callouts never carry `box-shadow`; separation comes from 1px #d6d0bf borders, 20px gutters, 1px seams, and tonal fills. Only the tour bar, the configurator drawer (and its toggle knob), and the tour highlight halo may cast.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tight Corner Rule",
+        "body": "Use 2px on stamps, chips, cells, and callouts, 3px on buttons, inputs, tabs, and the brief sheet, and 4px on panels; never round a panel, stamp, or table cell beyond 4px, and keep `rounded-full` to bars, dots, toggles, and knobs.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** paint the page gazette paper (#f4f1e8) with surface (#fbfaf6) panels, ink (#14161c) text, and 1px #d6d0bf rules; keep panels flat with 4px radius and no shadow.",
+      "**Do** render every status as a solid rectangular stamp (2px radius, 1px border, 2px 6px padding, Geist Mono 11px semibold uppercase, 11px icon): #b3261e blocker, #dd9a2b at risk, #1c6b4a compliant, #5a58a6 unknown; a neutral #b8b19f border for not applicable.",
+      "**Do** reserve gold (#e3b23c) for the active layer: active nav edge, active tab underline, highlighted decision border, clause mark (#efc65b), tour action, and the 7px hero-row square.",
+      "**Do** keep the deep indigo (#0f2454) shell on the 232px side nav, primary buttons, and active segmented controls, hovering to #0a1a3d.",
+      "**Do** set route titles in Public Sans 40px/800 at −0.035em with the 124px Geist Mono margin rail at `lg` and up.",
+      "**Do** reserve Literata for operative clause text (15px/1.55) and brief titles (28px/600 screen, 18pt print).",
+      "**Do** set dates, docket and article numbers, figures, scores, stamps, and uppercase field labels in Geist Mono, using `tabular-nums` in aligned columns.",
+      "**Do** keep screen type at 11px or larger, preferring the defined scale (11 / 12 / 13 / 14 / 16 / 34 / 40px) over one-off sizes.",
+      "**Do** keep the print brief to one A4 page at 8.5pt root type with 10mm margins, an 18pt Literata title, `break-inside-avoid` sections, and all chrome hidden via `no-print`.",
+      "**Do** keep the global focus ring (2px solid #0f2454, offset 2px; gold #e3b23c inside `.on-indigo`), 40px minimum height on text inputs, selects, and textareas, 16px form text below 768px, and the 0.01ms reduced-motion cap."
+    ],
+    "donts": [
+      "**Don't** add `box-shadow`, gradients, or glass blur to panels, cards, tables, or callouts; only the tour bar (`shadow-xl`), the configurator drawer (`shadow-2xl`), its toggle knob, and the tour highlight halo carry depth.",
+      "**Don't** use gold as a background wash, panel fill, or decorative band; keep tints to `bg-gold/20` on the START HERE flag and `gold-soft` (#f1d998) on hover.",
+      "**Don't** set UI chrome, nav, buttons, panel headings, or metrics in Literata, and don't set body prose in Geist Mono.",
+      "**Don't** use pastel pill badges for status or round stamps, cells, and panels beyond 4px; `rounded-full` stays on bars, dots, toggles, and knobs.",
+      "**Don't** invert schedule rows to any colour other than ink (#14161c) with surface (#fbfaf6) text; the emphasised row is the only permanently inverted row and carries the 7px gold square and \"· the ask\" sub-label.",
+      "**Don't** collapse \"unknown\" (#5a58a6) into red or amber, and don't rely on colour alone — stamps always pair colour with an icon and a mono text label.",
+      "**Don't** shrink screen text below 11px or hardcode one-off type sizes where `text-eyebrow`, `text-caption`, `text-secondary`, `text-body`, `text-lead`, `text-title`, or `text-kpi` applies.",
+      "**Don't** print the web chrome: every nav, tab, tour bar, drawer, and action carries `no-print`, and only the `.print-only` brief renders on paper at its pt scale (8.5pt root, 18pt title, 6pt meta, 5.5pt footer).",
+      "**Don't** give the content plane a second accent hue: indigo, gold, and the four status colours are the whole palette; washes stay at the 50-level with 200-level borders.",
+      "**Don't** add motion beyond colour and transform transitions (Tailwind's 150ms default); any scroll-into-view must stay guarded by `prefers-reduced-motion`."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "36b19adef16a9e5100fdf277ba18686adfd77a89284b6f68ca0a839875e58216"
+  }
+}

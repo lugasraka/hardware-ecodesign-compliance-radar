@@ -73,7 +73,7 @@ export default function ChangelogPage() {
         actions={
           <a
             href="#review-checklist"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 py-2 text-secondary font-medium text-zinc-700 hover:border-zinc-400"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-zinc-300 bg-white px-3 py-2 text-secondary font-medium text-zinc-700 hover:border-zinc-400"
           >
             Review checklist
           </a>
@@ -118,7 +118,7 @@ export default function ChangelogPage() {
             return (
               <div
                 key={step.title}
-                className="rounded-md border border-zinc-200 bg-zinc-50/60 px-3 py-2.5"
+                className="rounded-[2px] border border-zinc-200 bg-zinc-50/60 px-3 py-2.5"
               >
                 <Icon size={14} className="text-zinc-500" />
                 <p className="mt-1.5 text-secondary font-semibold text-zinc-900">
@@ -134,7 +134,7 @@ export default function ChangelogPage() {
 
         <div
           id="review-checklist"
-          className="mt-3 scroll-mt-24 rounded-md border border-zinc-200 bg-white px-3 py-2.5"
+          className="mt-3 scroll-mt-24 rounded-[2px] border border-zinc-200 bg-white px-3 py-2.5"
         >
           <p className="text-caption font-semibold text-zinc-900">
             Review checklist
@@ -159,7 +159,7 @@ export default function ChangelogPage() {
               <div
                 key={release.version}
                 className={cn(
-                  "rounded-md border px-3 py-3",
+                  "rounded-[2px] border px-3 py-3",
                   index === 0
                     ? "border-blue-200 bg-blue-50/40"
                     : "border-zinc-200 bg-white",
@@ -217,7 +217,7 @@ export default function ChangelogPage() {
         </Panel>
       </div>
 
-      <div className="mt-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
+      <div className="mt-5 rounded-[3px] border border-amber-200 bg-amber-50 px-4 py-3">
         <p className="text-caption leading-5 text-amber-900">
           A changed web page is not a legal change. The watch queue is a triage aid.
           Confirm every date, threshold, and scope against the official text before

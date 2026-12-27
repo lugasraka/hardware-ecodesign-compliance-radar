@@ -21,8 +21,8 @@ export function StartTourButton({
       type="button"
       onClick={() => tour.start(step)}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border border-blue-300 bg-white font-medium text-blue-800 hover:border-blue-400 hover:bg-blue-50",
-        compact ? "px-2.5 py-1.5 text-secondary" : "px-3 py-2.5 text-body",
+        "inline-flex items-center gap-1.5 rounded-[3px] border border-ink/30 bg-transparent font-medium text-ink transition-colors hover:border-ink hover:bg-surface",
+        compact ? "px-2.5 py-1.5 text-secondary" : "px-3 py-2 text-body",
         className,
       )}
     >

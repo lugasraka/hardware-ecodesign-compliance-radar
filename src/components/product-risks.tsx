@@ -44,11 +44,11 @@ export function ProductRisks({
                 return (
                   <div
                     key={risk.id}
-                    className="flex items-start gap-2.5 rounded-md border border-zinc-200 px-2.5 py-2"
+                    className="flex items-start gap-2.5 rounded-[2px] border border-zinc-200 px-2.5 py-2"
                   >
                     <span
                       className={cn(
-                        "mt-0.5 inline-flex h-6 w-7 shrink-0 items-center justify-center rounded border text-secondary font-semibold tabular",
+                        "mt-0.5 inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-[2px] border text-secondary font-semibold tabular",
                         riskTone(score),
                       )}
                     >
@@ -85,7 +85,7 @@ export function ProductRisks({
               <Link
                 key={decision.id}
                 href={`/brief/${decision.productId}/`}
-                className="group block rounded-md border border-zinc-200 px-2.5 py-2 hover:border-blue-200 hover:bg-blue-50/40"
+                className="group block rounded-[2px] border border-zinc-200 px-2.5 py-2 hover:border-blue-200 hover:bg-blue-50/40"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>

@@ -39,13 +39,13 @@ export function DecisionMatrix({
         </p>
       </div>
 
-      <div className="no-print mt-2 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2.5">
+      <div className="no-print mt-2 rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 py-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-secondary font-semibold text-zinc-700">Tune the weights</p>
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2 py-1 text-caption font-medium text-zinc-700 hover:border-zinc-400"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-zinc-300 bg-white px-2 py-1 text-caption font-medium text-zinc-700 hover:border-zinc-400"
           >
             <RotateCcw size={11} />
             Reset to defaults
@@ -98,8 +98,11 @@ export function DecisionMatrix({
         </label>
       </div>
 
-      <div className="mt-2 overflow-x-auto rounded border border-zinc-200">
-        <table className="w-full border-collapse text-left">
+      <p className="mt-2 text-[11px] text-muted sm:hidden">
+        Swipe sideways to see every column →
+      </p>
+      <div className="mt-1 overflow-x-auto rounded-[2px] border border-zinc-200">
+        <table className="w-full min-w-[720px] border-collapse text-left sm:min-w-0">
           <thead>
             <tr className="border-b border-zinc-200 bg-zinc-50">
               <th className="px-2 py-1.5 text-eyebrow font-semibold uppercase tracking-wide text-zinc-500">

@@ -87,7 +87,7 @@ export default function PipelinePage() {
         actions={
           <Link
             href="/methodology/#sources"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 py-2 text-body font-medium text-zinc-700 hover:border-zinc-400"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-zinc-300 bg-white px-3 py-2 text-body font-medium text-zinc-700 hover:border-zinc-400"
           >
             Sources
             <ArrowUpRight size={14} />
@@ -150,7 +150,7 @@ export default function PipelinePage() {
                     return (
                       <div
                         key={milestone.id}
-                        className="grid gap-2 rounded-md border border-zinc-200 px-3 py-2.5 sm:grid-cols-[90px_minmax(0,1fr)]"
+                        className="grid gap-2 rounded-[2px] border border-zinc-200 px-3 py-2.5 sm:grid-cols-[90px_minmax(0,1fr)]"
                       >
                         <div>
                           <p className="font-mono text-secondary font-medium text-zinc-800 tabular">
@@ -214,7 +214,7 @@ export default function PipelinePage() {
               {POSITIONS.map((position) => (
                 <div
                   key={position.title}
-                  className="rounded-md border border-zinc-200 px-3 py-2.5"
+                  className="rounded-[2px] border border-zinc-200 px-3 py-2.5"
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="text-body font-semibold text-zinc-900">
@@ -263,7 +263,7 @@ export default function PipelinePage() {
                 const Icon = item.icon;
                 return (
                   <div key={item.title} className="flex gap-2.5">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-500">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-zinc-200 bg-zinc-50 text-zinc-500">
                       <Icon size={13} />
                     </span>
                     <div>

@@ -29,17 +29,17 @@ export function BriefFull({
 
   return (
     <div>
-      <article className="mx-auto max-w-[920px] rounded-lg border border-zinc-200 bg-white px-6 py-7 shadow-sm sm:px-9 sm:py-9">
-        <header className="border-b-2 border-zinc-900 pb-4">
+      <article className="mx-auto max-w-[920px] rounded-[3px] border border-rule bg-surface px-6 py-7 sm:px-9 sm:py-9">
+        <header className="border-b-2 border-ink pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-caption font-semibold uppercase tracking-[0.18em] text-blue-700">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo">
               Executive decision brief
             </p>
-            <p className="text-eyebrow font-medium uppercase tracking-[0.14em] text-zinc-500">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
               Illustrative · internal working draft
             </p>
           </div>
-          <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-zinc-950">
+          <h1 className="serif mt-2.5 text-[28px] font-semibold leading-[1.15] tracking-[-0.01em] text-ink">
             {decision.title}
           </h1>
           <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-caption sm:grid-cols-5">
@@ -62,7 +62,7 @@ export function BriefFull({
           </div>
         </header>
 
-        <section className="mt-5 rounded-md border border-blue-200 bg-blue-50 px-4 py-3 print-break">
+        <section className="mt-5 rounded-[2px] border border-blue-200 bg-blue-50 px-4 py-3 print-break">
           <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-blue-700">
             The ask
           </p>
@@ -100,7 +100,7 @@ export function BriefFull({
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded border border-zinc-200 bg-zinc-50 px-3 py-2"
+              className="rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 py-2"
             >
               <p className="text-eyebrow uppercase tracking-[0.1em] text-zinc-500">
                 {item.label}
@@ -114,7 +114,7 @@ export function BriefFull({
 
         {matrix}
 
-        <section className="mt-5 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 print-break">
+        <section className="mt-5 rounded-[2px] border border-emerald-200 bg-emerald-50 px-4 py-3 print-break">
           <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-emerald-700">
             Recommendation
           </p>
@@ -124,7 +124,7 @@ export function BriefFull({
         </section>
 
         {outcome ? (
-          <section className="mt-4 rounded-md border border-blue-200 bg-blue-50 px-4 py-3 print-break">
+          <section className="mt-4 rounded-[2px] border border-blue-200 bg-blue-50 px-4 py-3 print-break">
             <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-blue-700">
               Decision record
             </p>
@@ -180,8 +180,11 @@ export function BriefFull({
           <h2 className="text-secondary font-semibold uppercase tracking-[0.12em] text-zinc-500">
             Owners and gates
           </h2>
-          <div className="mt-2 overflow-x-auto rounded border border-zinc-200">
-            <table className="w-full border-collapse text-left">
+          <p className="mt-2 text-[11px] text-muted sm:hidden">
+            Swipe sideways to see every column →
+          </p>
+          <div className="mt-1 overflow-x-auto rounded-[2px] border border-zinc-200">
+            <table className="w-full min-w-[560px] border-collapse text-left sm:min-w-0">
               <thead>
                 <tr className="border-b border-zinc-200 bg-zinc-50">
                   {["Workstream", "Accountable owner", "Lock-in gate", "Required by"].map(
@@ -227,7 +230,7 @@ export function BriefFull({
               {topRisks.map((risk) => (
                 <div
                   key={risk.id}
-                  className="flex items-start justify-between gap-3 rounded border border-zinc-200 px-2.5 py-1.5"
+                  className="flex items-start justify-between gap-3 rounded-[2px] border border-zinc-200 px-2.5 py-1.5"
                 >
                   <div>
                     <p className="text-caption font-medium text-zinc-800">{risk.title}</p>

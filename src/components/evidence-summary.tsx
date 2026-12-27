@@ -59,7 +59,7 @@ export function EvidenceSummary({
           <button
             type="button"
             onClick={() => setShowReady((current) => !current)}
-            className="rounded-md border border-zinc-300 bg-white px-2 py-1 text-secondary font-medium text-zinc-600 hover:border-zinc-400"
+            className="rounded-[2px] border border-zinc-300 bg-white px-2 py-1 text-secondary font-medium text-zinc-600 hover:border-zinc-400"
           >
             {showReady ? "Show gaps only" : `Show ready (${counts.sufficient})`}
           </button>
@@ -95,7 +95,7 @@ export function EvidenceSummary({
           />
         </div>
       ) : (
-        <div className="max-h-[520px] overflow-auto">
+        <div>
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead className="sticky top-0 bg-zinc-50">
               <tr className="border-b border-zinc-200">

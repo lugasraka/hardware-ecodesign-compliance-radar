@@ -60,7 +60,7 @@ export function BriefShell({
             Back to {productShortName}
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-md border border-zinc-200 bg-white p-0.5">
+            <div className="inline-flex rounded-[3px] border border-rule bg-surface p-0.5">
               {VIEWS.map((item) => (
                 <button
                   key={item.id}
@@ -68,10 +68,10 @@ export function BriefShell({
                   aria-pressed={view === item.id}
                   onClick={() => selectView(item.id)}
                   className={cn(
-                    "rounded px-2.5 py-1 text-secondary font-medium transition-colors",
+                    "rounded-[2px] px-2.5 py-1 text-secondary font-medium transition-colors",
                     view === item.id
-                      ? "bg-zinc-900 text-white"
-                      : "text-zinc-600 hover:text-zinc-900",
+                      ? "bg-indigo font-semibold text-paper"
+                      : "text-ink-soft hover:text-ink",
                   )}
                 >
                   {item.label}

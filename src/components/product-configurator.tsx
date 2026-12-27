@@ -24,7 +24,7 @@ function Toggle({
   description: string;
 }) {
   return (
-    <label className="flex cursor-pointer items-start justify-between gap-3 rounded-md border border-zinc-200 px-3 py-2.5">
+    <label className="flex cursor-pointer items-start justify-between gap-3 rounded-[2px] border border-zinc-200 px-3 py-2.5">
       <span>
         <span className="block text-body font-medium text-zinc-800">{label}</span>
         <span className="mt-0.5 block text-body leading-5 text-zinc-500">
@@ -120,7 +120,7 @@ export function ProductConfigurator({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+            className="rounded-[2px] p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
           >
             <X size={16} />
           </button>
@@ -144,7 +144,7 @@ export function ProductConfigurator({
                     type="button"
                     onClick={() => toggleMarket(code)}
                     className={cn(
-                      "rounded-md border px-2 py-1.5 text-left text-body font-medium transition-colors",
+                      "rounded-[2px] border px-2 py-1.5 text-left text-body font-medium transition-colors",
                       selected
                         ? "border-blue-300 bg-blue-50 text-blue-900"
                         : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300",
@@ -256,14 +256,14 @@ export function ProductConfigurator({
               onChange={(event) =>
                 onChange({ ...overrides, launchDate: event.target.value })
               }
-              className="mt-1.5 w-full rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-body text-zinc-800 outline-none focus:border-blue-500"
+              className="mt-1.5 w-full rounded-[2px] border border-zinc-300 bg-white px-2.5 py-2 text-body text-zinc-800 outline-none focus:border-blue-500"
             />
             <p className="mt-1.5 text-secondary leading-5 text-zinc-500">
               Gate dates and required-by dates move with the launch date.
             </p>
           </section>
 
-          <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2">
+          <div className="rounded-[2px] border border-amber-200 bg-amber-50 px-3 py-2">
             <p className="text-secondary leading-5 text-amber-900">
               The executive brief uses the curated product. This panel is for what-if
               exploration; use the brief for the final recommendation.
@@ -276,7 +276,7 @@ export function ProductConfigurator({
             type="button"
             onClick={onReset}
             disabled={!modified}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-body font-medium text-zinc-700 hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-zinc-300 bg-white px-2.5 py-1.5 text-body font-medium text-zinc-700 hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <RotateCcw size={12} />
             Reset
@@ -284,7 +284,7 @@ export function ProductConfigurator({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-body font-medium text-white hover:bg-blue-800"
+            className="inline-flex items-center gap-1.5 rounded-[2px] bg-blue-700 px-3 py-1.5 text-body font-medium text-white hover:bg-blue-800"
           >
             <SlidersHorizontal size={12} />
             Done

@@ -85,7 +85,7 @@ export function RepairabilityPanel({
       }
     >
       <div className="grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <div className="flex flex-col items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-5 text-center">
+        <div className="flex flex-col items-center justify-center rounded-[3px] border border-zinc-200 bg-zinc-50 px-4 py-5 text-center">
           <span
             className={cn(
               "flex h-16 w-16 items-center justify-center rounded-full text-3xl font-semibold text-white",
@@ -145,7 +145,7 @@ export function RepairabilityPanel({
             })}
           </div>
 
-          <div className="mt-4 overflow-hidden rounded-md border border-zinc-200">
+          <div className="mt-4 overflow-hidden rounded-[2px] border border-zinc-200">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-zinc-200 bg-zinc-50">
@@ -216,7 +216,7 @@ export function RepairabilityPanel({
               levers.map((lever) => (
                 <div
                   key={lever.id}
-                  className="flex items-center justify-between gap-3 rounded border border-zinc-200 px-2.5 py-1.5"
+                  className="flex items-center justify-between gap-3 rounded-[2px] border border-zinc-200 px-2.5 py-1.5"
                 >
                   <div>
                     <p className="text-secondary font-medium text-zinc-800">{lever.label}</p>
@@ -279,7 +279,7 @@ export function RepairabilityPanel({
         </div>
       </div>
 
-      <div className="mt-4 flex items-start gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2">
+      <div className="mt-4 flex items-start gap-2 rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 py-2">
         <Wrench size={13} className="mt-0.5 shrink-0 text-zinc-500" />
         <p className="text-caption leading-5 text-zinc-500">
           Formula: R = 0.25·S<sub>DD</sub> + 0.15·S<sub>F</sub> + 0.15·S<sub>T</sub> +

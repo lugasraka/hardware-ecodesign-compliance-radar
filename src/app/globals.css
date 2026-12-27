@@ -1,44 +1,141 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-paper: #f7f7f5;
-  --color-ink: #18181b;
-  --color-line: #e4e4e7;
-  --color-accent: #1d4ed8;
+/* Statute Book palette. Ramps are remapped so existing utility names resolve
+   to the new world; semantic names are added for new work. */
+@theme {
+  --color-paper: #f4f1e8;
+  --color-paper-deep: #ebe6d8;
+  --color-surface: #fbfaf6;
+  --color-ink: #14161c;
+  --color-ink-soft: #2f3545;
+  --color-muted: #5c6070;
+  --color-rule: #d6d0bf;
+  --color-indigo: #0f2454;
+  --color-indigo-deep: #0a1a3d;
+  --color-gold: #e3b23c;
+  --color-gold-soft: #f1d998;
+  --color-accent: #0f2454;
+  --color-white: #fbfaf6;
 
-  /* Type scale: eyebrow 11, caption 12, secondary 13, body 14,
-     lead 15, title 28, kpi 22. Use these instead of arbitrary px values. */
+  --color-zinc-50: #f8f5ee;
+  --color-zinc-100: #efeade;
+  --color-zinc-200: #d8d2c1;
+  --color-zinc-300: #b8b19f;
+  --color-zinc-400: #8c8779;
+  --color-zinc-500: #5c6070;
+  --color-zinc-600: #474b59;
+  --color-zinc-700: #343846;
+  --color-zinc-800: #232633;
+  --color-zinc-900: #171a22;
+  --color-zinc-950: #101218;
+
+  --color-blue-50: #eef1f7;
+  --color-blue-100: #dde5f2;
+  --color-blue-200: #c3cfe4;
+  --color-blue-300: #93a8cc;
+  --color-blue-400: #5b78ad;
+  --color-blue-500: #24488a;
+  --color-blue-600: #17356f;
+  --color-blue-700: #0f2454;
+  --color-blue-800: #0a1a3d;
+  --color-blue-900: #081430;
+  --color-blue-950: #060f24;
+
+  --color-red-50: #f7e4df;
+  --color-red-100: #f0d0c8;
+  --color-red-200: #e2b1a6;
+  --color-red-300: #d18d7f;
+  --color-red-400: #c46859;
+  --color-red-500: #c23a2e;
+  --color-red-600: #b3261e;
+  --color-red-700: #9d2019;
+  --color-red-800: #8a1c15;
+  --color-red-900: #6d1611;
+  --color-red-950: #4b0f0c;
+
+  --color-amber-50: #fbf1d9;
+  --color-amber-100: #f7e4b8;
+  --color-amber-200: #e9c97a;
+  --color-amber-300: #e0b355;
+  --color-amber-400: #dd9a2b;
+  --color-amber-500: #dd9a2b;
+  --color-amber-600: #b97a12;
+  --color-amber-700: #8f5c0c;
+  --color-amber-800: #7a4e0a;
+  --color-amber-900: #5e3c08;
+  --color-amber-950: #3f2805;
+
+  --color-emerald-50: #e3f0e9;
+  --color-emerald-100: #cbe4d8;
+  --color-emerald-200: #9fcab6;
+  --color-emerald-300: #6fb096;
+  --color-emerald-400: #429377;
+  --color-emerald-500: #2a7d5b;
+  --color-emerald-600: #1f6a4b;
+  --color-emerald-700: #1c6b4a;
+  --color-emerald-800: #175a3e;
+  --color-emerald-900: #114531;
+  --color-emerald-950: #0b2f21;
+
+  --color-violet-50: #ebe9f5;
+  --color-violet-100: #ddd9ee;
+  --color-violet-200: #c2bbe0;
+  --color-violet-300: #a49ccd;
+  --color-violet-400: #837cbd;
+  --color-violet-500: #6a64b0;
+  --color-violet-600: #5a58a6;
+  --color-violet-700: #4c4a92;
+  --color-violet-800: #413f7e;
+  --color-violet-900: #353368;
+  --color-violet-950: #24234a;
+}
+
+@theme inline {
+  --font-sans: var(--font-public-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-serif: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale: eyebrow 11, caption 12, secondary 13, body 14, lead 16,
+     title 40, kpi 34. Use these instead of arbitrary px values. */
   --text-eyebrow: 11px;
   --text-caption: 12px;
   --text-secondary: 13px;
   --text-body: 14px;
-  --text-lead: 15px;
-  --text-title: 28px;
-  --text-kpi: 22px;
+  --text-lead: 16px;
+  --text-lead--line-height: 1.5;
+  --text-title: 40px;
+  --text-title--line-height: 1.06;
+  --text-kpi: 34px;
+  --text-kpi--line-height: 1.1;
 }
 
 :root {
   color-scheme: light;
+  caret-color: var(--color-indigo);
+  scrollbar-color: #b8b19f var(--color-paper);
 }
 
 html {
-  background: #f7f7f5;
+  background: #f4f1e8;
 }
 
 body {
-  background: #f7f7f5;
-  color: #18181b;
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
+  background: #f4f1e8;
+  color: #14161c;
+  font-family: var(--font-public-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
   font-size: var(--text-body);
   line-height: 1.55;
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-indigo);
   outline-offset: 2px;
+}
+
+.on-indigo :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline-color: var(--color-gold);
 }
 
 input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
@@ -47,8 +144,15 @@ textarea {
   min-height: 40px;
 }
 
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #0f2454;
+}
+
 ::selection {
-  background: #dbeafe;
+  background: #f1d27c;
+  color: #14161c;
 }
 
 .tabular {
@@ -60,39 +164,49 @@ textarea {
 }
 
 .label {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #52525b;
+  color: #5c6070;
 }
 
 .hairline {
-  border-color: #e4e4e7;
+  border-color: #d6d0bf;
 }
 
 .card {
-  border: 1px solid #e4e4e7;
-  border-radius: 10px;
-  background: #ffffff;
+  border: 1px solid #d6d0bf;
+  border-radius: 4px;
+  background: #fbfaf6;
+}
+
+.serif {
+  font-family: var(--font-literata), Georgia, "Times New Roman", serif;
 }
 
 .link-underline {
   text-decoration-line: underline;
-  text-decoration-color: #d4d4d8;
+  text-decoration-color: #c9c2b0;
   text-underline-offset: 3px;
 }
 
 .link-underline:hover {
-  text-decoration-color: #1d4ed8;
+  text-decoration-color: #0f2454;
 }
 
 [data-tour-active] {
   position: relative;
   z-index: 2;
-  outline: 2px solid #1d4ed8;
+  outline: 2px solid #0f2454;
   outline-offset: 4px;
-  border-radius: 8px;
+  box-shadow: 0 0 0 7px rgba(227, 178, 60, 0.4);
+  border-radius: 4px;
+}
+
+.on-indigo [data-tour-active] {
+  outline-color: #e3b23c;
 }
 
 .print-only {
@@ -105,6 +219,17 @@ textarea {
   select,
   textarea {
     font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

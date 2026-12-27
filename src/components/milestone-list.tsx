@@ -14,6 +14,11 @@ const STAGE_STYLES: Record<RegulatoryMilestone["stage"], string> = {
   standard: "border-blue-200 bg-blue-50 text-blue-800",
 };
 
+function dateLines(isoDate: string): { dayMonth: string; year: string } {
+  const parts = formatDate(isoDate).split(" ");
+  return { dayMonth: parts.slice(0, 2).join(" "), year: parts[2] ?? "" };
+}
+
 export function MilestoneList({
   milestones,
   instruments,
@@ -32,39 +37,45 @@ export function MilestoneList({
     .slice(0, limit);
 
   return (
-    <div className="divide-y divide-zinc-100">
-      {upcoming.map((milestone) => (
-        <div key={milestone.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
-          <div className="w-16 shrink-0">
-            <p className="font-mono text-secondary font-medium text-zinc-800 tabular">
-              {formatDate(milestone.date)}
-            </p>
-            <span
-              className={cn(
-                "mt-1 inline-flex rounded-full border px-1.5 py-0.5 text-eyebrow font-semibold uppercase tracking-wide",
-                STAGE_STYLES[milestone.stage],
-              )}
-            >
-              {milestone.stage}
-            </span>
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-body font-medium leading-5 text-zinc-900">
-              {milestone.title}
-            </p>
-            <p className="mt-0.5 text-secondary leading-5 text-zinc-500">
-              {instrumentById.get(milestone.instrumentId)?.shortId ?? milestone.instrumentId} ·{" "}
-              {milestone.impact}
-            </p>
-          </div>
-          <Link
-            href="/pipeline/"
-            className="mt-0.5 shrink-0 text-secondary font-medium text-blue-700 hover:text-blue-800"
+    <div className="divide-y divide-rule">
+      {upcoming.map((milestone) => {
+        const date = dateLines(milestone.date);
+        return (
+          <div
+            key={milestone.id}
+            className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0"
           >
-            Watch
-          </Link>
-        </div>
-      ))}
+            <div className="w-[64px] shrink-0 pt-0.5 font-mono text-[12px] font-semibold uppercase leading-[1.35] tracking-[0.02em] text-indigo tabular">
+              <span className="block">{date.dayMonth}</span>
+              <span className="block text-muted">{date.year}</span>
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] font-semibold leading-snug text-ink">
+                {milestone.title}
+              </p>
+              <p className="mt-1 text-[11px] leading-4 text-muted">
+                <span
+                  className={cn(
+                    "mr-1.5 inline-flex rounded-[2px] border px-1 py-px align-[1px] font-mono text-[11px] font-medium uppercase tracking-[0.04em]",
+                    STAGE_STYLES[milestone.stage],
+                  )}
+                >
+                  {milestone.stage}
+                </span>
+                {instrumentById.get(milestone.instrumentId)?.shortId ??
+                  milestone.instrumentId}{" "}
+                · {milestone.impact}
+              </p>
+            </div>
+            <Link
+              href="/pipeline/"
+              className="mt-0.5 shrink-0 text-secondary font-semibold text-indigo hover:text-indigo-deep"
+            >
+              Watch
+            </Link>
+          </div>
+        );
+      })}
     </div>
   );
 }

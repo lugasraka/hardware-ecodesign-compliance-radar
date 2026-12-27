@@ -4,22 +4,22 @@ import { cn } from "@/lib/utils";
 import { Legend, StatusPill } from "@/components/primitives";
 
 const KEY_INSTRUMENTS = [
-  { id: "eu-2023-1670", label: "EU phones / tablets" },
-  { id: "eu-2023-1542", label: "EU batteries" },
-  { id: "eu-2025-2052", label: "EU power supplies" },
-  { id: "eu-2023-1669", label: "EU energy label" },
-  { id: "eu-2024-1781", label: "ESPR / DPP" },
-  { id: "fr-repairability", label: "France repair" },
-  { id: "us-ca-right-to-repair", label: "US-CA repair" },
-  { id: "us-doe-eps", label: "US DOE / CEC" },
+  { id: "eu-2023-1670", label: "Phones", short: "1670" },
+  { id: "eu-2023-1542", label: "Battery", short: "1542" },
+  { id: "eu-2025-2052", label: "Power", short: "2052" },
+  { id: "eu-2023-1669", label: "Energy", short: "1669" },
+  { id: "eu-2024-1781", label: "ESPR", short: "DPP" },
+  { id: "fr-repairability", label: "France", short: "repair" },
+  { id: "us-ca-right-to-repair", label: "US-CA", short: "repair" },
+  { id: "us-doe-eps", label: "US DOE", short: "CEC" },
 ];
 
 const CELL_STYLES: Record<OverallStatus, string> = {
-  non_compliant: "bg-red-100 text-red-800 border-red-200",
-  at_risk: "bg-amber-100 text-amber-800 border-amber-200",
-  unknown: "bg-violet-100 text-violet-800 border-violet-200",
-  compliant: "bg-emerald-100 text-emerald-800 border-emerald-200",
-  not_applicable: "bg-zinc-50 text-zinc-500 border-zinc-200",
+  non_compliant: "bg-red-600 text-surface",
+  at_risk: "bg-amber-400 text-ink",
+  unknown: "bg-violet-600 text-surface",
+  compliant: "bg-emerald-700 text-surface",
+  not_applicable: "bg-zinc-50 text-muted",
 };
 
 function worstStatus(statuses: OverallStatus[]): OverallStatus {
@@ -34,10 +34,12 @@ export function PortfolioHeatmap({
   summaries,
   clauses,
   instruments,
+  emphasisId,
 }: {
   summaries: ProductSummary[];
   clauses: Clause[];
   instruments: Instrument[];
+  emphasisId?: string;
 }) {
   const instrumentById = new Map(instruments.map((instrument) => [instrument.id, instrument]));
   const clauseIdsByInstrument = new Map<string, Set<string>>();
@@ -48,24 +50,38 @@ export function PortfolioHeatmap({
   }
 
   return (
-    <div>
+    <div className="px-3 pb-3 pt-3 sm:px-4 sm:pb-4">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[920px] border-collapse text-left">
+        <table className="w-full min-w-[672px] border-collapse text-left">
+          <caption className="sr-only">
+            Worst status per product and regulatory instrument. Cell numbers show
+            market-access blockers, or at-risk findings when there are no blockers.
+          </caption>
           <thead>
-            <tr className="border-b border-zinc-200">
-              <th className="sticky left-0 z-10 bg-white px-3 py-2 text-secondary font-semibold uppercase tracking-[0.1em] text-zinc-500">
+            <tr className="border-b border-ink">
+              <th
+                scope="col"
+                className="sticky left-0 z-10 w-[142px] bg-surface px-2 pb-2 text-left font-sans text-[12px] font-semibold uppercase tracking-[0.04em] text-muted"
+              >
                 Product
               </th>
               {KEY_INSTRUMENTS.map((instrument) => (
                 <th
                   key={instrument.id}
-                  className="px-1.5 py-2 text-center text-caption font-semibold uppercase leading-3 tracking-[0.05em] text-zinc-500"
+                  scope="col"
+                  className="px-0.5 pb-2 text-center font-sans text-[12px] font-semibold uppercase leading-[1.25] tracking-[0.01em] text-muted"
                   title={instrumentById.get(instrument.id)?.title}
                 >
                   {instrument.label}
+                  <span className="block font-mono text-[11px] font-normal tracking-[0.04em] text-muted">
+                    {instrument.short}
+                  </span>
                 </th>
               ))}
-              <th className="px-2 py-2 text-center text-caption font-semibold uppercase tracking-[0.05em] text-zinc-500">
+              <th
+                scope="col"
+                className="w-[68px] px-1 pb-2 text-center font-sans text-[12px] font-semibold uppercase leading-[1.25] tracking-[0.02em] text-muted"
+              >
                 Overall
               </th>
             </tr>
@@ -73,22 +89,53 @@ export function PortfolioHeatmap({
           <tbody>
             {summaries.map((summary) => {
               const product = summary.product;
+              const emphasized = product.id === emphasisId;
               return (
                 <tr
                   key={product.id}
-                  className="group border-b border-zinc-100 last:border-0 hover:bg-zinc-50/70"
+                  className={cn(
+                    "group border-b border-rule transition-colors last:border-0",
+                    emphasized ? "bg-ink" : "hover:bg-ink",
+                  )}
                 >
-                  <td className="sticky left-0 z-10 bg-white px-3 py-2.5 group-hover:bg-zinc-50">
+                  <th
+                    scope="row"
+                    className={cn(
+                      "sticky left-0 z-10 px-2 py-1.5 font-normal",
+                      emphasized
+                        ? "bg-ink"
+                        : "bg-surface group-hover:bg-ink",
+                    )}
+                  >
                     <Link
                       href={`/products/${product.id}/`}
-                      className="block text-body font-medium text-zinc-900 hover:text-blue-700"
+                      className={cn(
+                        "flex items-baseline gap-1.5 text-[12.5px] font-semibold leading-tight transition-colors",
+                        emphasized
+                          ? "text-surface"
+                          : "text-ink group-hover:text-surface",
+                      )}
                     >
+                      {emphasized ? (
+                        <span
+                          aria-hidden
+                          className="inline-block h-[7px] w-[7px] shrink-0 translate-y-[-1px] bg-gold"
+                        />
+                      ) : null}
                       {product.shortName}
                     </Link>
-                    <span className="mt-0.5 block text-secondary capitalize text-zinc-500">
-                      {product.category.replace("_", " ")} · {product.status.replace("_", " ")}
+                    <span
+                      className={cn(
+                        "mt-0.5 block text-[11px] capitalize leading-tight transition-colors",
+                        emphasized
+                          ? "text-[#aeb3c2]"
+                          : "text-muted group-hover:text-[#aeb3c2]",
+                      )}
+                    >
+                      {product.category.replace("_", " ")}
+                      {emphasized ? " · the ask" : ` · ${product.status.replace("_", " ")}`}
                     </span>
-                  </td>
+                  </th>
                   {KEY_INSTRUMENTS.map((instrument) => {
                     const clauseIds = clauseIdsByInstrument.get(instrument.id);
                     const matches = summary.assessments.filter((assessment) =>
@@ -107,9 +154,14 @@ export function PortfolioHeatmap({
 
                     if (applicable.length === 0) {
                       return (
-                        <td key={instrument.id} className="px-1.5 py-2.5 text-center">
+                        <td key={instrument.id} className="px-[3px] py-1">
                           <span
-                            className="inline-flex h-6 w-9 items-center justify-center rounded border border-zinc-100 bg-zinc-50 text-secondary text-zinc-500"
+                            className={cn(
+                              "flex h-7 items-center justify-center rounded-[2px] font-mono text-[12px]",
+                              emphasized
+                                ? "text-[#aeb3c2]"
+                                : "text-muted group-hover:text-[#aeb3c2]",
+                            )}
                             title={`${instrumentById.get(instrument.id)?.shortId}: not applicable`}
                           >
                             —
@@ -119,10 +171,10 @@ export function PortfolioHeatmap({
                     }
 
                     return (
-                      <td key={instrument.id} className="px-1.5 py-2.5 text-center">
+                      <td key={instrument.id} className="px-[3px] py-1">
                         <span
                           className={cn(
-                            "inline-flex h-6 w-9 items-center justify-center rounded border text-secondary font-semibold tabular",
+                            "flex h-7 items-center justify-center rounded-[2px] font-mono text-[11px] font-semibold tabular",
                             CELL_STYLES[status],
                           )}
                           title={`${instrumentById.get(instrument.id)?.shortId}: ${applicable.length} applicable, ${blockers} non-compliant, ${atRisk} at risk`}
@@ -132,7 +184,7 @@ export function PortfolioHeatmap({
                       </td>
                     );
                   })}
-                  <td className="px-2 py-2.5 text-center">
+                  <td className="px-1 py-1.5 text-center">
                     <StatusPill status={summary.overall} compact />
                   </td>
                 </tr>
@@ -141,19 +193,18 @@ export function PortfolioHeatmap({
           </tbody>
         </table>
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 pt-3">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3">
         <Legend
           items={[
-            { label: "Non-compliant", className: "bg-red-200" },
-            { label: "At risk", className: "bg-amber-200" },
-            { label: "Unknown", className: "bg-violet-200" },
-            { label: "Compliant", className: "bg-emerald-200" },
+            { label: "Non-compliant", className: "bg-red-600" },
+            { label: "At risk", className: "bg-amber-400" },
+            { label: "Unknown", className: "bg-violet-600" },
+            { label: "Compliant", className: "bg-emerald-700" },
             { label: "Not applicable", className: "bg-zinc-200" },
           ]}
         />
-        <p className="text-secondary text-zinc-500">
-          Cell number = market-access blockers, or at-risk findings when there are no
-          blockers.
+        <p className="text-[11px] text-muted">
+          Cell = market-access blockers, else at-risk findings.
         </p>
       </div>
     </div>

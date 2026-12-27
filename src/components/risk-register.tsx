@@ -32,11 +32,11 @@ function tierStyle(tierName: string): string {
 }
 
 function cellTone(score: number, count: number): string {
-  if (count === 0) return "bg-zinc-50 text-zinc-500 border-zinc-100";
-  if (score >= 20) return "bg-red-200 text-red-900 border-red-300";
-  if (score >= 12) return "bg-amber-200 text-amber-900 border-amber-300";
-  if (score >= 6) return "bg-blue-100 text-blue-900 border-blue-200";
-  return "bg-emerald-100 text-emerald-900 border-emerald-200";
+  if (count === 0) return "border-rule bg-surface text-muted";
+  if (score >= 20) return "border-red-600 bg-red-600 text-surface";
+  if (score >= 12) return "border-amber-400 bg-amber-400 text-ink";
+  if (score >= 6) return "border-blue-200 bg-blue-100 text-blue-900";
+  return "border-emerald-200 bg-emerald-50 text-emerald-900";
 }
 
 export function RiskRegister({
@@ -123,7 +123,7 @@ export function RiskRegister({
               <button
                 type="button"
                 onClick={() => setSelectedCell(null)}
-                className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2 py-1 text-secondary font-medium text-zinc-600 hover:border-zinc-400"
+                className="inline-flex items-center gap-1 rounded-[2px] border border-zinc-300 bg-white px-2 py-1 text-secondary font-medium text-zinc-600 hover:border-zinc-400"
               >
                 <FilterX size={11} />
                 Clear cell
@@ -172,10 +172,10 @@ export function RiskRegister({
                           )
                         }
                         className={cn(
-                          "flex h-10 items-center justify-center rounded border text-body font-semibold transition-all",
+                          "flex h-11 items-center justify-center rounded-[2px] border font-mono text-body font-semibold transition-all",
                           cellTone(score, count),
                           active
-                            ? "ring-2 ring-zinc-900 ring-offset-1"
+                            ? "ring-2 ring-ink ring-offset-2 ring-offset-surface"
                             : "hover:brightness-95",
                         )}
                         title={`${count} risk(s) · score ${score}`}
@@ -210,7 +210,7 @@ export function RiskRegister({
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2.5"
+                className="rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 py-2.5"
               >
                 <p className="label">{item.label}</p>
                 <p className={cn("mt-1 text-xl font-semibold tabular", item.tone)}>
@@ -219,7 +219,7 @@ export function RiskRegister({
               </div>
             ))}
           </div>
-          <div className="mt-3 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2">
+          <div className="mt-3 flex items-start gap-2 rounded-[2px] border border-amber-200 bg-amber-50 px-3 py-2">
             <ShieldAlert size={14} className="mt-0.5 shrink-0 text-amber-700" />
             <p className="text-secondary leading-5 text-amber-900">
               Market-access risks are never accepted above medium without a VP decision.
@@ -247,13 +247,13 @@ export function RiskRegister({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search risks…"
-                className="h-7 w-40 rounded-md border border-zinc-300 bg-white pl-6 pr-2 text-secondary outline-none placeholder:text-zinc-500 focus:border-blue-500"
+                className="h-7 w-40 rounded-[2px] border border-zinc-300 bg-white pl-6 pr-2 text-secondary outline-none placeholder:text-zinc-500 focus:border-blue-500"
               />
             </div>
             <select
               value={status}
               onChange={(event) => setStatus(event.target.value)}
-              className="h-7 rounded-md border border-zinc-300 bg-white px-1.5 text-secondary text-zinc-700 outline-none focus:border-blue-500"
+              className="h-7 rounded-[2px] border border-zinc-300 bg-white px-1.5 text-secondary text-zinc-700 outline-none focus:border-blue-500"
             >
               <option value="all">All statuses</option>
               <option value="open">Open</option>
@@ -264,7 +264,7 @@ export function RiskRegister({
             <select
               value={owner}
               onChange={(event) => setOwner(event.target.value)}
-              className="h-7 max-w-[170px] rounded-md border border-zinc-300 bg-white px-1.5 text-secondary text-zinc-700 outline-none focus:border-blue-500"
+              className="h-7 max-w-[170px] rounded-[2px] border border-zinc-300 bg-white px-1.5 text-secondary text-zinc-700 outline-none focus:border-blue-500"
             >
               <option value="all">All owners</option>
               {owners.map((ownerName) => (
@@ -285,7 +285,7 @@ export function RiskRegister({
             />
           </div>
         ) : (
-          <div className="max-h-[520px] overflow-auto">
+          <div>
             <table className="w-full min-w-[900px] border-collapse text-left">
               <thead className="sticky top-0 bg-zinc-50">
                 <tr className="border-b border-zinc-200">
@@ -421,7 +421,7 @@ export function RiskRegister({
                 {selectedRisk.contingency}
               </p>
             </div>
-            <div className="space-y-2 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2.5">
+            <div className="space-y-2 rounded-[2px] border border-zinc-200 bg-zinc-50 px-3 py-2.5">
               {[
                 { label: "Likelihood", value: selectedRisk.likelihood },
                 { label: "Impact", value: selectedRisk.impact },

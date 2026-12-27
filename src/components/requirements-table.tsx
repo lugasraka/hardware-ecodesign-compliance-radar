@@ -176,13 +176,13 @@ export function RequirementsTable({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search clause, article, owner…"
-            className="h-8 w-full rounded-md border border-zinc-300 bg-white pl-7 pr-2 text-body text-zinc-800 outline-none placeholder:text-zinc-500 focus:border-blue-500"
+            className="h-8 w-full rounded-[2px] border border-zinc-300 bg-white pl-7 pr-2 text-body text-zinc-800 outline-none placeholder:text-zinc-500 focus:border-blue-500"
           />
         </div>
         <select
           value={status}
           onChange={(event) => setStatus(event.target.value as StatusFilter)}
-          className="h-8 rounded-md border border-zinc-300 bg-white px-2 text-body text-zinc-700 outline-none focus:border-blue-500"
+          className="h-8 rounded-[2px] border border-zinc-300 bg-white px-2 text-body text-zinc-700 outline-none focus:border-blue-500"
         >
           {STATUS_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -193,7 +193,7 @@ export function RequirementsTable({
         <select
           value={severity}
           onChange={(event) => setSeverity(event.target.value as Severity | "all")}
-          className="h-8 rounded-md border border-zinc-300 bg-white px-2 text-body text-zinc-700 outline-none focus:border-blue-500"
+          className="h-8 rounded-[2px] border border-zinc-300 bg-white px-2 text-body text-zinc-700 outline-none focus:border-blue-500"
         >
           {SEVERITY_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -204,7 +204,7 @@ export function RequirementsTable({
         <select
           value={market}
           onChange={(event) => setMarket(event.target.value as MarketCode | "all")}
-          className="h-8 rounded-md border border-zinc-300 bg-white px-2 text-body text-zinc-700 outline-none focus:border-blue-500"
+          className="h-8 rounded-[2px] border border-zinc-300 bg-white px-2 text-body text-zinc-700 outline-none focus:border-blue-500"
         >
           <option value="all">All markets</option>
           {markets.map((marketCode) => (
@@ -216,7 +216,7 @@ export function RequirementsTable({
         <select
           value={team}
           onChange={(event) => setTeam(event.target.value)}
-          className="h-8 max-w-[210px] rounded-md border border-zinc-300 bg-white px-2 text-body text-zinc-700 outline-none focus:border-blue-500"
+          className="h-8 max-w-[210px] rounded-[2px] border border-zinc-300 bg-white px-2 text-body text-zinc-700 outline-none focus:border-blue-500"
         >
           <option value="all">All owners</option>
           {teams.map((teamName) => (
@@ -235,7 +235,7 @@ export function RequirementsTable({
               setTeam("all");
               setQuery("");
             }}
-            className="inline-flex h-8 items-center gap-1 rounded-md border border-zinc-300 bg-white px-2 text-secondary font-medium text-zinc-600 hover:border-zinc-400"
+            className="inline-flex h-8 items-center gap-1 rounded-[2px] border border-zinc-300 bg-white px-2 text-secondary font-medium text-zinc-600 hover:border-zinc-400"
           >
             <FilterX size={12} />
             Reset
@@ -245,7 +245,7 @@ export function RequirementsTable({
           <button
             type="button"
             onClick={() => setStatus("all")}
-            className="h-8 rounded-md px-2 text-secondary font-medium text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+            className="h-8 rounded-[2px] px-2 text-secondary font-medium text-blue-700 hover:bg-blue-50 hover:text-blue-800"
           >
             Show all {rows.length}
           </button>
@@ -432,7 +432,7 @@ function ClauseDetail({ row }: { row: Row }) {
             <span className="text-caption text-zinc-500 group-open:hidden">▸</span>
             <span className="hidden text-caption text-zinc-500 group-open:inline">▾</span>
           </summary>
-          <div className="mt-1.5 rounded-md border border-zinc-200 bg-zinc-50/60 px-2.5 py-2">
+          <div className="mt-1.5 rounded-[2px] border border-zinc-200 bg-zinc-50/60 px-2.5 py-2">
             <TraceTree trace={assessment.trace} />
           </div>
         </details>
@@ -440,7 +440,7 @@ function ClauseDetail({ row }: { row: Row }) {
 
         <div className="space-y-4">
         {assessment.exemption ? (
-          <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2.5">
+          <div className="rounded-[2px] border border-amber-200 bg-amber-50 px-3 py-2.5">
             <p className="text-secondary font-semibold uppercase tracking-wide text-amber-800">
               Derogation path claimed
             </p>
@@ -473,7 +473,7 @@ function ClauseDetail({ row }: { row: Row }) {
           <p className="mt-1.5 text-secondary leading-5 text-zinc-600">
             {clause.interpretation}
           </p>
-          <p className="mt-1.5 inline-flex items-center gap-1 rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-caption text-zinc-500">
+          <p className="mt-1.5 inline-flex items-center gap-1 rounded-[2px] border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-caption text-zinc-500">
             <Gavel size={10} />
             Interpretation: {titleCase(clause.interpretationStatus)}
           </p>
@@ -485,7 +485,7 @@ function ClauseDetail({ row }: { row: Row }) {
             {clause.evidence.map((requirement) => (
               <div
                 key={requirement.id}
-                className="flex items-start justify-between gap-2 rounded border border-zinc-200 px-2 py-1.5"
+                className="flex items-start justify-between gap-2 rounded-[2px] border border-zinc-200 px-2 py-1.5"
               >
                 <div>
                   <p className="text-secondary font-medium leading-5 text-zinc-800">
@@ -543,7 +543,7 @@ function ClauseDetail({ row }: { row: Row }) {
           </span>
         </div>
 
-        <div className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-2">
+        <div className="rounded-[2px] border border-zinc-200 bg-zinc-50 px-2.5 py-2">
           <p className="text-caption leading-5 text-zinc-500">
             {clause.notes ??
               "Illustrative assessment. Confirm the legal interpretation and evidence sufficiency with Legal and Environmental Affairs before a market-access decision."}
