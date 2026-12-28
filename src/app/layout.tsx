@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Literata, Public_Sans } from "next/font/google";
-import { AppShell } from "@/components/app-shell";
-import { DecisionOutcomesProvider } from "@/components/decision-outcomes-provider";
+import { TourBar, TourProvider } from "@/components/tour-provider";
 import "./globals.css";
 
 const publicSans = Public_Sans({
@@ -55,9 +54,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${publicSans.variable} ${literata.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-paper text-ink">
-        <DecisionOutcomesProvider>
-          <AppShell>{children}</AppShell>
-        </DecisionOutcomesProvider>
+        <TourProvider>
+          {children}
+          <TourBar />
+        </TourProvider>
       </body>
     </html>
   );

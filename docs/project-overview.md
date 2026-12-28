@@ -38,6 +38,7 @@ The 2027 flagship is the counter-example. Its required-by date has already passe
 
 | View | What it does |
 |---|---|
+| Cover | Frontispiece: the promise, a specimen clause with live portfolio figures, and the ways into the workbench (portfolio, guided tour, brief, methodology) |
 | Portfolio review | Product and regulation heatmap, market-access blockers, exposure, decisions due, top risks, regulatory watch |
 | Requirement ledger | Every applicable clause with status, evidence, owner, gate, required-by date, legal text, interpretation, and predicate trace |
 | NPI Gantt | Backward-scheduled decision windows from the lock-in gate, with late, act-now, and monitor states |
@@ -51,13 +52,13 @@ The 2027 flagship is the counter-example. Its required-by date has already passe
 
 ## Screenshots
 
-| Portfolio review | Requirement ledger |
+| Cover | Portfolio review |
 |---|---|
-| ![Portfolio review](screenshots/portfolio.png) | ![Requirement ledger](screenshots/product-detail.png) |
+| ![Cover](screenshots/cover.png) | ![Portfolio review](screenshots/portfolio.png) |
 
-| Product summary | Customize this product |
+| Product summary | Requirement ledger |
 |---|---|
-| ![Product summary](screenshots/product-hero.png) | ![Customize this product](screenshots/product-configurator.png) |
+| ![Product summary](screenshots/product-hero.png) | ![Requirement ledger](screenshots/product-detail.png) |
 
 | Guided tour | Requirements: actionable first |
 |---|---|
@@ -73,7 +74,7 @@ The 2027 flagship is the counter-example. Its required-by date has already passe
 
 ![One-page print/PDF executive brief](screenshots/brief-print.png)
 
-More views: [risk register](screenshots/risks.png) · [regulatory pipeline](screenshots/pipeline.png) · [data changelog](screenshots/changelog.png) · [methodology](screenshots/methodology.png) · [mobile portfolio](screenshots/portfolio-mobile.png)
+More views: [customize this product](screenshots/product-configurator.png) · [risk register](screenshots/risks.png) · [regulatory pipeline](screenshots/pipeline.png) · [data changelog](screenshots/changelog.png) · [methodology](screenshots/methodology.png) · [mobile cover](screenshots/cover-mobile.png) · [mobile portfolio](screenshots/portfolio-mobile.png)
 
 ## Architecture
 

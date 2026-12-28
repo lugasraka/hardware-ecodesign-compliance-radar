@@ -5,7 +5,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: () => {} }),
 }));
 
-import PortfolioPage from "@/app/page";
+import PortfolioPage from "@/app/(workbench)/portfolio/page";
 import { DecisionList, DecisionLog } from "@/components/decision-list";
 import { DecisionOutcomesProvider } from "@/components/decision-outcomes-provider";
 import { TourProvider } from "@/components/tour-provider";

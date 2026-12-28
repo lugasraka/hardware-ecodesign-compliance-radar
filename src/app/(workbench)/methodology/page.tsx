@@ -503,7 +503,7 @@ A ≥ 4.00 · B ≥ 3.35 · C ≥ 2.55 · D ≥ 1.75 · E ≥ 1.00`}</Code>
               </p>
             </div>
             <Link
-              href="/"
+              href="/portfolio/"
               className="inline-flex items-center gap-1 text-secondary font-medium text-blue-700 hover:text-blue-800"
             >
               Back to portfolio

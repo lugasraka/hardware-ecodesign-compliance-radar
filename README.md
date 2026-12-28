@@ -2,7 +2,9 @@
 
 A portfolio-level compliance workbench for hardware NPI. It turns ecodesign, battery, energy-efficiency, and repairability requirements into product-level assessments, NPI gate deadlines, owners, and executive decisions.
 
-**Live demo:** https://hardware-ecodesign-compliance-radar.vercel.app/
+**Live demo:** https://hardware-ecodesign-compliance-radar.vercel.app/ — the root opens on the cover; the workbench lives at `/portfolio/`.
+
+![Cover](docs/screenshots/cover.png)
 
 ![Portfolio review](docs/screenshots/portfolio.png)
 
@@ -34,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000 for the cover, or http://localhost:3000/portfolio/ for the workbench.
 
 ## Quality checks
 

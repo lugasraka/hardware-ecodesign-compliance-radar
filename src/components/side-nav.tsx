@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import { StartTourButton } from "@/components/start-tour-button";
 
 const primaryNav = [
-  { href: "/", label: "Portfolio", icon: LayoutDashboard },
+  { href: "/portfolio/", label: "Portfolio", icon: LayoutDashboard },
   { href: "/risks/", label: "Risk register", icon: ShieldAlert },
   { href: "/pipeline/", label: "Regulatory pipeline", icon: Radar },
   { href: "/brief/phone-orbit-2028/", label: "Executive brief", icon: FileText },

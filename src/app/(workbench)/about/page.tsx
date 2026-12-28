@@ -16,7 +16,7 @@ const DEMO_STEPS = [
   {
     title: "Start with the portfolio",
     body: "See the product and regulation heatmap, the decisions due, the top risks, and the regulatory watch.",
-    href: "/",
+    href: "/portfolio/",
     label: "Open portfolio",
   },
   {

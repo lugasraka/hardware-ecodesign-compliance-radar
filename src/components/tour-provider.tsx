@@ -23,7 +23,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     title: "Start with the portfolio",
     body: "Red means a product cannot be sold as-is in at least one market. Start with the decisions that are due.",
-    href: "/",
+    href: "/portfolio/",
     anchor: "portfolio-due",
   },
   {
@@ -65,7 +65,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     title: "See it in the portfolio",
     body: "A recorded decision leaves the due count and appears in the decision log with the chosen option, owner, and date.",
-    href: "/",
+    href: "/portfolio/",
     anchor: "decision-log",
   },
   {

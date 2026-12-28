@@ -212,7 +212,7 @@ export function ProductWorkspace({
               </Link>
             ) : null}
             <Link
-              href="/"
+              href="/portfolio/"
               className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-zinc-300 bg-surface px-3 text-body font-medium text-ink-soft hover:border-ink"
             >
               <ArrowLeft size={14} />
@@ -282,7 +282,7 @@ export function ProductWorkspace({
                 Can’t sell as-is · {primaryClause.articleRef}
                 {primaryInstrument ? ` · ${primaryInstrument.shortId}` : ""}
               </p>
-              <p className="mt-1 text-[17px] font-bold leading-snug tracking-[-0.01em] text-red-950">
+              <p className="mt-1 text-lead font-bold leading-snug tracking-[-0.01em] text-red-950">
                 {primaryClause.title}
               </p>
               <p className="mt-1 text-body leading-5 text-red-900">

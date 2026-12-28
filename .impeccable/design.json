@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T12:49:45.433Z",
+  "generatedAt": "2026-12-28T22:42:00.593Z",
   "title": "Design System: Ecodesign Compliance Radar",
   "extensions": {
     "colorMeta": {
@@ -323,6 +323,38 @@
           "#ccced1",
           "#eaebed"
         ]
+      },
+      "selection": {
+        "role": "accent",
+        "displayName": "Selection Gold",
+        "canonical": "#f1d27c",
+        "description": "::selection highlight across the app with ink text; never replaces the #efc65b clause mark.",
+        "tonalRamp": [
+          "#130900",
+          "#321d00",
+          "#553200",
+          "#7a4900",
+          "#ad7300",
+          "#d7a44d",
+          "#f6d198",
+          "#ffefcd"
+        ]
+      },
+      "print-sheet": {
+        "role": "neutral",
+        "displayName": "Print Sheet White",
+        "canonical": "#ffffff",
+        "description": "html/body background inside @media print only, so the one-page A4 brief prints on pure white; never used on screen.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#808080",
+          "#aeaeae",
+          "#d7d7d7",
+          "#f2f2f2"
+        ]
       }
     },
     "typographyMeta": {
@@ -365,6 +397,14 @@
       "mono": {
         "displayName": "Mono Data",
         "purpose": "Dates, docket numbers, exposures, scores, and mono IDs at 12px with tabular numerals."
+      },
+      "cover": {
+        "displayName": "Cover Title",
+        "purpose": "Frontispiece H1 on the cover at /: Literata 64px/600 at sm and up (40px text-title below sm), line-height 1.02, tracking −0.02em; white on indigo."
+      },
+      "stat": {
+        "displayName": "Stat Figure",
+        "purpose": "Compact stat figures inside the cover's paper specimen card; Public Sans 26px/800, line-height 1.05, tracking −0.03em, tabular numerals, red-700 or indigo."
       }
     },
     "shadows": [
@@ -499,14 +539,15 @@
   ],
   "narrative": {
     "northStar": "The Living Statute Book",
-    "overview": "Ecodesign Compliance Radar looks and reads like a working consolidated statute: gazette paper pages ruled by hairline seams, a committed deep indigo shell, and margin annotations that sit beside the finding they govern. The home screen opens on \"What needs a decision.\" — a three-stat band, a consolidated schedule with the Orbit 2028 row already inverted in ink, a four-row decision register with the first ask flagged, and the operative Article 11 clause set in Literata with its decisive phrase marked in gold.\n\nEverything is flat and ruled. Panels are square-ish cards with a 1px rule border on paper or surface, separated by 20px gutters or 1px seams, never lifted by shadows. Colour is evidence, not decoration: status is a solid stamped block (blocker red, at-risk amber, compliant emerald, unknown violet) with an icon and a mono uppercase label, and gold is spent only on the active layer — the current nav item, the active tab underline, the marked clause phrase, the START HERE flag, and the tour's action. The palette refuses the pale card-grid dashboard; density is high, tables and lists are the main instruments, and the one-page A4 brief is treated as a first-class printed document rather than a screenshot of the web page.\n\nThis world is built in code on Next.js and Tailwind v4: tokens live in `@theme` in `src/app/globals.css`, fonts load through `next/font/google`, and every route shares the same shell (232px indigo navigation rail, 52px ruled top bar, 1500px main measure).",
+    "overview": "Ecodesign Compliance Radar looks and reads like a working consolidated statute: gazette paper pages ruled by hairline seams, a committed deep indigo shell, and margin annotations that sit beside the finding they govern. The cover at `/` is a full-bleed indigo frontispiece — a 2px gold rule, the Literata frontispiece title \"What needs a decision.\", and a paper specimen card quoting Article 11 with its decisive phrase marked in gold — that opens into the workbench. The workbench at `/portfolio/` opens on \"What needs a decision.\" — a three-stat band, a consolidated schedule with the Orbit 2028 row already inverted in ink, a four-row decision register with the first ask flagged, and the operative Article 11 clause set in Literata with its decisive phrase marked in gold.\n\nEverything is flat and ruled. Panels are square-ish cards with a 1px rule border on paper or surface, separated by 20px gutters or 1px seams, never lifted by shadows. Colour is evidence, not decoration: status is a solid stamped block (blocker red, at-risk amber, compliant emerald, unknown violet) with an icon and a mono uppercase label, and gold is spent on the active layer — the current nav item, the active tab underline, the marked clause phrase, the START HERE flag, and the tour's action — plus the cover's own frontispiece accents (rule, CTA, specimen edge, section headings). The palette refuses the pale card-grid dashboard; density is high, tables and lists are the main instruments, and the one-page A4 brief is treated as a first-class printed document rather than a screenshot of the web page.\n\nThis world is built in code on Next.js and Tailwind v4: tokens live in `@theme` in `src/app/globals.css`, fonts load through `next/font/google`, and all workbench routes (the `(workbench)` route group) share the same shell (232px indigo navigation rail, 52px ruled top bar, 1500px main measure). The cover at `/` and the minimal centered not-found page stand outside that shell; the root layout holds the fonts, metadata, `TourProvider`, and `TourBar`.",
     "keyCharacteristics": [
       "Gazette paper (#f4f1e8) pages with surface (#fbfaf6) panels, ink (#14161c) text, and 1px rule (#d6d0bf) hairlines; flat, no panel shadows.",
-      "Committed deep indigo (#0f2454) shell on the left navigation rail, primary buttons, and active controls, with gold (#e3b23c) as the single active overlay.",
+      "Committed deep indigo (#0f2454) shell on the left navigation rail, primary buttons, active controls, and the full-bleed cover at `/`, with gold (#e3b23c) as the single active overlay.",
       "Solid rectangular status stamps in Geist Mono 11px uppercase: #b3261e blocker, #dd9a2b at risk, #1c6b4a compliant, #5a58a6 unknown; not applicable is uncoloured neutral.",
-      "Public Sans for the interface, Literata only for operative legal text and brief document titles, Geist Mono for dates, docket numbers, figures, stamps, and uppercase field labels.",
+      "Public Sans for the interface, Literata only for operative legal text, brief document titles, and the cover frontispiece title and specimen quote, Geist Mono for dates, docket numbers, figures, stamps, and uppercase field labels.",
+      "A full-bleed indigo cover at `/` with its own mono header, frontispiece title, paper specimen card, ruled contents index, and no workbench chrome; the workbench lives at `/portfolio/` under the `(workbench)` route group.",
       "A 124px left margin rail (§ 01, § 02, § 03, docket references) that hides below lg; rows marked as the ask or highlighted invert to ink (#14161c) with surface text and a 7px gold square.",
-      "Print-only A4 brief that collapses to one page at 8.5pt root type with 10mm page margins."
+      "Print-only A4 brief that collapses to one page at 8.5pt root type with 10mm page margins on a #ffffff print sheet."
     ],
     "rules": [
       {
@@ -516,12 +557,12 @@
       },
       {
         "name": "The Single Gold Overlay Rule",
-        "body": "Gold (#e3b23c) is the one active-layer colour: active nav edge, active tab underline, highlighted-row edge, clause mark, tour action, and hero marker. It never becomes a page background, a panel fill, or a decorative band; hover tints stay at `gold/20` or `gold-soft` (#f1d998), and the clause mark is #efc65b.",
+        "body": "Gold (#e3b23c) is the one active-layer colour: active nav edge, active tab underline, highlighted-row edge, clause mark, tour action, hero marker, and the cover's 2px rule, CTA, specimen edge, and section headings. It never becomes a page background, a panel fill, or a decorative band; hover tints stay at `gold/20` or `gold-soft` (#f1d998), and the clause mark is #efc65b.",
         "section": "colors"
       },
       {
         "name": "The Committed Indigo Shell Rule",
-        "body": "Deep indigo (#0f2454) belongs to the navigation rail and primary actions, with #0a1a3d on hover; inside `.on-indigo` surfaces, text shifts to #e7ebf6, secondary text to #9fb0d6 or #c9d3ea, and the focus ring switches from indigo to gold (#e3b23c).",
+        "body": "Deep indigo (#0f2454) belongs to the navigation rail, the full-bleed cover field, and primary actions, with #0a1a3d on hover; inside `.on-indigo` surfaces (including the cover), text shifts to #e7ebf6, secondary text to #9fb0d6 or #c9d3ea, and the focus ring switches from indigo to gold (#e3b23c).",
         "section": "colors"
       },
       {
@@ -531,12 +572,12 @@
       },
       {
         "name": "The Literata Reserve Rule",
-        "body": "Literata appears in exactly two places: the operative clause text (15px, line-height 1.55, in the clause card) and the executive brief or decision title (28px semibold on screen, 18pt in print). It never appears in navigation, buttons, panel headers, metrics, or table chrome.",
+        "body": "Literata appears in four places: the operative clause text (15px, line-height 1.55, in the clause card), the executive brief or decision title (28px semibold on screen, 18pt in print), the cover frontispiece title (64px semibold at `sm` and up, 40px below, tracking −0.02em), and the cover specimen's quoted clause (16px/1.55 with the #efc65b mark). It never appears in navigation, buttons, panel headers, metrics, or table chrome.",
         "section": "typography"
       },
       {
         "name": "The 11px Floor Rule",
-        "body": "No screen text is smaller than 11px. The defined scale (eyebrow 11, caption 12, secondary 13, body 14, lead 16, title 40, kpi 34) is the default, with a few component-specific sizes beside it (Panel header 11.5px, brief title 28px, operative clause 15px); the only sub-11px type lives inside the print-only A4 brief (6pt–8.5pt).",
+        "body": "No screen text is smaller than 11px. The defined scale (eyebrow 11, caption 12, secondary 13, body 14, lead 16, stat 26, kpi 34, title 40, cover 64) is the default, with a few component-specific sizes beside it (Panel header 11.5px, brief title 28px, operative clause 15px); the only sub-11px type lives inside the print-only A4 brief (6pt–8.5pt).",
         "section": "typography"
       },
       {
@@ -546,7 +587,7 @@
       },
       {
         "name": "The Page Frame Rule",
-        "body": "Every route sits inside the 232px indigo rail, 52px ruled top bar, and 1500px main measure; no route replaces the shell, and page headers always close with a 1px #d6d0bf rule 24px above the content.",
+        "body": "Every workbench route sits inside the 232px indigo rail, 52px ruled top bar, and 1500px main measure; only the cover at `/` (full-bleed indigo, 1380px frame) and the not-found page replace the shell, and workbench page headers always close with a 1px #d6d0bf rule 24px above the content.",
         "section": "layout"
       },
       {
@@ -563,13 +604,14 @@
     "dos": [
       "**Do** paint the page gazette paper (#f4f1e8) with surface (#fbfaf6) panels, ink (#14161c) text, and 1px #d6d0bf rules; keep panels flat with 4px radius and no shadow.",
       "**Do** render every status as a solid rectangular stamp (2px radius, 1px border, 2px 6px padding, Geist Mono 11px semibold uppercase, 11px icon): #b3261e blocker, #dd9a2b at risk, #1c6b4a compliant, #5a58a6 unknown; a neutral #b8b19f border for not applicable.",
-      "**Do** reserve gold (#e3b23c) for the active layer: active nav edge, active tab underline, highlighted decision border, clause mark (#efc65b), tour action, and the 7px hero-row square.",
-      "**Do** keep the deep indigo (#0f2454) shell on the 232px side nav, primary buttons, and active segmented controls, hovering to #0a1a3d.",
-      "**Do** set route titles in Public Sans 40px/800 at −0.035em with the 124px Geist Mono margin rail at `lg` and up.",
-      "**Do** reserve Literata for operative clause text (15px/1.55) and brief titles (28px/600 screen, 18pt print).",
+      "**Do** reserve gold (#e3b23c) for the active layer: active nav edge, active tab underline, highlighted decision border, clause mark (#efc65b), tour action, and the 7px hero-row square; on the cover it draws the 2px rule, the \"Enter the portfolio\" CTA, the specimen edge, and the two section headings.",
+      "**Do** keep the deep indigo (#0f2454) shell on the 232px side nav, primary buttons, active segmented controls, and the full-bleed cover field, hovering to #0a1a3d.",
+      "**Do** open on the full-bleed indigo cover at `/` — mono header, Literata frontispiece title, flat paper specimen card on its 1px `gold/50` border, and gold \"Enter the portfolio\" CTA — and keep workbench routes at `/portfolio/` and its siblings inside the `(workbench)` shell.",
+      "**Do** set workbench route titles in Public Sans 40px/800 at −0.035em with the 124px Geist Mono margin rail at `lg` and up.",
+      "**Do** reserve Literata for operative clause text (15px/1.55), brief titles (28px/600 screen, 18pt print), the cover frontispiece title (64px/600 at `sm` and up, 40px below), and the cover specimen's quoted clause (16px/1.55).",
       "**Do** set dates, docket and article numbers, figures, scores, stamps, and uppercase field labels in Geist Mono, using `tabular-nums` in aligned columns.",
-      "**Do** keep screen type at 11px or larger, preferring the defined scale (11 / 12 / 13 / 14 / 16 / 34 / 40px) over one-off sizes.",
-      "**Do** keep the print brief to one A4 page at 8.5pt root type with 10mm margins, an 18pt Literata title, `break-inside-avoid` sections, and all chrome hidden via `no-print`.",
+      "**Do** keep screen type at 11px or larger, preferring the defined scale (11 / 12 / 13 / 14 / 16 / 26 / 34 / 40 / 64px) over one-off sizes.",
+      "**Do** keep the print brief to one A4 page at 8.5pt root type with 10mm margins on the #ffffff print sheet, an 18pt Literata title, `break-inside-avoid` sections, and all chrome hidden via `no-print`.",
       "**Do** keep the global focus ring (2px solid #0f2454, offset 2px; gold #e3b23c inside `.on-indigo`), 40px minimum height on text inputs, selects, and textareas, 16px form text below 768px, and the 0.01ms reduced-motion cap."
     ],
     "donts": [
@@ -579,7 +621,7 @@
       "**Don't** use pastel pill badges for status or round stamps, cells, and panels beyond 4px; `rounded-full` stays on bars, dots, toggles, and knobs.",
       "**Don't** invert schedule rows to any colour other than ink (#14161c) with surface (#fbfaf6) text; the emphasised row is the only permanently inverted row and carries the 7px gold square and \"· the ask\" sub-label.",
       "**Don't** collapse \"unknown\" (#5a58a6) into red or amber, and don't rely on colour alone — stamps always pair colour with an icon and a mono text label.",
-      "**Don't** shrink screen text below 11px or hardcode one-off type sizes where `text-eyebrow`, `text-caption`, `text-secondary`, `text-body`, `text-lead`, `text-title`, or `text-kpi` applies.",
+      "**Don't** shrink screen text below 11px or hardcode one-off type sizes where `text-eyebrow`, `text-caption`, `text-secondary`, `text-body`, `text-lead`, `text-stat`, `text-title`, `text-cover`, or `text-kpi` applies.",
       "**Don't** print the web chrome: every nav, tab, tour bar, drawer, and action carries `no-print`, and only the `.print-only` brief renders on paper at its pt scale (8.5pt root, 18pt title, 6pt meta, 5.5pt footer).",
       "**Don't** give the content plane a second accent hue: indigo, gold, and the four status colours are the whole palette; washes stay at the 50-level with 200-level borders.",
       "**Don't** add motion beyond colour and transform transitions (Tailwind's 150ms default); any scroll-into-view must stay guarded by `prefers-reduced-motion`."
@@ -588,6 +630,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "36b19adef16a9e5100fdf277ba18686adfd77a89284b6f68ca0a839875e58216"
+    "digest": "992b8537e0e8e937e2ab3c604af8cea6f83cdf780ccd6157bd952242c68015a8"
   }
 }

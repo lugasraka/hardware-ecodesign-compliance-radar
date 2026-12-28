@@ -97,7 +97,7 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type scale: eyebrow 11, caption 12, secondary 13, body 14, lead 16,
-     title 40, kpi 34. Use these instead of arbitrary px values. */
+     stat 26, kpi 34, title 40, cover 64 (frontispiece). Use these tokens. */
   --text-eyebrow: 11px;
   --text-caption: 12px;
   --text-secondary: 13px;
@@ -106,8 +106,12 @@
   --text-lead--line-height: 1.5;
   --text-title: 40px;
   --text-title--line-height: 1.06;
+  --text-cover: 64px;
+  --text-cover--line-height: 1.02;
   --text-kpi: 34px;
   --text-kpi--line-height: 1.1;
+  --text-stat: 26px;
+  --text-stat--line-height: 1.05;
 }
 
 :root {

@@ -45,7 +45,7 @@ describe("guided tour", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Start tour" }));
     expect(screen.getByText("1/9")).toBeInTheDocument();
-    expect(push).toHaveBeenCalledWith("/");
+    expect(push).toHaveBeenCalledWith("/portfolio/");
 
     fireEvent.click(screen.getByRole("button", { name: /Next/ }));
     expect(screen.getByText("2/9")).toBeInTheDocument();
